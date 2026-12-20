@@ -1,0 +1,14 @@
+{
+  "name": "1nexor",
+  "description": "Claude plugins by 1nexor",
+  "owner": {
+    "name": "1nexor"
+  },
+  "plugins": [
+    {
+      "name": "humanmode",
+      "source": "./",
+      "description": "Makes text read the way real people write, at four levels. English and Dutch, more languages coming."
+    }
+  ]
+}
