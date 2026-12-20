@@ -1,0 +1,15 @@
+{
+  "name": "humanmode",
+  "displayName": "HumanMode",
+  "version": "1.2.0",
+  "description": "Makes text read the way real people write, at four levels: super casual, everyday use, academic and super formal. English and Dutch, more languages coming.",
+  "author": {
+    "name": "1nexor",
+    "url": "https://github.com/1nexor"
+  },
+  "homepage": "https://github.com/1nexor/HumanMode",
+  "repository": "https://github.com/1nexor/HumanMode",
+  "license": "MIT",
+  "keywords": ["writing", "rewriting", "tone", "style", "dutch"],
+  "icon": "./logo.png"
+}
