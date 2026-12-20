@@ -1,0 +1,820 @@
+{
+ "super_casual": {
+  "sent_mean": {
+   "low": 4.9,
+   "mid": 6.4,
+   "high": 9.1,
+   "avg": 6.4
+  },
+  "sent_median": {
+   "low": 4,
+   "mid": 5,
+   "high": 7.5,
+   "avg": 5.0
+  },
+  "sent_sd": {
+   "low": 3.7,
+   "mid": 4.9,
+   "high": 7.5,
+   "avg": 5.4
+  },
+  "short_le7": {
+   "low": 51.4,
+   "mid": 68.8,
+   "high": 81.9,
+   "avg": 69.7
+  },
+  "long_ge30": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.3,
+   "avg": 0.5
+  },
+  "comma_1000": {
+   "low": 2.7,
+   "mid": 28.5,
+   "high": 52.2,
+   "avg": 28.2
+  },
+  "comma_before_but": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 100.0,
+   "avg": 27.3
+  },
+  "comma_but_fullclause": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 100.0,
+   "avg": 21.3
+  },
+  "comma_and_fullclause": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 33.3,
+   "avg": 8.0
+  },
+  "start_but": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.5,
+   "avg": 0.83
+  },
+  "start_and": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 3.85,
+   "avg": 1.29
+  },
+  "start_however": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.02
+  },
+  "start_moreover_etc": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.0
+  },
+  "start_I": {
+   "low": 5.13,
+   "mid": 13.79,
+   "high": 26.87,
+   "avg": 14.8
+  },
+  "start_the": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 3.12,
+   "avg": 0.97
+  },
+  "start_this": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.17,
+   "avg": 0.56
+  },
+  "however_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.13
+  },
+  "emdash_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.68
+  },
+  "semicolon_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.57
+  },
+  "colon_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.86,
+   "avg": 0.57
+  },
+  "exclam_1000": {
+   "low": 0.0,
+   "mid": 14.29,
+   "high": 53.67,
+   "avg": 21.62
+  },
+  "quest_1000": {
+   "low": 8.15,
+   "mid": 23.32,
+   "high": 45.59,
+   "avg": 25.28
+  },
+  "ellipsis_1000": {
+   "low": 0.0,
+   "mid": 2.93,
+   "high": 28.99,
+   "avg": 9.58
+  },
+  "paren_1000": {
+   "low": 0.0,
+   "mid": 2.31,
+   "high": 8.75,
+   "avg": 3.94
+  },
+  "contracted": {
+   "low": 60.0,
+   "mid": 88.2,
+   "high": 100.0,
+   "avg": 85.6
+  },
+  "apostrophe_dropped": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 50.0,
+   "avg": 10.2
+  },
+  "u_for_you": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 64.3,
+   "avg": 9.8
+  },
+  "lower_i": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 50.0,
+   "avg": 10.7
+  },
+  "starts_lower": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 6.7,
+   "avg": 2.4
+  },
+  "no_end_punct": {
+   "low": 7.1,
+   "mid": 47.8,
+   "high": 79.3,
+   "avg": 48.7
+  },
+  "tail_ing_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.0
+  },
+  "notjust_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.063
+  },
+  "ai_words_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.063
+  }
+ },
+ "everyday": {
+  "sent_mean": {
+   "low": 8.6,
+   "mid": 13.9,
+   "high": 22.6,
+   "avg": 14.2
+  },
+  "sent_median": {
+   "low": 7,
+   "mid": 12.0,
+   "high": 20,
+   "avg": 12.0
+  },
+  "sent_sd": {
+   "low": 6.8,
+   "mid": 9.1,
+   "high": 14.3,
+   "avg": 11.133
+  },
+  "short_le7": {
+   "low": 5.3,
+   "mid": 28.6,
+   "high": 54.2,
+   "avg": 30.533
+  },
+  "long_ge30": {
+   "low": 0.0,
+   "mid": 6.9,
+   "high": 23.1,
+   "avg": 8.467
+  },
+  "comma_1000": {
+   "low": 14.0,
+   "mid": 31.2,
+   "high": 49.6,
+   "avg": 31.867
+  },
+  "comma_before_but": {
+   "low": 0.0,
+   "mid": 50.0,
+   "high": 100.0,
+   "avg": 51.7
+  },
+  "comma_but_fullclause": {
+   "low": 0.0,
+   "mid": 66.7,
+   "high": 100.0,
+   "avg": 53.333
+  },
+  "comma_and_fullclause": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 75.0,
+   "avg": 17.933
+  },
+  "oxford": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 100.0,
+   "avg": 35.833
+  },
+  "start_but": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 3.7,
+   "avg": 0.963
+  },
+  "start_and": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 4.0,
+   "avg": 1.12
+  },
+  "start_however": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.397
+  },
+  "start_moreover_etc": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.21
+  },
+  "start_I": {
+   "low": 7.14,
+   "mid": 17.39,
+   "high": 38.46,
+   "avg": 20.067
+  },
+  "start_the": {
+   "low": 0.0,
+   "mid": 3.57,
+   "high": 11.54,
+   "avg": 4.57
+  },
+  "start_this": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 6.9,
+   "avg": 2.437
+  },
+  "however_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.46,
+   "avg": 0.48
+  },
+  "emdash_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 10.5,
+   "avg": 5.913
+  },
+  "semicolon_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.7,
+   "avg": 0.58
+  },
+  "colon_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 5.7,
+   "avg": 2.22
+  },
+  "exclam_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 7.41,
+   "avg": 2.693
+  },
+  "quest_1000": {
+   "low": 0.0,
+   "mid": 3.58,
+   "high": 13.89,
+   "avg": 5.35
+  },
+  "ellipsis_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 3.72,
+   "avg": 1.37
+  },
+  "paren_1000": {
+   "low": 0.0,
+   "mid": 2.79,
+   "high": 8.95,
+   "avg": 4.12
+  },
+  "contracted": {
+   "low": 0.0,
+   "mid": 50.0,
+   "high": 91.7,
+   "avg": 51.367
+  },
+  "apostrophe_dropped": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 50.0,
+   "avg": 17.067
+  },
+  "u_for_you": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 2.0
+  },
+  "lower_i": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 14.3,
+   "avg": 4.633
+  },
+  "starts_lower": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 16.7,
+   "avg": 4.633
+  },
+  "no_end_punct": {
+   "low": 0.0,
+   "mid": 28.6,
+   "high": 75.0,
+   "avg": 33.967
+  },
+  "tail_ing_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.029
+  },
+  "notjust_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.126
+  },
+  "ai_words_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.098
+  }
+ },
+ "academic": {
+  "sent_mean": {
+   "low": 17.5,
+   "mid": 23.6,
+   "high": 33.1,
+   "avg": 24.0
+  },
+  "sent_median": {
+   "low": 16.0,
+   "mid": 21.5,
+   "high": 28.5,
+   "avg": 21.0
+  },
+  "sent_sd": {
+   "low": 7.0,
+   "mid": 10.9,
+   "high": 24.9,
+   "avg": 15.35
+  },
+  "short_le7": {
+   "low": 0.0,
+   "mid": 3.2,
+   "high": 13.3,
+   "avg": 5.1
+  },
+  "long_ge30": {
+   "low": 6.5,
+   "mid": 23.5,
+   "high": 47.1,
+   "avg": 23.65
+  },
+  "comma_1000": {
+   "low": 26.3,
+   "mid": 45.3,
+   "high": 65.6,
+   "avg": 44.75
+  },
+  "comma_before_but": {
+   "low": 0.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 63.75
+  },
+  "comma_but_fullclause": {
+   "low": 0.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 76.45
+  },
+  "comma_and_fullclause": {
+   "low": 0.0,
+   "mid": 33.3,
+   "high": 100.0,
+   "avg": 44.15
+  },
+  "oxford": {
+   "low": 0.0,
+   "mid": 50.0,
+   "high": 100.0,
+   "avg": 56.95
+  },
+  "start_but": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.51
+  },
+  "start_and": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.335
+  },
+  "start_however": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 6.67,
+   "avg": 1.805
+  },
+  "start_moreover_etc": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 7.14,
+   "avg": 1.795
+  },
+  "start_I": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 5.88,
+   "avg": 1.59
+  },
+  "start_the": {
+   "low": 0.0,
+   "mid": 10.53,
+   "high": 28.57,
+   "avg": 12.525
+  },
+  "start_this": {
+   "low": 0.0,
+   "mid": 5.26,
+   "high": 16.67,
+   "avg": 6.34
+  },
+  "however_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 3.19,
+   "avg": 1.125
+  },
+  "emdash_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 3,
+   "avg": 1.5
+  },
+  "semicolon_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 4.07,
+   "avg": 1.215
+  },
+  "colon_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.89,
+   "avg": 1.065
+  },
+  "exclam_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.215
+  },
+  "quest_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.53,
+   "avg": 0.8
+  },
+  "ellipsis_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.19
+  },
+  "paren_1000": {
+   "low": 0.0,
+   "mid": 2.13,
+   "high": 14.39,
+   "avg": 5.135
+  },
+  "contracted": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 76.9,
+   "avg": 22.5
+  },
+  "apostrophe_dropped": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 66.7,
+   "avg": 14.9
+  },
+  "u_for_you": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 20.0,
+   "avg": 21.45
+  },
+  "lower_i": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 100.0,
+   "avg": 29.9
+  },
+  "starts_lower": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 100.0,
+   "avg": 0.1
+  },
+  "no_end_punct": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 100.0,
+   "avg": 3.1
+  },
+  "tail_ing_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 1.558,
+   "avg": 0.239
+  },
+  "notjust_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.016,
+   "avg": 0.48
+  },
+  "ai_words_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.387,
+   "avg": 0.637
+  }
+ },
+ "super_formal": {
+  "sent_mean": {
+   "low": 17.9,
+   "mid": 26.9,
+   "high": 36.4,
+   "avg": 28.233
+  },
+  "sent_median": {
+   "low": 10.0,
+   "mid": 24.0,
+   "high": 33.5,
+   "avg": 25.333
+  },
+  "sent_sd": {
+   "low": 9.8,
+   "mid": 14.5,
+   "high": 22.1,
+   "avg": 19.733
+  },
+  "short_le7": {
+   "low": 0.0,
+   "mid": 6.2,
+   "high": 26.7,
+   "avg": 6.667
+  },
+  "long_ge30": {
+   "low": 15.4,
+   "mid": 36.7,
+   "high": 60.0,
+   "avg": 39.433
+  },
+  "comma_1000": {
+   "low": 31.3,
+   "mid": 45.5,
+   "high": 61.7,
+   "avg": 45.3
+  },
+  "comma_before_but": {
+   "low": 0.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 69.767
+  },
+  "comma_but_fullclause": {
+   "low": 100.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 91.833
+  },
+  "comma_and_fullclause": {
+   "low": 0.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 67.467
+  },
+  "oxford": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 13.333
+  },
+  "start_but": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 5.56,
+   "avg": 1.663
+  },
+  "start_and": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 4.17,
+   "avg": 0.857
+  },
+  "start_however": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 4.55,
+   "avg": 0.853
+  },
+  "start_moreover_etc": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.757
+  },
+  "start_I": {
+   "low": 0.0,
+   "mid": 7.69,
+   "high": 26.67,
+   "avg": 11.923
+  },
+  "start_the": {
+   "low": 0.0,
+   "mid": 11.11,
+   "high": 25.0,
+   "avg": 12.09
+  },
+  "start_this": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 10.0,
+   "avg": 3.477
+  },
+  "however_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.38,
+   "avg": 0.747
+  },
+  "emdash_1000": {
+   "low": 0.0,
+   "mid": 1.98,
+   "high": 8.72,
+   "avg": 3.133
+  },
+  "semicolon_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 4.6,
+   "avg": 1.593
+  },
+  "colon_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.59,
+   "avg": 0.903
+  },
+  "exclam_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.04
+  },
+  "quest_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 5.93,
+   "avg": 1.373
+  },
+  "ellipsis_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.06
+  },
+  "paren_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 4.88,
+   "avg": 1.76
+  },
+  "contracted": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.767
+  },
+  "apostrophe_dropped": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 8.333
+  },
+  "u_for_you": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 28.6,
+   "avg": 5.367
+  },
+  "lower_i": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.4
+  },
+  "starts_lower": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 100.0,
+   "avg": 5.933
+  },
+  "no_end_punct": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 100.0,
+   "avg": 7.033
+  },
+  "tail_ing_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.079
+  },
+  "notjust_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.404,
+   "avg": 0.551
+  },
+  "ai_words_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.66,
+   "avg": 0.683
+  }
+ }
+}

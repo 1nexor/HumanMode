@@ -1,0 +1,47 @@
+# Where the human text comes from
+
+Everything was written before ChatGPT's release (30 November 2022). "Bundled" passages are in `data/en` and `data/nl`, each with its source and licence. "Measured" texts only fed the statistics in `data/profiles*.json`; none of their text is included.
+
+## English
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Public Ubuntu community chat rooms (UK, Ireland, US), irclogs.ubuntu.com | 2009-2021 | bundled (usernames left out) | publicly logged; listed as public domain by the Common Pile |
+| Super casual | NUS SMS Corpus, native speakers (Chen & Kan 2013, Language Resources and Evaluation 47(2)) | to 2015 | measured | research corpus |
+| Everyday | Personal blogs under CC BY or CC0, found through CommonCrawl-CreativeCommons | to Jan 2020 | bundled (link with each passage) | CC BY / CC0 |
+| Everyday | CFPB Consumer Complaint Database | 2015 - Oct 2022 | bundled, measured | CC0 |
+| Everyday | Enron email archive; Reddit sample from ConvoKit | 1999-2002; 2018 | measured | not redistributed |
+| Academic | PERSUADE 2.0 student essays (Crossley et al. 2024, Assessing Writing 61) | before 2022 | bundled, measured | CC BY 4.0 |
+| Academic | Open-access papers from peS2o / Common Pile | 1991-2021 | bundled (link with each passage), measured | CC BY |
+| Academic | Charles University Bachelor Theses, Style Features | 2006-2026 | measured (contains no text) | CC BY 4.0 |
+| Super formal | UN General Debate Corpus (Baturo, Dasandi, Mikhaylov 2017) | 1970-2015 | bundled, measured | CC0 |
+| Super formal | UK Hansard | 2015-2021 | bundled, measured | Open Parliament Licence |
+| Super formal | Foreign Relations of the United States | 1961-68 | bundled, measured | public domain |
+
+## Dutch
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Public Dutch Ubuntu chat rooms, irclogs.ubuntu.com | 2009-2021 | bundled (usernames left out) | publicly logged; listed as public domain by the Common Pile |
+| Super casual, Everyday | Dutch subreddits via ConvoKit | to Oct 2018 | measured | not redistributed |
+| Everyday | Personal and book blogs under CC BY or CC0, found through CommonCrawl-CreativeCommons | to Jan 2022 | bundled (link with each passage) | CC BY / CC0 |
+| Everyday | Dutch Book Reviews Dataset (Van der Burgh & Verberne 2019) | to 2019 | measured | CC BY-NC-SA, not redistributed |
+| Everyday, Academic | CLiPS Stylometry Investigation corpus (Verhoeven & Daelemans 2014) | 2012-2015 | measured | CC BY-NC-SA, not redistributed |
+| Academic | Reports of the Planbureau voor de Leefomgeving, via Dutch Dynaword | to 2021 | bundled, measured | CC0 |
+| Super formal | Handelingen of the Tweede Kamer | 1994 - Oct 2022 | bundled, measured | CC0 |
+| Super formal | Letters from ministers to the Tweede Kamer | to Oct 2022 | bundled, measured | public government documents |
+| Comparison | Dutch answers by GPT-4 (ultra_feedback_dutch) | 2023 | measured, as the AI side | Apache 2.0 |
+
+## Changes made to the passages
+Texts were cut into passages and whitespace was tidied. Usernames were left out of chat messages. Passages with contact details, slurs or sensitive topics were filtered out automatically, which isn't perfect.
+
+## Known limits
+- The chat rooms belong to a computer community, so some messages are about computers. Most of those were filtered out.
+- The English texting numbers rest on 30 people and slang from before 2015.
+- The Dutch casual numbers rest on Reddit comments, not private chats. There are no Dutch emails in it.
+- The Dutch student texts behind the academic numbers are Flemish.
+- School essays are from US grades 6 to 12.
+- Some UN speeches and letters are official translations into English.
+- The AI comparison for Dutch is GPT-4 from 2023. Newer models may have other habits.
+
+Did you write one of these passages and want it removed? Open an issue on the GitHub page and it will be taken out.

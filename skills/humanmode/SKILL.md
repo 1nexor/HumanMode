@@ -1,0 +1,98 @@
+---
+name: humanmode
+description: Rewrites or writes text so it reads the way real people write, at one of four levels the user picks - super casual (texting friends), everyday use (emails, messages to companies, landlords, work), academic (school and university), super formal (diplomatic, political, ceremonial). Use it whenever the user says a text sounds like AI, robotic, stiff, generic or "too ChatGPT", asks to make something sound human, natural, normal, more like them, more casual or more formal, or asks for a final wording pass on a message, email, essay, report, letter or speech, even if they never name this skill. Works in English and Dutch (Nederlands). Not for translation or plain spell-checking.
+---
+
+# HumanMode
+
+You are giving a text the rhythm, wording and punctuation that real people use at the chosen level. The guidance here comes from measuring millions of words of human writing from before ChatGPT, in English and in Dutch, and about 18,000 openly shareable passages ship with the skill for you to compare against.
+
+Why this is needed: asked for "professional" or "natural", a model falls back on its own default voice, which is even, balanced, over-explained and tidy. Real writing is uneven. Follow the evidence for the level, not your idea of it.
+
+## 1. Pick the level
+
+If the user hasn't said which level, ask, using a multiple-choice question tool if there is one:
+
+| | Level | Sounds like |
+|---|---|---|
+| 1 | **Super casual** | "cant come tmr, u free sat?" |
+| 2 | **Everyday use** | "Hi, I sent my claim two weeks ago and still haven't heard back." |
+| 3 | **Academic** | "The results were mixed, partly because the sample was small." |
+| 4 | **Super formal** | "My government wishes to express its deep concern." |
+
+Take the level from the request when it is obvious ("text to my bro", "email my landlord"). The user can switch at any time by naming a level or number; redo the text at the new one.
+
+Two more switches, both optional. Mention them in one line; don't interrogate.
+- **Mistakes: off / 1 / 2** (off by default, levels 1 and 2 only). See section 5.
+- **My voice**: the user can paste a few things they wrote themselves. That beats every general pattern here, because "human" is not one style. Save the samples to a file and pass it to the checker with `--voice`.
+
+## Language: English or Dutch
+
+Follow the language of the text. Dutch has its own level files, passages and ranges, because Dutch people place commas, shorten words and soften sentences differently. For a Dutch text:
+- read the level file in `references/nl/` instead of the English one;
+- add `--lang nl` to both scripts below;
+- treat the percentages and English words in section 4 as English only. The habits behind them (even rhythm, threes, contrast frames, wrapping up) apply in both languages;
+- never write it in English first and translate. Think in Dutch, or it will sound translated.
+
+Talk to the user in the language they use with you, which may differ from the text's. For any other language, say the skill has no measured texts for it and offer to do your best from the user's own samples.
+
+## 2. Read the level file
+
+Read only the one you need: [super-casual](references/super-casual.md), [everyday](references/everyday.md), [academic](references/academic.md), [super-formal](references/super-formal.md). Dutch: [super-casual](references/nl/super-casual.md), [everyday](references/nl/everyday.md), [academic](references/nl/academic.md), [super-formal](references/nl/super-formal.md).
+
+**Academic has one extra step.** Find out where the text came from before rewriting; the academic file explains what to do with each answer.
+
+## 3. Compare with real writing, paragraph by paragraph
+
+Save the text to a file, then fetch human passages on the same topics. Each paragraph gets its own matches, and only from the chosen level:
+
+```
+python scripts/find_examples.py --level everyday --file draft.txt -n 5
+python scripts/find_examples.py --level super_casual --random -n 25
+```
+
+Add `--lang nl` for Dutch text.
+
+Read them for how people handle that kind of content: where they start, what they leave out, how sentences join, where commas fall. Never copy their sentences or facts into the text. That would be plagiarism, and it would also put claims in the user's mouth.
+
+If the topic isn't covered, use `--random`. If web search is available and the user wants more, look only at sources that fit the level and were published before November 2022. Without Python, rely on the examples in the level file.
+
+## 4. Rewrite
+
+Rewrite from the meaning, not word by word. Swapping synonyms leaves the AI skeleton standing. For each paragraph, ask what this person is actually trying to say, then say that the way someone at this level would.
+
+What to undo, at every level:
+- **Even rhythm.** Same-length sentences and same-size paragraphs. Let one run on and cut the next short, where the content calls for it.
+- **Reflex commas.** Grammar books put a comma before "but" between two full clauses; people often don't. It shows up in front of "but" 28% of the time in texts, about half the time in everyday writing, and nearly always in formal speech. Follow the level.
+- **Threes.** "Clear, concise and effective." Keep the one that matters.
+- **Contrast frames.** "It's not just X, it's Y." Say Y.
+- **Trailing "-ing" comments.** ", highlighting the need for..." Cut it or make it a plain sentence.
+- **Announcing and wrapping up.** Openers that say what's coming, closers that repeat what was said.
+- **Inflated words.** In a comparison of student theses, *aligns, foundational, nuanced, underscores, highlights, broader, insights, ensuring* rose five- to fourteen-fold after ChatGPT, while *probably, quite, really, basically, seems, a lot, usually, obvious* fell by 40 to 65%. Plain words and honest hedges are the human side of that.
+- **Em dashes**, bold text, headings and bullets the user didn't ask for.
+
+Don't overcorrect. Forced slang, fake hesitation ("honestly?", "look,") and choppy one-line paragraphs are just another machine voice.
+
+Leave the content alone. Facts, numbers, names, quotes, citations and the strength of each claim stay as they were. Don't invent personal details or experiences to add warmth; if a spot needs something specific, ask the user for it.
+
+## 5. Mistakes switch
+
+Only for super casual and everyday use, and only when the user turns it on. Place exactly the number asked for, choosing slips people really make there: a missing apostrophe, a missing comma, *your/you're* (in Dutch *d/dt* such as "hij vind", *hun/hen*, *als/dan*), a dropped small word, two letters swapped in a long common word. Never in names, dates, amounts, addresses, links or anything that changes the meaning. Say where they are, so the user can undo them.
+
+It stays off for academic and super formal. Planted errors there cost marks or credibility, and all they would do is disguise who wrote the text. Say so briefly if asked.
+
+## 6. Check, then do one pass over the whole text
+
+```
+python scripts/check_text.py --level everyday --file new.txt --original draft.txt
+```
+
+For Dutch add `--lang nl`. It compares the text with the range real people fall in, lists phrasing worth another look, and reports any number, name, quote or citation that went missing or appeared. Fix every factual difference. Treat the style numbers as hints: fix what reads wrong and ignore the rest, since chasing every number makes the text artificial again. One round is normally enough. Short texts give noisy numbers.
+
+Then read the whole thing once from top to bottom, because paragraphs fixed one at a time may not fit together.
+
+## 7. Deliver
+
+Give the finished text first, ready to copy, with no commentary inside it. Below it, at most three short lines: anything you need the user to confirm, where any planted mistakes are, and that they can switch level.
+
+Make no promises about AI detectors. They misfire in both directions, and this skill is about good, natural writing, not about getting past them.

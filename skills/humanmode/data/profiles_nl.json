@@ -1,0 +1,970 @@
+{
+ "super_casual": {
+  "sent_mean": {
+   "low": 7.8,
+   "mid": 8.9,
+   "high": 10.3,
+   "avg": 8.9
+  },
+  "sent_sd": {
+   "low": 4.6,
+   "mid": 5.4,
+   "high": 6.3,
+   "avg": 5.5
+  },
+  "sent_median": {
+   "low": 7.0,
+   "mid": 8,
+   "high": 9.5,
+   "avg": 8
+  },
+  "short_le7": {
+   "low": 34.4,
+   "mid": 47.5,
+   "high": 58.5,
+   "avg": 47.3
+  },
+  "long_ge30": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.0
+  },
+  "comma_1000": {
+   "low": 19.9,
+   "mid": 31.5,
+   "high": 43.2,
+   "avg": 32.0
+  },
+  "comma_before_maar": {
+   "low": 0.0,
+   "mid": 50.0,
+   "high": 100.0,
+   "avg": 45.6
+  },
+  "comma_maar_fullclause": {
+   "low": 0.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 66.6
+  },
+  "comma_before_want": {
+   "low": 0.0,
+   "mid": 50.0,
+   "high": 100.0,
+   "avg": 56.0
+  },
+  "comma_before_omdat": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 100.0,
+   "avg": 8.7
+  },
+  "comma_before_dat": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 22.2,
+   "avg": 6.7
+  },
+  "comma_en_fullclause": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 100.0,
+   "avg": 17.9
+  },
+  "oxford": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 8.6
+  },
+  "start_maar": {
+   "low": 0.0,
+   "mid": 2.38,
+   "high": 5.71,
+   "avg": 2.12
+  },
+  "start_en": {
+   "low": 0.0,
+   "mid": 2.44,
+   "high": 5.71,
+   "avg": 2.55
+  },
+  "start_dus": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.56,
+   "avg": 0.55
+  },
+  "start_echter": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.02
+  },
+  "start_daarnaast_etc": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.25
+  },
+  "start_ik": {
+   "low": 4.88,
+   "mid": 10.0,
+   "high": 17.95,
+   "avg": 10.0
+  },
+  "start_dit": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 4.55,
+   "avg": 1.51
+  },
+  "start_daarom": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.56,
+   "avg": 0.66
+  },
+  "echter_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.16
+  },
+  "dash_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.33
+  },
+  "emdash_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.0
+  },
+  "semicolon_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.93,
+   "avg": 1.61
+  },
+  "colon_1000": {
+   "low": 0.0,
+   "mid": 2.72,
+   "high": 5.7,
+   "avg": 2.19
+  },
+  "exclam_1000": {
+   "low": 2.82,
+   "mid": 8.6,
+   "high": 17.09,
+   "avg": 9.5
+  },
+  "quest_1000": {
+   "low": 8.4,
+   "mid": 16.71,
+   "high": 25.94,
+   "avg": 16.83
+  },
+  "ellipsis_1000": {
+   "low": 0.0,
+   "mid": 5.46,
+   "high": 11.24,
+   "avg": 5.13
+  },
+  "paren_1000": {
+   "low": 0.0,
+   "mid": 2.8,
+   "high": 5.75,
+   "avg": 2.7
+  },
+  "particles_1000": {
+   "low": 16.44,
+   "mid": 25.79,
+   "high": 38.67,
+   "avg": 27.15
+  },
+  "worden_1000": {
+   "low": 0.0,
+   "mid": 2.87,
+   "high": 8.57,
+   "avg": 3.83
+  },
+  "short_forms_1000": {
+   "low": 0.0,
+   "mid": 2.72,
+   "high": 5.71,
+   "avg": 2.05
+  },
+  "je_vs_u": {
+   "low": 100.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 98.1
+  },
+  "lower_start": {
+   "low": 0.0,
+   "mid": 4.0,
+   "high": 11.5,
+   "avg": 5.2
+  },
+  "no_end_punct": {
+   "low": 12.0,
+   "mid": 20.8,
+   "high": 31.0,
+   "avg": 21.5
+  },
+  "waardoor_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.058
+  },
+  "omte_1000": {
+   "low": 0.0,
+   "mid": 2.85,
+   "high": 8.4,
+   "avg": 3.86
+  },
+  "nietalleen_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.125
+  },
+  "ai_words_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.841,
+   "avg": 0.69
+  }
+ },
+ "everyday": {
+  "sent_mean": {
+   "low": 13.0,
+   "mid": 16.1,
+   "high": 20.0,
+   "avg": 16.0
+  },
+  "sent_sd": {
+   "low": 6.2,
+   "mid": 8.4,
+   "high": 11.6,
+   "avg": 9.367
+  },
+  "sent_median": {
+   "low": 11.5,
+   "mid": 15.0,
+   "high": 18.5,
+   "avg": 14.333
+  },
+  "short_le7": {
+   "low": 4.3,
+   "mid": 14.7,
+   "high": 28.6,
+   "avg": 16.767
+  },
+  "long_ge30": {
+   "low": 0.0,
+   "mid": 7.4,
+   "high": 18.2,
+   "avg": 8.0
+  },
+  "comma_1000": {
+   "low": 21.3,
+   "mid": 34.2,
+   "high": 48.5,
+   "avg": 34.767
+  },
+  "comma_before_maar": {
+   "low": 0.0,
+   "mid": 60.0,
+   "high": 100.0,
+   "avg": 60.2
+  },
+  "comma_maar_fullclause": {
+   "low": 0.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 77.233
+  },
+  "comma_before_want": {
+   "low": 0.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 65.467
+  },
+  "comma_before_omdat": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 100.0,
+   "avg": 21.033
+  },
+  "comma_before_dat": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 20.0,
+   "avg": 5.1
+  },
+  "comma_en_fullclause": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 50.0,
+   "avg": 13.433
+  },
+  "oxford": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 4.3
+  },
+  "start_maar": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 7.14,
+   "avg": 2.457
+  },
+  "start_en": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 6.9,
+   "avg": 2.55
+  },
+  "start_dus": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.78,
+   "avg": 0.423
+  },
+  "start_echter": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.103
+  },
+  "start_daarnaast_etc": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 5.13,
+   "avg": 1.757
+  },
+  "start_ik": {
+   "low": 0.0,
+   "mid": 5.71,
+   "high": 16.13,
+   "avg": 6.993
+  },
+  "start_dit": {
+   "low": 0.0,
+   "mid": 2.44,
+   "high": 7.69,
+   "avg": 2.89
+  },
+  "start_daarom": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 3.85,
+   "avg": 1.013
+  },
+  "echter_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.43,
+   "avg": 0.523
+  },
+  "dash_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.74,
+   "avg": 0.8
+  },
+  "emdash_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.007
+  },
+  "semicolon_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.55,
+   "avg": 0.693
+  },
+  "colon_1000": {
+   "low": 0.0,
+   "mid": 2.23,
+   "high": 6.26,
+   "avg": 2.65
+  },
+  "exclam_1000": {
+   "low": 0.0,
+   "mid": 1.46,
+   "high": 6.61,
+   "avg": 2.337
+  },
+  "quest_1000": {
+   "low": 0.0,
+   "mid": 2.29,
+   "high": 8.36,
+   "avg": 3.173
+  },
+  "ellipsis_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 3.67,
+   "avg": 1.227
+  },
+  "paren_1000": {
+   "low": 0.0,
+   "mid": 2.2,
+   "high": 7.96,
+   "avg": 3.04
+  },
+  "particles_1000": {
+   "low": 3.5,
+   "mid": 11.09,
+   "high": 24.84,
+   "avg": 12.707
+  },
+  "worden_1000": {
+   "low": 0.0,
+   "mid": 5.36,
+   "high": 12.35,
+   "avg": 6.39
+  },
+  "short_forms_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.72,
+   "avg": 0.96
+  },
+  "je_vs_u": {
+   "low": 100.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 96.733
+  },
+  "lower_start": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 1.4
+  },
+  "no_end_punct": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 28.6,
+   "avg": 6.4
+  },
+  "waardoor_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.155,
+   "avg": 0.397
+  },
+  "omte_1000": {
+   "low": 0.0,
+   "mid": 4.89,
+   "high": 9.9,
+   "avg": 5.083
+  },
+  "nietalleen_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.227,
+   "avg": 0.419
+  },
+  "ai_words_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 3.992,
+   "avg": 1.241
+  }
+ },
+ "academic": {
+  "sent_mean": {
+   "low": 13.2,
+   "mid": 18,
+   "high": 24.4,
+   "avg": 18.85
+  },
+  "sent_sd": {
+   "low": 5.7,
+   "mid": 8.1,
+   "high": 12.3,
+   "avg": 9.75
+  },
+  "sent_median": {
+   "low": 12.5,
+   "mid": 17,
+   "high": 23,
+   "avg": 17.5
+  },
+  "short_le7": {
+   "low": 0.0,
+   "mid": 8.3,
+   "high": 21.2,
+   "avg": 9.6
+  },
+  "long_ge30": {
+   "low": 0.0,
+   "mid": 9.4,
+   "high": 28.6,
+   "avg": 13.3
+  },
+  "comma_1000": {
+   "low": 17.9,
+   "mid": 30.4,
+   "high": 47.6,
+   "avg": 33.25
+  },
+  "comma_before_maar": {
+   "low": 0.0,
+   "mid": 83.3,
+   "high": 100.0,
+   "avg": 74.2
+  },
+  "comma_maar_fullclause": {
+   "low": 0.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 89.35
+  },
+  "comma_before_want": {
+   "low": 0.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 84.25
+  },
+  "comma_before_omdat": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 100.0,
+   "avg": 36.4
+  },
+  "comma_before_dat": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 11.1,
+   "avg": 3.1
+  },
+  "comma_en_fullclause": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 33.3,
+   "avg": 9.9
+  },
+  "oxford": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 2.4
+  },
+  "start_maar": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 6.9,
+   "avg": 1.645
+  },
+  "start_en": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 4.26,
+   "avg": 0.86
+  },
+  "start_dus": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.11
+  },
+  "start_echter": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.155
+  },
+  "start_daarnaast_etc": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 8.33,
+   "avg": 3.135
+  },
+  "start_ik": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.175
+  },
+  "start_dit": {
+   "low": 0.0,
+   "mid": 4.88,
+   "high": 13.04,
+   "avg": 6.02
+  },
+  "start_daarom": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 6.45,
+   "avg": 2.525
+  },
+  "echter_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.83,
+   "avg": 0.875
+  },
+  "dash_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 5.25,
+   "avg": 1.61
+  },
+  "emdash_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.005
+  },
+  "semicolon_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.84,
+   "avg": 0.98
+  },
+  "colon_1000": {
+   "low": 0.0,
+   "mid": 2.0,
+   "high": 7.19,
+   "avg": 3.125
+  },
+  "exclam_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 1.49,
+   "avg": 0.26
+  },
+  "quest_1000": {
+   "low": 0.0,
+   "mid": 1.61,
+   "high": 7.97,
+   "avg": 2.185
+  },
+  "ellipsis_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 1.56,
+   "avg": 0.335
+  },
+  "paren_1000": {
+   "low": 0.0,
+   "mid": 4.02,
+   "high": 17.6,
+   "avg": 8.945
+  },
+  "particles_1000": {
+   "low": 0.0,
+   "mid": 4.07,
+   "high": 13.86,
+   "avg": 5.02
+  },
+  "worden_1000": {
+   "low": 2.29,
+   "mid": 9.92,
+   "high": 18.69,
+   "avg": 10.73
+  },
+  "short_forms_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.02,
+   "avg": 0.38
+  },
+  "je_vs_u": {
+   "low": 66.7,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 82.7
+  },
+  "lower_start": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 100.0,
+   "avg": 0.3
+  },
+  "no_end_punct": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 100.0,
+   "avg": 0.7
+  },
+  "waardoor_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.309,
+   "avg": 0.535
+  },
+  "omte_1000": {
+   "low": 1.48,
+   "mid": 5.99,
+   "high": 13.51,
+   "avg": 6.18
+  },
+  "nietalleen_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.32,
+   "avg": 0.554
+  },
+  "ai_words_1000": {
+   "low": 0.0,
+   "mid": 2.674,
+   "high": 9.07,
+   "avg": 4.153
+  }
+ },
+ "super_formal": {
+  "sent_mean": {
+   "low": 14.3,
+   "mid": 18.8,
+   "high": 24.8,
+   "avg": 18.8
+  },
+  "sent_sd": {
+   "low": 7.5,
+   "mid": 10.0,
+   "high": 14.2,
+   "avg": 10.85
+  },
+  "sent_median": {
+   "low": 12,
+   "mid": 17,
+   "high": 23,
+   "avg": 17
+  },
+  "short_le7": {
+   "low": 0.0,
+   "mid": 10.7,
+   "high": 27.0,
+   "avg": 12.95
+  },
+  "long_ge30": {
+   "low": 4.0,
+   "mid": 14.8,
+   "high": 30.8,
+   "avg": 15.15
+  },
+  "comma_1000": {
+   "low": 15.3,
+   "mid": 27.7,
+   "high": 43.5,
+   "avg": 28.15
+  },
+  "comma_before_maar": {
+   "low": 0.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 77.25
+  },
+  "comma_maar_fullclause": {
+   "low": 100.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 89.9
+  },
+  "comma_before_want": {
+   "low": 100.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 98.9
+  },
+  "comma_before_omdat": {
+   "low": 0.0,
+   "mid": 100.0,
+   "high": 100.0,
+   "avg": 50.85
+  },
+  "comma_before_dat": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 14.3,
+   "avg": 3.35
+  },
+  "comma_en_fullclause": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 6.0
+  },
+  "oxford": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 1.3
+  },
+  "start_maar": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 3.85,
+   "avg": 0.89
+  },
+  "start_en": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.545
+  },
+  "start_dus": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.205
+  },
+  "start_echter": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.06
+  },
+  "start_daarnaast_etc": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 8.0,
+   "avg": 2.69
+  },
+  "start_ik": {
+   "low": 0.0,
+   "mid": 7.41,
+   "high": 23.81,
+   "avg": 9.365
+  },
+  "start_dit": {
+   "low": 0.0,
+   "mid": 3.23,
+   "high": 11.54,
+   "avg": 4.225
+  },
+  "start_daarom": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 5.26,
+   "avg": 1.42
+  },
+  "echter_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.7,
+   "avg": 0.785
+  },
+  "dash_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 5.49,
+   "avg": 1.8
+  },
+  "emdash_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.37
+  },
+  "semicolon_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.72,
+   "avg": 0.825
+  },
+  "colon_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 5.33,
+   "avg": 1.825
+  },
+  "exclam_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.59,
+   "avg": 0.67
+  },
+  "quest_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 7.58,
+   "avg": 2.18
+  },
+  "ellipsis_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.06
+  },
+  "paren_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 13.23,
+   "avg": 4.16
+  },
+  "particles_1000": {
+   "low": 0.0,
+   "mid": 2.84,
+   "high": 16.39,
+   "avg": 6.19
+  },
+  "worden_1000": {
+   "low": 2.67,
+   "mid": 8.87,
+   "high": 18.32,
+   "avg": 10.01
+  },
+  "short_forms_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.13,
+   "avg": 0.335
+  },
+  "je_vs_u": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 100.0,
+   "avg": 29.25
+  },
+  "lower_start": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 16.7,
+   "avg": 3.2
+  },
+  "no_end_punct": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 0.0,
+   "avg": 0.0
+  },
+  "waardoor_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.506,
+   "avg": 0.429
+  },
+  "omte_1000": {
+   "low": 0.0,
+   "mid": 5.41,
+   "high": 11.02,
+   "avg": 6.085
+  },
+  "nietalleen_1000": {
+   "low": 0.0,
+   "mid": 0.0,
+   "high": 2.155,
+   "avg": 0.304
+  },
+  "ai_words_1000": {
+   "low": 0.0,
+   "mid": 2.725,
+   "high": 9.579,
+   "avg": 3.99
+  }
+ }
+}
