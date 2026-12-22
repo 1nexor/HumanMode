@@ -18,7 +18,7 @@ Ask once if you don't know: "Is this your own draft, or did an AI write it?" The
 General praise of a topic (*يلعب دورًا محوريًا*) carries nothing. Say what was found.
 
 ## Example
-Draft (notes): "العينة كانت صغيرة 40 واحد بس ومعظمهم سنة أولى فمش هينفع نعمم بس موضوع التوتر كان واضح جدا"
+Draft (notes): "العينة كانت صغيرة بس 40 واحد وأغلبهن سنة أولى فما فينا نعمم بس موضوع التوتر كان واضح كتير"
 Better: "كانت العينة صغيرة، إذ اقتصرت على 40 مشاركًا معظمهم من طلاب السنة الأولى. لذلك لا يمكن تعميم النتائج على جميع الطلاب، لكن العلاقة بالتوتر كانت واضحة جدًا."
 
 ## Real passages

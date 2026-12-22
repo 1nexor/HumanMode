@@ -45,8 +45,9 @@ Everything was written before ChatGPT's release (30 November 2022). "Bundled" pa
 
 | Level | Source | Period | Use | Terms |
 |---|---|---|---|---|
-| Super casual | Talk pages of Egyptian Arabic Wikipedia | to 2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
-| Super casual | Public Egyptian Ubuntu chat room, irclogs.ubuntu.com | 2011-2016 | bundled (usernames left out), measured | as above |
+| Super casual (Syrian) | Forum, blog and website posts picked by Syrian words from FineWeb2, North Levantine part | crawled to 2022 | measured only, not bundled: the posts belong to their writers | ODC-By for the collection |
+| Super casual (Syrian) | Homsi Syrian Dialect Vocabulary Dataset, by usermma, 91 phrases picked by hand | | bundled | Apache 2.0 |
+| Super casual (Syrian) | Tatoeba, North Levantine sentences, 16 picked by hand (some writers may be Lebanese) | 2014-2022 | bundled (writer and link with each) | CC BY 2.0 |
 | Everyday | Discussion pages of Arabic Wikipedia | to 2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
 | Academic | Abstracts from open-access journals, found through DOAJ | 2005-2021 | bundled (link with each passage), measured | CC BY |
 | Super formal | UN Parallel Corpus v1.0 (Ziemski, Junczys-Dowmunt, Pouliquen 2016) | 1990-2014 | bundled, measured | free to use, credit to the United Nations |
@@ -55,7 +56,7 @@ Everything was written before ChatGPT's release (30 November 2022). "Bundled" pa
 Texts were cut into passages and whitespace was tidied. Usernames were left out of chat messages. Passages with contact details, slurs or sensitive topics were filtered out automatically, which isn't perfect.
 
 ## Known limits
-- Persian and Arabic rest on far less text than English and Dutch: about 119,000 and 71,000 words. Arabic super casual has only about 3,000 words, all Egyptian.
+- Persian and Arabic rest on far less text than English and Dutch: about 119,000 and 68,000 words, plus 84,000 words of Syrian posts that were only measured. Casual Arabic is Syrian only, and just 107 short example phrases are bundled.
 - There are no Persian or Arabic emails in it. The advice on greetings, politeness and AI habits in those two languages is general knowledge, not measurement.
 - The formal Persian is legal and partly from around 1950. Much of the formal Arabic was translated by UN staff.
 - The Persian and Arabic guides haven't been reviewed by a native-speaking editor yet.

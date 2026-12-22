@@ -18,7 +18,7 @@ Official letters, speeches, diplomatic text. Measured on about 26,000 words of A
 Get titles from the user. *معالي، سعادة، فخامة، جلالة، سمو* follow fixed rules, so don't guess.
 
 ## Example
-Draft: "إحنا زعلانين من الرسوم الجديدة وعايزين نتكلم معاكم بسرعة."
+Draft: "نحنا زعلانين من الرسوم الجديدة وبدنا نحكي معكن بسرعة."
 Better: "تحية طيبة وبعد، نعرب عن أسفنا لفرض الرسوم الجديدة دون تشاور مسبق. ونرى أن التوصل إلى حل بالتفاهم لا يزال ممكنًا، ونرجو تحديد موعد قريب لبحث هذا الأمر معكم."
 
 ## Real passages (UN Parallel Corpus v1.0)

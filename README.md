@@ -3,7 +3,7 @@
 <p align="center"><b>Make AI text sound like a person wrote it.</b><br>A free Claude plugin for English, Dutch, Persian and Arabic. More languages coming.</p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.3.0-8a2be2" alt="Version 1.3.0">
+<img src="https://img.shields.io/badge/version-1.3.1-8a2be2" alt="Version 1.3.1">
 <img src="https://img.shields.io/badge/license-MIT-8a2be2" alt="MIT license">
 <img src="https://img.shields.io/badge/languages-English%20%7C%20Dutch%20%7C%20Persian%20%7C%20Arabic-8a2be2" alt="English, Dutch, Persian and Arabic">
 </p>
@@ -60,7 +60,7 @@ It comes with about 25,000 real human passages. The plugin's own scripts run wit
 ## Good to know
 - It makes no promises about AI detectors. Those often get it wrong, in both directions.
 - For school work it asks whose text it is first. It helps you improve your own writing, and it won't disguise AI work as yours.
-- Persian and Arabic are new and rest on fewer texts than English and Dutch. Casual Arabic is Egyptian for now. Do you speak one of them? [Tell me what sounds off](https://github.com/1nexor/HumanMode/issues).
+- Persian and Arabic are new and rest on fewer texts than English and Dutch. Casual Arabic is Syrian. Do you speak one of them? [Tell me what sounds off](https://github.com/1nexor/HumanMode/issues).
 - Read the result before you send it.
 
 ## What's inside

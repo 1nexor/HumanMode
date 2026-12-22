@@ -39,7 +39,7 @@ Follow the language of the text. Dutch has its own level files, passages and ran
 - the percentages, commas and English words in section 4 don't apply, but the habits do;
 - think in the language itself. Use ، ؛ ؟ and « », and keep the digits the way the user writes them;
 - Persian: choose between spoken (شکسته) and standard spelling first, and between تو and شما;
-- Arabic: super casual means a dialect. Only Egyptian is measured, on a small set. Ask which dialect if it isn't clear, and say so when it isn't Egyptian;
+- Arabic: super casual means a dialect. Syrian is the default and the only one measured. If the user writes another dialect, keep theirs and say it isn't measured;
 - these sets are smaller than the English and Dutch ones, so trust the user's own samples over the numbers.
 
 Talk to the user in the language they use with you, which may differ from the text's. For any other language, say the skill has no measured texts for it and offer to do your best from the user's own samples.

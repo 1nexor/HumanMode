@@ -2,7 +2,7 @@
 
 Emails, messages to companies, landlords, colleagues, teachers. Simple standard Arabic that works in every country. Measured on about 13,000 words of messages Arabic speakers from different countries wrote to each other in online discussions up to 2021. There is no open collection of Arabic emails, so the email conventions are general knowledge.
 
-A quick message to a shop or colleague may be in dialect. If the user's draft is, keep it and use the super casual file for the dialect.
+A quick message to a shop or colleague may be in dialect. If the user's draft is, keep it and use the super casual file, which is Syrian.
 
 ## Who is it to?
 Man, woman or group changes the verbs and pronouns (*لديكَ، لديكِ، لديكم*). *حضرتك* or the plural *كم* is polite and safe. Keep one form. Ask if it isn't clear.
@@ -11,7 +11,7 @@ Greeting and closing: "السلام عليكم" or "مرحبًا أستاذ ..."
 
 ## What people do
 - **13.4 words a sentence** on average. 32.2% have 7 or fewer, 7.3% have 30 or more.
-- **53.7 commas per 1,000 words**. A comma stands before but-words (لكن) 57.7% of the time.
+- **53.7 commas per 1,000 words**. A comma stands before but-words (لكن) 58.4% of the time.
 - **Direct verbs, not تم and قام بـ**: "أرسلتُ الطلب", not "تم إرسال الطلب من قبلي" or "قمت بإرسال".
 - **Small opinions**: *أعتقد، أرى أن، ربما، على ما أظن، في رأيي*.
 - **Ask directly**: "هل يمكنكم...؟", "أرجو...". One *أرجو* is enough.

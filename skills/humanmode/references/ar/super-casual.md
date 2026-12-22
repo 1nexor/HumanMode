@@ -1,32 +1,41 @@
-# Super casual (Arabic)
+# Super casual (Arabic, Syrian)
 
-Texting friends and family. **People text in their own dialect, not in standard Arabic**, so the dialect comes first. Use the one in the user's text; if you can't tell, ask: Egyptian, Levantine, Gulf, Iraqi or Maghrebi?
+Texting friends and family. **People text in their own dialect, not in standard Arabic.** This file is Syrian (شامي, mostly Damascus and Homs usage), and Syrian is the default. If the user's own text is clearly in another dialect, keep theirs, say that only Syrian is measured here, and lean on their messages. Never blend dialects.
 
-**Only Egyptian is measured here, and on a small set**: about 3,000 words from Egyptian public chats and discussions, up to 2021. For any other dialect say that you have no measured texts, lean on the user's own messages, and keep it simple. Never blend dialects.
+Measured on about 84,000 words from 2,315 Syrian posts on forums, blogs and websites, up to 2022. The posts were picked by their Syrian words and have at least 12 words each, so they are longer than texting, and dialect words are over-represented. A few may come from neighbouring countries.
 
-## What people do (Egyptian)
-- **12.6 words a sentence** on average. 36.3% have 7 or fewer, 6.9% have 30 or more.
-- **16.9 commas per 1,000 words**. A comma stands before but-words (لكن) 28.6% of the time. Many of these come from discussions, so real texting is shorter still. Split a long thought into two messages.
-- **Dialect words carry it**: *مش، ده/دي، اللي، عشان، كده، بس، زي، لسه، كمان، عايز، دلوقتي، ليه، ازاي، إيه*. They turn up 106 times per 1,000 words. Standard *ليس، الذي، لأن، الآن، كيف* gives a text away at once.
-- **Verbs with بـ and هـ/حـ**: "بيقول", "هاجي", "هنروح". Negation: *مش* or *ما...ش*.
-- **Loose spelling**: hamza often dropped (*انا، او، ان*), ى for ي at the end, ه for ة. Keep one habit through the message.
-- No tashkeel. The final full stop is missing in 43% of texts.
-- Openers that really occur: *طيب، بس، انا، لو، بجد، ممكن*.
+## What people do
+- **Real texting is shorter than these posts.** The posts average 20.8 words a sentence, because people string thoughts together without full stops. For a chat, split into short messages.
+- **Few commas**: 22.9 per 1,000 words. Leave them out of a short message.
+- **50% end without a full stop** or other mark.
+- **عم for what is happening now**: "عم بشتغل", "شو عم تعمل؟". **رح for the future**: "رح اتأخر شوي".
+- **بدي، بدك، بدو** for wanting. Standard *أريد* gives a text away at once.
+- **Negation with ما and مو**: "ما بعرف", "مو هيك القصة". *مش* occurs too, about five times less often than *مو*.
+- **Words that carry it**: *شو، ليش، وين، هيك، هاد، كتير، شوي، متل، كمان، بس، حدا، شي، منيح، لسا، يعني، يلي/اللي*. For "now" both *هلق* and *هلأ*; for "because of" *مشان*, less often *منشان*.
+- **ث often becomes ت**: *كتير، متل, تاني*.
+- **ـو for "his/him"**: *بيتو، معو، انو*. Many also write ـه. Follow the user, otherwise pick one.
+- **Loose hamza**: *انا، انت، اذا*. No tashkeel.
+- Openers that really occur: *بس، يعني، انا، شو، لك، هلأ، طيب، ليش*.
 
-For orientation, unmeasured: Levantine *مو/مش، هاد، شو، هلق، بدي*; Gulf *مو، هذا، وش/شنو، الحين، أبي*; Iraqi *مو، هذا، شنو، هسه، أريد*; Moroccan *ماشي، هاد، شنو، دابا، بغيت*. Let the user check these.
+Not Syrian: Egyptian *عايز، ازاي، دلوقتي، كده*; Gulf *أبي، وش، الحين*; Lebanese *هيدا، هيدي*.
 
-Match the gender of the person addressed (*عايز/عايزة، انت/انتي*). Ask if the draft doesn't show it.
+Match the gender of the person addressed (*بدك/بدِك، كيفك، خبرني/خبريني*). Ask if the draft doesn't show it.
 
 ## Example
 Draft: "مرحبًا، أود إعلامك بأنني لن أتمكن من الحضور غدًا للأسف، ولكنني متاح يوم السبت إذا كان ذلك يناسبك."
-Better (Egyptian): "مش هعرف اجي بكرة" / "السبت فاضي لو ينفعك"
+Better: "ما رح اقدر اجي بكرا" / "بس السبت فاضي اذا بيناسبك"
 
-## Real messages (Egyptian)
-- بس انا وحش جدا فى الانجليزى
-- بجد عملوا مجهود رائع بجد
-- انا اصل اللى شدنى للغه برمجه بايثون انه بتشتغل تحت اى منصه
-- وانا حنزله من النت باذن الله
-- من غير جهودهم كان الوصول للمرحله صعب جدا يحصل. و و عملو كتير عشان تطوير ويكيبيديا مصرى. (Egyptian Arabic Wikipedia talk page, CC BY-SA 3.0, 2020, https://arz.wikipedia.org/wiki/ويكيبيديا:صالون_المناقشه/ارشيف_14)
-- حط بس كل الاراء و النظريات عشان تبقى مقاله موزونه و ياريت شوية مصادر. (Egyptian Arabic Wikipedia talk page, CC BY-SA 3.0, 2010, https://arz.wikipedia.org/wiki/نقاش:استعمار)
-- وجود حد زي حضرتك يدي من وقته كل شهر او كل شهرين ساعة سيشن للفريق
-- كويس قولى بس اسم واحد فيهم يكون كويس جدا بالنسبالى
+## Real phrases
+Everyday phrases written down by a speaker from Homs (Homsi Syrian Dialect Vocabulary Dataset, Apache 2.0), good for wording and not for message length.
+- خبرني شو صار
+- ما معي مصاري هلق
+- رح أتأخر شوي
+- بدي أروح ع البيت
+- ما بعرف شو أعمل
+- اتصل فيني بكرا
+- مو هيك القصة
+- وين كنت امبارح
+- ما بيهون علي تسوي هيك
+- ما في داعي للزعل
+- هاد كتير غالي
+- شو رأيك نروح

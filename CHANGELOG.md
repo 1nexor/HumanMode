@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.1
+- Casual Arabic is now Syrian instead of Egyptian
+
 ## 1.3.0
 - Added Persian and Arabic (Arabic super casual is Egyptian for now)
 - About 7,500 new example texts
