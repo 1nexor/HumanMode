@@ -1,15 +1,25 @@
 """Find real human passages on the same topic and level as a piece of text.
-usage: python find_examples.py --level academic --text "paragraph" [-n 6] [--source essays] [--lang nl]
+usage: python find_examples.py --level academic --text "paragraph" [-n 6] [--source essays] [--lang nl|fa|ar]
        python find_examples.py --level everyday --file draft.txt      (runs once per paragraph)
        python find_examples.py --level super_casual --random -n 25"""
-import argparse,glob,json,math,os,random,re,sys
+import argparse,json,math,os,random,re,sys
 from collections import Counter
 sys.stdout.reconfigure(encoding='utf-8')
 LV=['super_casual','everyday','academic','super_formal']
 STOP=set("the a an and or but of to in on for with at by from as is are was were be been it its this that these those i you he she we they my your our their me him her us them not no do does did have has had will would can could should may might so if then than there here what which who when how all any some more most very just also about into over out up".split())
 STOPNL=set("de het een en of maar want dat die dit deze van in op te ten ter met voor aan bij uit over om door naar tot als dan er is zijn was waren wordt worden werd heeft hebben had ben bent ik je jij u hij ze zij we wij jullie mijn jouw uw haar hun hen hem mij me ons onze niet geen ook nog al wel toch zo heel erg meer veel wat wie waar hoe kan kunnen zou zouden moet moeten gaat gaan zal zullen".split())
-NL=False
+NL=RTL=False
+STOPRTL=set('و در به از که را رو این آن با برای یک هم تا است بود شد می من ما شما او ها های یا هر اما ولی اگر في من على إلى الى أن ان عن مع هذا هذه التي الذي ما لا هو هي كان كانت قد كل أو او ثم إن لم بين بعد كما ذلك'.split())
+def data(*p):
+    d=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data',*p)
+    return '\\\\?\\'+d if os.name=='nt' and not d.startswith('\\\\') else d  # Windows refuses paths over 260 characters otherwise
 def tok(t):
+    if RTL:
+        t=re.sub('[\u064b-\u0652\u0640]','',t.replace('ي','ی').replace('ى','ی').replace('ك','ک').replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ة','ه')); out=[]
+        for w in re.findall('[\u0621-\u06d3]+',t):
+            if w in STOPRTL or len(w)<3: continue
+            w=re.sub('^(?:وال|بال|لل|ال)(?=.{3})','',w); w=re.sub('(?<=...)(?:های|ها|ات|ون|ین)$','',w); out.append(w)
+        return out
     if NL:
         out=[]
         for w in re.findall(r"[a-zà-ÿ]+",t.lower()):
@@ -25,12 +35,14 @@ def tok(t):
             if w.endswith(s) and len(w)-len(s)>=4: w=w[:-len(s)]; break
         out.append(w)
     return out
+STOPRTL={re.sub('[أإآ]','ا',w.replace('ي','ی').replace('ى','ی').replace('ك','ک')) for w in STOPRTL}
 def main():
-    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=LV); a.add_argument('--lang',default='en',choices=['en','nl']); a.add_argument('--text'); a.add_argument('--file'); a.add_argument('-n',type=int,default=6); a.add_argument('--source',default=''); a.add_argument('--random',action='store_true'); a=a.parse_args()
-    global NL; NL=a.lang=='nl'
-    d=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data',a.lang); B=[]
-    for p in sorted(glob.glob(os.path.join(d,a.level+'-*.jsonl'))):
-        with open(p,encoding='utf8') as f: B+=[json.loads(l) for l in f]
+    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=LV); a.add_argument('--lang',default='en',choices=['en','nl','fa','ar']); a.add_argument('--text'); a.add_argument('--file'); a.add_argument('-n',type=int,default=6); a.add_argument('--source',default=''); a.add_argument('--random',action='store_true'); a=a.parse_args()
+    global NL,RTL; NL=a.lang=='nl'; RTL=a.lang in('fa','ar')
+    d=data(a.lang); B=[]
+    for p in sorted(os.listdir(d)):
+        if not(p.startswith(a.level+'-') and p.endswith('.jsonl')): continue
+        with open(os.path.join(d,p),encoding='utf8') as f: B+=[json.loads(l) for l in f]
     B=[b for b in B if a.source.lower() in b['source'].lower()]
     if not B: sys.exit('no passages match that source')
     show=lambda b:print(f"[{b['source']}; {b['cite']}] {b['text']}\n")

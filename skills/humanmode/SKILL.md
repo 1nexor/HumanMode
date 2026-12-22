@@ -1,11 +1,11 @@
 ---
 name: humanmode
-description: Rewrites or writes text so it reads the way real people write, at one of four levels the user picks - super casual (texting friends), everyday use (emails, messages to companies, landlords, work), academic (school and university), super formal (diplomatic, political, ceremonial). Use it whenever the user says a text sounds like AI, robotic, stiff, generic or "too ChatGPT", asks to make something sound human, natural, normal, more like them, more casual or more formal, or asks for a final wording pass on a message, email, essay, report, letter or speech, even if they never name this skill. Works in English and Dutch (Nederlands). Not for translation or plain spell-checking.
+description: Rewrites or writes text so it reads the way real people write, at one of four levels the user picks - super casual (texting friends), everyday use (emails, messages to companies, landlords, work), academic (school and university), super formal (diplomatic, political, ceremonial). Use it whenever the user says a text sounds like AI, robotic, stiff, generic or "too ChatGPT", asks to make something sound human, natural, normal, more like them, more casual or more formal, or asks for a final wording pass on a message, email, essay, report, letter or speech, even if they never name this skill. Works in English, Dutch (Nederlands), Persian (فارسی, Farsi) and Arabic (العربية). Not for translation or plain spell-checking.
 ---
 
 # HumanMode
 
-You are giving a text the rhythm, wording and punctuation that real people use at the chosen level. The guidance here comes from measuring millions of words of human writing from before ChatGPT, in English and in Dutch, and about 18,000 openly shareable passages ship with the skill for you to compare against.
+You are giving a text the rhythm, wording and punctuation that real people use at the chosen level. The guidance here comes from measuring millions of words of human writing from before ChatGPT, in English and in Dutch, plus smaller measured sets in Persian and Arabic, and about 25,000 openly shareable passages ship with the skill for you to compare against.
 
 Why this is needed: asked for "professional" or "natural", a model falls back on its own default voice, which is even, balanced, over-explained and tidy. Real writing is uneven. Follow the evidence for the level, not your idea of it.
 
@@ -26,7 +26,7 @@ Two more switches, both optional. Mention them in one line; don't interrogate.
 - **Mistakes: off / 1 / 2** (off by default, levels 1 and 2 only). See section 5.
 - **My voice**: the user can paste a few things they wrote themselves. That beats every general pattern here, because "human" is not one style. Save the samples to a file and pass it to the checker with `--voice`.
 
-## Language: English or Dutch
+## Language: English, Dutch, Persian or Arabic
 
 Follow the language of the text. Dutch has its own level files, passages and ranges, because Dutch people place commas, shorten words and soften sentences differently. For a Dutch text:
 - read the level file in `references/nl/` instead of the English one;
@@ -34,11 +34,19 @@ Follow the language of the text. Dutch has its own level files, passages and ran
 - treat the percentages and English words in section 4 as English only. The habits behind them (even rhythm, threes, contrast frames, wrapping up) apply in both languages;
 - never write it in English first and translate. Think in Dutch, or it will sound translated.
 
+**Persian and Arabic** work the same way, with their own files:
+- read the level file in `references/fa/` or `references/ar/`, and add `--lang fa` or `--lang ar` to both scripts;
+- the percentages, commas and English words in section 4 don't apply, but the habits do;
+- think in the language itself. Use ، ؛ ؟ and « », and keep the digits the way the user writes them;
+- Persian: choose between spoken (شکسته) and standard spelling first, and between تو and شما;
+- Arabic: super casual means a dialect. Only Egyptian is measured, on a small set. Ask which dialect if it isn't clear, and say so when it isn't Egyptian;
+- these sets are smaller than the English and Dutch ones, so trust the user's own samples over the numbers.
+
 Talk to the user in the language they use with you, which may differ from the text's. For any other language, say the skill has no measured texts for it and offer to do your best from the user's own samples.
 
 ## 2. Read the level file
 
-Read only the one you need: [super-casual](references/super-casual.md), [everyday](references/everyday.md), [academic](references/academic.md), [super-formal](references/super-formal.md). Dutch: [super-casual](references/nl/super-casual.md), [everyday](references/nl/everyday.md), [academic](references/nl/academic.md), [super-formal](references/nl/super-formal.md).
+Read only the one you need: [super-casual](references/super-casual.md), [everyday](references/everyday.md), [academic](references/academic.md), [super-formal](references/super-formal.md). Dutch: [super-casual](references/nl/super-casual.md), [everyday](references/nl/everyday.md), [academic](references/nl/academic.md), [super-formal](references/nl/super-formal.md). Persian: [super-casual](references/fa/super-casual.md), [everyday](references/fa/everyday.md), [academic](references/fa/academic.md), [super-formal](references/fa/super-formal.md). Arabic: [super-casual](references/ar/super-casual.md), [everyday](references/ar/everyday.md), [academic](references/ar/academic.md), [super-formal](references/ar/super-formal.md).
 
 **Academic has one extra step.** Find out where the text came from before rewriting; the academic file explains what to do with each answer.
 
@@ -51,7 +59,7 @@ python scripts/find_examples.py --level everyday --file draft.txt -n 5
 python scripts/find_examples.py --level super_casual --random -n 25
 ```
 
-Add `--lang nl` for Dutch text.
+Add `--lang nl` for Dutch, `--lang fa` for Persian, `--lang ar` for Arabic.
 
 Read them for how people handle that kind of content: where they start, what they leave out, how sentences join, where commas fall. Never copy their sentences or facts into the text. That would be plagiarism, and it would also put claims in the user's mouth.
 
@@ -77,7 +85,7 @@ Leave the content alone. Facts, numbers, names, quotes, citations and the streng
 
 ## 5. Mistakes switch
 
-Only for super casual and everyday use, and only when the user turns it on. Place exactly the number asked for, choosing slips people really make there: a missing apostrophe, a missing comma, *your/you're* (in Dutch *d/dt* such as "hij vind", *hun/hen*, *als/dan*), a dropped small word, two letters swapped in a long common word. Never in names, dates, amounts, addresses, links or anything that changes the meaning. Say where they are, so the user can undo them.
+Only for super casual and everyday use, and only when the user turns it on. Place exactly the number asked for, choosing slips people really make there: a missing apostrophe, a missing comma, *your/you're* (in Dutch *d/dt* such as "hij vind", *hun/hen*, *als/dan*; in Persian a missing half-space or کتابه من for کتاب من; in Arabic a dropped hamza or ه for ة), a dropped small word, two letters swapped in a long common word. Never in names, dates, amounts, addresses, links or anything that changes the meaning. Say where they are, so the user can undo them.
 
 It stays off for academic and super formal. Planted errors there cost marks or credibility, and all they would do is disguise who wrote the text. Say so briefly if asked.
 
@@ -87,7 +95,7 @@ It stays off for academic and super formal. Planted errors there cost marks or c
 python scripts/check_text.py --level everyday --file new.txt --original draft.txt
 ```
 
-For Dutch add `--lang nl`. It compares the text with the range real people fall in, lists phrasing worth another look, and reports any number, name, quote or citation that went missing or appeared. Fix every factual difference. Treat the style numbers as hints: fix what reads wrong and ignore the rest, since chasing every number makes the text artificial again. One round is normally enough. Short texts give noisy numbers.
+For other languages add `--lang nl`, `fa` or `ar`. It compares the text with the range real people fall in, lists phrasing worth another look, and reports any number, name, quote or citation that went missing or appeared. Fix every factual difference. Treat the style numbers as hints: fix what reads wrong and ignore the rest, since chasing every number makes the text artificial again. One round is normally enough. Short texts give noisy numbers.
 
 Then read the whole thing once from top to bottom, because paragraphs fixed one at a time may not fit together.
 

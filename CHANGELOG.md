@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+- Added Persian and Arabic (Arabic super casual is Egyptian for now)
+- About 7,500 new example texts
+- Fixed: example search failed on Windows when the plugin sat in a very long folder path
+
 ## 1.2.0
 - First public release
 - Example texts replaced with openly shareable ones

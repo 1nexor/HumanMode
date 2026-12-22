@@ -1,6 +1,6 @@
 # Where the human text comes from
 
-Everything was written before ChatGPT's release (30 November 2022). "Bundled" passages are in `data/en` and `data/nl`, each with its source and licence. "Measured" texts only fed the statistics in `data/profiles*.json`; none of their text is included.
+Everything was written before ChatGPT's release (30 November 2022). "Bundled" passages are in `data/en`, `data/nl`, `data/fa` and `data/ar`, each with its source and licence. "Measured" texts only fed the statistics in `data/profiles*.json`; none of their text is included.
 
 ## English
 
@@ -32,10 +32,33 @@ Everything was written before ChatGPT's release (30 November 2022). "Bundled" pa
 | Super formal | Letters from ministers to the Tweede Kamer | to Oct 2022 | bundled, measured | public government documents |
 | Comparison | Dutch answers by GPT-4 (ultra_feedback_dutch) | 2023 | measured, as the AI side | Apache 2.0 |
 
+## Persian
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Public Iranian Ubuntu chat room, irclogs.ubuntu.com | 2011-2020 | bundled (usernames left out), measured | publicly logged; the archive is listed as public domain by the Common Pile |
+| Everyday | Discussion pages of Persian Wikipedia | to 2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Academic | Abstracts from open-access journals, found through DOAJ | 2005-2021 | bundled (link with each passage), measured | CC BY |
+| Super formal | Persian texts of treaties and declarations, and parliament debates of 1947-1953, from Persian Wikisource | to 1953; treaties later | bundled (link with each passage), measured | published there as public domain |
+
+## Arabic
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Talk pages of Egyptian Arabic Wikipedia | to 2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Super casual | Public Egyptian Ubuntu chat room, irclogs.ubuntu.com | 2011-2016 | bundled (usernames left out), measured | as above |
+| Everyday | Discussion pages of Arabic Wikipedia | to 2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Academic | Abstracts from open-access journals, found through DOAJ | 2005-2021 | bundled (link with each passage), measured | CC BY |
+| Super formal | UN Parallel Corpus v1.0 (Ziemski, Junczys-Dowmunt, Pouliquen 2016) | 1990-2014 | bundled, measured | free to use, credit to the United Nations |
+
 ## Changes made to the passages
 Texts were cut into passages and whitespace was tidied. Usernames were left out of chat messages. Passages with contact details, slurs or sensitive topics were filtered out automatically, which isn't perfect.
 
 ## Known limits
+- Persian and Arabic rest on far less text than English and Dutch: about 119,000 and 71,000 words. Arabic super casual has only about 3,000 words, all Egyptian.
+- There are no Persian or Arabic emails in it. The advice on greetings, politeness and AI habits in those two languages is general knowledge, not measurement.
+- The formal Persian is legal and partly from around 1950. Much of the formal Arabic was translated by UN staff.
+- The Persian and Arabic guides haven't been reviewed by a native-speaking editor yet.
 - The chat rooms belong to a computer community, so some messages are about computers. Most of those were filtered out.
 - The English texting numbers rest on 30 people and slang from before 2015.
 - The Dutch casual numbers rest on Reddit comments, not private chats. There are no Dutch emails in it.

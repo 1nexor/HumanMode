@@ -1,0 +1,330 @@
+{
+"super_casual": {
+"sent_mean": {
+"avg": 5.6,
+"low": 5.1,
+"high": 6.3
+},
+"sent_sd": {
+"avg": 4.1,
+"low": 3.1,
+"high": 5.2
+},
+"short_le7": {
+"avg": 77.6,
+"low": 70.4,
+"high": 83.1
+},
+"long_ge30": {
+"avg": 0.2,
+"low": 0.0,
+"high": 1.5
+},
+"comma_1000": {
+"avg": 4.4,
+"low": 0.0,
+"high": 8.5
+},
+"comma_before_but": {
+"avg": 1.4,
+"low": 0.0,
+"high": 0.0
+},
+"semicolon_1000": {
+"avg": 0.74,
+"low": 0.0,
+"high": 2.8
+},
+"colon_1000": {
+"avg": 1.29,
+"low": 0.0,
+"high": 2.9
+},
+"emdash_1000": {
+"avg": 0.0,
+"low": 0.0,
+"high": 0.0
+},
+"exclam_1000": {
+"avg": 12.92,
+"low": 5.7,
+"high": 19.8
+},
+"quest_1000": {
+"avg": 36.53,
+"low": 19.9,
+"high": 51.3
+},
+"linkers_1000": {
+"avg": 0.23,
+"low": 0.0,
+"high": 0.0
+},
+"spoken_1000": {
+"avg": 60.2,
+"low": 44.6,
+"high": 74.3
+},
+"ai_words_1000": {
+"avg": 0.16,
+"low": 0.0,
+"high": 0.0
+},
+"no_end_punct": {
+"avg": 72.0,
+"low": 63.8,
+"high": 79.2
+},
+"halfspace_mi": {
+"avg": 33.3,
+"low": 13.3,
+"high": 53.8
+}
+},
+"everyday": {
+"sent_mean": {
+"avg": 14.5,
+"low": 12.1,
+"high": 17
+},
+"sent_sd": {
+"avg": 11.2,
+"low": 7.7,
+"high": 13.6
+},
+"short_le7": {
+"avg": 29.4,
+"low": 17.4,
+"high": 38.2
+},
+"long_ge30": {
+"avg": 9.8,
+"low": 3.7,
+"high": 16.0
+},
+"comma_1000": {
+"avg": 22.4,
+"low": 10.7,
+"high": 33.9
+},
+"comma_before_but": {
+"avg": 28.9,
+"low": 0.0,
+"high": 66.7
+},
+"semicolon_1000": {
+"avg": 1.42,
+"low": 0.0,
+"high": 5.2
+},
+"colon_1000": {
+"avg": 2.19,
+"low": 0.0,
+"high": 2.8
+},
+"emdash_1000": {
+"avg": 0.0,
+"low": 0.0,
+"high": 0.0
+},
+"exclam_1000": {
+"avg": 6.45,
+"low": 0.0,
+"high": 14.0
+},
+"quest_1000": {
+"avg": 6.45,
+"low": 2.6,
+"high": 11.2
+},
+"linkers_1000": {
+"avg": 0.76,
+"low": 0.0,
+"high": 2.8
+},
+"spoken_1000": {
+"avg": 6.3,
+"low": 0.0,
+"high": 13.4
+},
+"ai_words_1000": {
+"avg": 0.66,
+"low": 0.0,
+"high": 2.8
+},
+"no_end_punct": {
+"avg": 20.1,
+"low": 7.7,
+"high": 33.3
+},
+"halfspace_mi": {
+"avg": 54.6,
+"low": 33.3,
+"high": 72.7
+}
+},
+"academic": {
+"sent_mean": {
+"avg": 27.7,
+"low": 22.3,
+"high": 35.4
+},
+"sent_sd": {
+"avg": 15.7,
+"low": 9.5,
+"high": 22.0
+},
+"short_le7": {
+"avg": 2.3,
+"low": 0.0,
+"high": 7.1
+},
+"long_ge30": {
+"avg": 35.1,
+"low": 18.8,
+"high": 58.3
+},
+"comma_1000": {
+"avg": 43.4,
+"low": 26.0,
+"high": 62.8
+},
+"comma_before_but": {
+"avg": 54.2,
+"low": 0.0,
+"high": 100.0
+},
+"semicolon_1000": {
+"avg": 1.93,
+"low": 0.0,
+"high": 5.5
+},
+"colon_1000": {
+"avg": 0.9,
+"low": 0.0,
+"high": 2.8
+},
+"emdash_1000": {
+"avg": 0.0,
+"low": 0.0,
+"high": 0.0
+},
+"exclam_1000": {
+"avg": 0.04,
+"low": 0.0,
+"high": 0.0
+},
+"quest_1000": {
+"avg": 0.85,
+"low": 0.0,
+"high": 2.7
+},
+"linkers_1000": {
+"avg": 3.1,
+"low": 0.0,
+"high": 7.6
+},
+"spoken_1000": {
+"avg": 0.3,
+"low": 0.0,
+"high": 2.4
+},
+"ai_words_1000": {
+"avg": 4.21,
+"low": 0.0,
+"high": 8.0
+},
+"no_end_punct": {
+"avg": 1.0,
+"low": 0.0,
+"high": 0.0
+},
+"halfspace_mi": {
+"avg": 69.6,
+"low": 33.3,
+"high": 100.0
+}
+},
+"super_formal": {
+"sent_mean": {
+"avg": 33.5,
+"low": 27,
+"high": 40.3
+},
+"sent_sd": {
+"avg": 18.9,
+"low": 10.2,
+"high": 27.2
+},
+"short_le7": {
+"avg": 1.6,
+"low": 0.0,
+"high": 8.3
+},
+"long_ge30": {
+"avg": 49.4,
+"low": 30.8,
+"high": 70.0
+},
+"comma_1000": {
+"avg": 20.6,
+"low": 5.3,
+"high": 36.9
+},
+"comma_before_but": {
+"avg": 8.3,
+"low": 0.0,
+"high": 0.0
+},
+"semicolon_1000": {
+"avg": 0.41,
+"low": 0.0,
+"high": 0.0
+},
+"colon_1000": {
+"avg": 1.68,
+"low": 0.0,
+"high": 5.3
+},
+"emdash_1000": {
+"avg": 0.0,
+"low": 0.0,
+"high": 0.0
+},
+"exclam_1000": {
+"avg": 0.0,
+"low": 0.0,
+"high": 0.0
+},
+"quest_1000": {
+"avg": 0.34,
+"low": 0.0,
+"high": 2.4
+},
+"linkers_1000": {
+"avg": 1.42,
+"low": 0.0,
+"high": 2.8
+},
+"spoken_1000": {
+"avg": 0.3,
+"low": 0.0,
+"high": 2.3
+},
+"ai_words_1000": {
+"avg": 1.01,
+"low": 0.0,
+"high": 2.8
+},
+"no_end_punct": {
+"avg": 6.2,
+"low": 0.0,
+"high": 18.2
+},
+"halfspace_mi": {
+"avg": 75.7,
+"low": 55.6,
+"high": 100.0
+}
+}
+}
