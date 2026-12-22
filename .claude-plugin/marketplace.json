@@ -8,7 +8,7 @@
     {
       "name": "humanmode",
       "source": "./",
-      "description": "Makes text read the way real people write, at four levels. English, Dutch, Persian and Arabic, more languages coming."
+      "description": "Makes text read the way real people write, at four levels. English, Spanish, French, German, Dutch, Persian and Arabic."
     }
   ]
 }

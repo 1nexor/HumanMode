@@ -1,12 +1,22 @@
 # Licences of the example texts
 
-The MIT license covers the code and the guides. It does not cover the example passages in the `skills/humanmode/data` folders, or the real examples quoted in the guides. Those were written by other people and keep their own terms: CC0, public domain, CC BY, CC BY-SA, Open Parliament Licence, UN terms or public government documents.
+The MIT license covers the code and the guides. It does not cover the example passages in the `skills/humanmode/data` folders, or the real examples quoted in the guides. Those were written by other people and keep their own terms: CC0, public domain, CC BY, CC BY-SA, Open Parliament Licence, Licence Ouverte, UN terms or public government documents.
 
 Every passage carries its source and licence, and a link where there is one. The full list, including what was changed, is in [sources.md](skills/humanmode/references/sources.md).
 
 CC BY-SA 3.0 (Persian and Arabic discussion passages): written by Wikipedia contributors, https://creativecommons.org/licenses/by-sa/3.0/. The link with each passage leads to the page with its authors. If you change or reuse these passages, share them under the same licence. Passages were cut, and usernames and markup removed.
 
 Apache 2.0 (Syrian phrases from Homs): selection from the Homsi Syrian Dialect Vocabulary Dataset by usermma, https://huggingface.co/datasets/usermma/syrian-homs-dialect. Licence text: https://www.apache.org/licenses/LICENSE-2.0
+
+CC BY 4.0 (French text messages): 88milSMS, Panckhurst, Détrie, Lopez, Moïse, Roche and Verine, https://hdl.handle.net/11403/comere/cmr-88milsms. A selection was made; the collection was already anonymised.
+
+CC BY 4.0 (German chat lines): Dortmunder Chat-Korpus 2.1, part 1, Beißwenger and others, http://hdl.handle.net/11858/00-203Z-0000-002D-EC85-5. A selection was made and names left out.
+
+CC BY 4.0 (Spanish and French parliament speeches): ParlaMint 4.1, Erjavec and others, http://hdl.handle.net/11356/1912. Speeches were cut into passages.
+
+CC BY-SA 4.0 (some German theses, marked with each passage): https://creativecommons.org/licenses/by-sa/4.0/. If you change or reuse these passages, share them under the same licence.
+
+Licence Ouverte (French ministers' answers): Assemblée nationale, https://data.assemblee-nationale.fr, licence text https://www.etalab.gouv.fr/licence-ouverte-open-licence
 
 CC BY 2.0 (Tatoeba sentences): https://creativecommons.org/licenses/by/2.0/
 

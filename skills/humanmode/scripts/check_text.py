@@ -1,5 +1,5 @@
 """Compare a text with how real people write at a level, and with the original for lost facts.
-usage: python check_text.py --level academic --file new.txt [--original old.txt] [--voice my_samples.txt] [--lang nl|fa|ar]
+usage: python check_text.py --level academic --file new.txt [--original old.txt] [--voice my_samples.txt] [--lang nl|es|fr|de|fa|ar]
 Ranges are the middle 80% of real human ~350-word blocks. Being outside one is a hint, not an error."""
 import argparse,json,os,re,sys
 sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -13,25 +13,52 @@ TELLS_NL=[(r"\b(?:is|gaat|draait|zijn) niet (?:alleen|slechts|zomaar|enkel)\b[^.
 NAMES_RTL=dict(sent_mean='average sentence length',sent_sd='sentence length variation',short_le7='% sentences of 7 words or fewer',long_ge30='% sentences of 30+ words',comma_1000='commas per 1000 words',comma_before_but='% of "but" words with a comma before',semicolon_1000='semicolons per 1000',colon_1000='colons per 1000',emdash_1000='long dashes per 1000 words',exclam_1000='exclamation marks per 1000',linkers_1000='moreover/therefore type words per 1000',spoken_1000='spoken or dialect words per 1000',ai_words_1000='stock AI words per 1000',halfspace_mi='% of mi- verbs with a half-space',start_wa='% sentences starting with wa-')
 TELLS_FA=[(r'نه (?:تنها|فقط)[^.!؟\n]{3,90}?بلکه','"not only X but Y"'),(r'نقش (?:بسیار )?(?:مهمی?|کلیدی|حیاتی|بسزایی|اساسی|محوری)|حائز اهمیت|شایان ذکر|در دنیای امروز|از اهمیت (?:بسزایی|ویژه|بالایی)|امیدوارم (?:این|که این) (?:ایمیل|پیام)','stock phrase'),(r'(?m)^(?:در نهایت|در نتیجه|به طور کلی|در پایان|در مجموع)','neat wrap-up opener'),(r'می\u200c?باشد|می\u200c?گردد|گردید|می\u200c?نماید|نمودم','bureaucratic verb (fine only in formal text)'),(r'—','em dash')]
 TELLS_AR=[(r'ليس(?:ت)? (?:فقط|مجرد)[^.!؟\n]{3,90}?بل|لا (?:يقتصر|تقتصر)[^.!؟\n]{3,90}?بل','"not only X but Y"'),(r'(?:يلعب|تلعب|يؤدي|تؤدي) دور[اًا]+|(?:من )?الجدير بالذكر|تجدر الإشارة|في عالمنا اليوم|في عصرنا الحالي|آمل أن تصلك','stock phrase'),(r'(?m)^(?:في الختام|وفي الختام|ختام[اًا]+|بشكل عام|باختصار)','neat wrap-up opener'),(r'(?:تم|يتم|قام|قامت|قمت) (?:ب|ال)?\S+','tamma/qama + noun: a direct verb is often better'),(r'—','em dash')]
+_E=dict(sent_mean='average sentence length',sent_sd='sentence length variation',short_le7='% sentences of 7 words or fewer',long_ge30='% sentences of 30+ words',comma_1000='commas per 1000 words')
+_Z=dict(oxford='% lists with a comma before the last "and"',particles_1000='small spoken words per 1000',linkers_1000='moreover/therefore type words per 1000',start_linker='% sentences starting with such a word',start_I='% sentences starting with I',semicolon_1000='semicolons per 1000',colon_1000='colons per 1000',dash_1000='dashes per 1000 words',exclam_1000='exclamation marks per 1000',ai_words_1000='stock AI words per 1000')
+NAMES_EU=dict(es=dict(_E,comma_before_but='% of "pero" with a comma before',comma_before_because='% of "porque" with a comma before',**_Z),
+ fr=dict(_E,comma_before_but='% of "mais" with a comma before',comma_before_because='% of "parce que/car" with a comma before',ne_kept='% of pas/jamais/rien with "ne"',on_1000='"on" per 1000 words',**_Z),
+ de=dict(_E,comma_before_dass='% of "dass" with a comma before',comma_before_weil='% of "weil" with a comma before',passive_1000='wird/wurde/werden per 1000',man_1000='"man" per 1000 words',**_Z))
+TELLS_EU=dict(
+ es=[(r'\bno (?:solo|sólo|solamente|únicamente)\b[^.!?\n]{3,90}?\bsino\b','"no solo X, sino Y"'),(r'\bno (?:es|se trata de) [^.!?\n]{2,60}[.;,—] ?(?:es|se trata de)\b','"no es X, es Y"'),(r',\s+(?:garantizando|asegurando|permitiendo|destacando|subrayando|fomentando|contribuyendo|reflejando|demostrando|mejorando)\b','sentence tail ", garantizando ..."'),(r'(?m)^(?:en conclusión|en resumen|en definitiva|en última instancia|en general),?','neat wrap-up opener'),(r'\b(?:(?:juega|desempeña)n? un papel|es (?:importante|esencial|fundamental|crucial) (?:tener en cuenta|destacar|recordar|señalar)|en el mundo (?:actual|de hoy)|una amplia (?:gama|variedad) de|una variedad de|no dud(?:es|e) en|espero que (?:este|esta) (?:mensaje|correo|carta)|un testimonio de|agradecería enormemente|me dirijo a (?:usted|ustedes) en relación con|asegúr(?:ate|ese) de)','stock phrase'),(r'—(?=\s)','em dash')],
+ fr=[(r"\bnon seulement\b[^.!?\n]{3,90}?\bmais\b",'"non seulement X, mais Y"'),(r"\bce n['’]est pas [^.!?\n]{2,60}[.;,—] ?c['’]est\b",'"ce n\'est pas X, c\'est Y"'),(r',\s+(?:garantissant|assurant|permettant|soulignant|favorisant|contribuant|renforçant|offrant|reflétant|démontrant)\b','sentence tail ", permettant ..."'),(r'(?m)^(?:en conclusion|en résumé|en somme|en définitive|en fin de compte),?','neat wrap-up opener'),(r"\b(?:jou(?:e|ent|er) un rôle|il est (?:important|essentiel|crucial|recommandé) d[e'’]|dans le monde (?:actuel|d['’]aujourd['’]hui)|une (?:large|vaste) gamme de|une variété de|n['’]hésite[zs]? pas|j['’]espère que (?:ce|cette) (?:message|mail|e-mail|lettre)|un témoignage d[e'’]|je vous serais (?:très )?reconnaissante? de bien vouloir|je me permets de vous contacter|assurez-vous|voici quelques)",'stock phrase'),(r'—(?=\s)','em dash')],
+ de=[(r'\bnicht nur\b[^.!?\n]{3,90}?\bsondern\b','"nicht nur X, sondern Y"'),(r'\b(?:es|das|dies) ist kein\w* [^.!?\n]{2,60}[.;,—] ?(?:es|das|dies) ist\b','"es ist kein X, es ist Y"'),(r',\s+(?:was (?:zu|dazu|die|den)\b|wodurch\b|um sicherzustellen)','sentence tail ", wodurch / um sicherzustellen ..."'),(r'(?m)^(?:zusammenfassend|insgesamt|abschließend|letztendlich|alles in allem)\b','neat wrap-up opener'),(r'\b(?:spiel(?:t|en) eine (?:\w+ )?rolle|es ist (?:wichtig|entscheidend|essenziell)|in der heutigen (?:\w+ )?(?:welt|zeit|gesellschaft)|eine (?:vielzahl|breite palette) (?:von|an)|zögern sie nicht|ich hoffe,? (?:dass )?diese|ein zeugnis (?:von|für)|ich wäre ihnen sehr verbunden|ich wende mich an sie bezüglich|stellen sie sicher|hier sind einige)','stock phrase'),(r'—','em dash')])
+ADDR=dict(es=("tú",r"\b(?:tú|te|ti|contigo|tus?|tuy[oa]s?|puedes|tienes|quieres|podrías|estás|eres)\b","usted",r"\b(?:usted|ustedes|uds?|vds?)\b",'pick one'),
+ fr=("tu",r"\b(?:tu|te|toi|ton|ta|tes)\b|\bt['’]","vous",r"\b(?:vous|votre|vos)\b",'pick one, unless "vous" means several people'),
+ de=("du",r"\b(?:du|dich|dir|dein\w*)\b","Sie",r"(?-i:(?<=[a-zäöüß,] )(?:Sie|Ihnen|Ihr(?:e|en|em|er|es)?)\b)",'pick one'))
+LANGNAME=dict(es='Spanish',fr='French',de='German')
 def data(*p):
     d=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data',*p)
     return '\\\\?\\'+d if os.name=='nt' and not d.startswith('\\\\') else d  # Windows refuses paths over 260 characters otherwise
 def rd(p): return open(p,encoding='utf-8-sig').read()
 DIG=str.maketrans('۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩٫٬','01234567890123456789.,')
-def facts(t):
+_ART=r"(?:der|die|das|den|dem|des|eine?[nmrs]?|kein\w*|mein\w*|dein\w*|sein\w*|ihr\w*|unser\w*|euer|eure\w*|dies\w*|jede\w*|alle\w*|viele\w*|zum|zur|im|am|vom|beim|ins|ans|\d+|\w+(?:e|en|er|es|em))"
+_SUF=re.compile(r'(?:ung|ungen|heit|heiten|keit|keiten|schaft|schaften|tion|tionen|tät|täten|ismus|nis|nisse|ment|mente|chen|lein|tag|woche|jahr|uhr)$')
+def names_de(t):
+    """German writes every noun with a capital, so keep only likely names: after Herr/Frau/Dr., two capitals in a row, or a word never used as a noun."""
+    U=r"[A-ZÄÖÜÀ-Þ][\wÀ-ÿ'’-]+"; sure=set(re.findall(r"(?:Herrn?|Frau|Familie|Dr\.|Prof\.|Hallo|Liebe[r]?|Hey|Hi)\s+("+U+")",t))-{'Herr','Frau','Dr','Prof','Sie','Zusammen','Familie','Kollegen','Kolleginnen','Damen'}
+    txt=''
+    for d,_,fs in os.walk(data('de')):
+        for f in fs: txt+=open(os.path.join(d,f),encoding='utf8').read()
+    noun=set(re.findall(r"\b"+_ART+r" ("+U+")",txt))|set(re.findall(r"\b"+_ART+r" ("+U+")",t))
+    return sure|{x for x in re.findall(r"(?<=[a-zäöüß,;] )("+U+")",t) if x not in noun and not _SUF.search(x) and x not in{'Sie','Ihnen','Ihr','Ihre','Ihren','Ihrem','Ihrer','Ihres','Du','Dir','Dich'}}
+def facts(t,lang='en'):
     t=t.translate(DIG)
-    num=set(re.findall(r'\d+(?:[.,:/]\d+)*%?',t)); cite=set(re.findall(r'\([^()]*\d{4}[a-z]?[^()]*\)|\[\d+(?:[,\-–]\s*\d+)*\]',t)); q=set(x.strip() for x in re.findall(r'["“«]([^"”»\n]{4,})["”»]',t)); url=set(re.findall(r'https?://\S+|\S+@\S+\.\w+',t))
+    num=set(re.findall(r'\d+(?:[.,:/]\d+)*%?',t)); cite=set(re.findall(r'\([^()]*\d{4}[a-z]?[^()]*\)|\[\d+(?:[,\-–]\s*\d+)*\]',t)); q=set(x.strip() for x in re.findall(r'„([^“”"\n]{4,})[“”"]' if '„' in t else r'["“«]([^"”»\n]{4,})["”»]',t)); url=set(re.findall(r'https?://\S+|\S+@\S+\.\w+',t))
     nm=set(re.findall(r"(?<=[a-z,;] )[A-Z][A-Za-z'’-]+",t))-{'Ik','U','Uw','I',"I'm","I've","I'll","I'd",'I’m','I’ve'}
+    if lang in('es','fr'): nm=set(re.findall(r"(?:(?<=[a-zà-ÿ,;] )|(?<=\b[ldLD]['’]))[A-ZÀ-Þ][\wÀ-ÿ-]+",t))-{'Ud','Uds','Je'}
+    if lang=='de': nm=names_de(t)
     return dict(numbers=num,citations=cite,quotes=q,links=url,names=nm)
 def main():
-    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=['super_casual','everyday','academic','super_formal']); a.add_argument('--file',required=True); a.add_argument('--lang',default='en',choices=['en','nl','fa','ar']); a.add_argument('--original'); a.add_argument('--voice'); a=a.parse_args(); nl=a.lang=='nl'; global measure,sents,NAMES,TELLS
+    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=['super_casual','everyday','academic','super_formal']); a.add_argument('--file',required=True); a.add_argument('--lang',default='en',choices=['en','nl','es','fr','de','fa','ar']); a.add_argument('--original'); a.add_argument('--voice'); a=a.parse_args(); nl=a.lang=='nl'; global measure,sents,NAMES,TELLS
     if nl: import measure_nl; measure,sents,NAMES,TELLS=measure_nl.measure,measure_nl.sents,NAMES_NL,TELLS_NL
     rtl=a.lang in('fa','ar')
     if rtl: import measure_fa_ar as mf; measure,sents,NAMES,TELLS=(lambda d:mf.measure(d,a.lang)),mf.sents,NAMES_RTL,TELLS_FA if a.lang=='fa' else TELLS_AR
+    eu=a.lang in LANGNAME
+    if eu: import measure_eu as me; measure,sents,NAMES,TELLS=(lambda d:me.measure(d,a.lang)),me.sents,NAMES_EU[a.lang],TELLS_EU[a.lang]
     P=json.load(open(data('profiles.json' if a.lang=='en' else f'profiles_{a.lang}.json')))[a.level]; t=rd(a.file); m=measure([t]); v=measure([rd(a.voice)]) if a.voice else {}
     n=m['words']; print(f"{n} words, {len(sents(t))} sentences"+(' (under 120 words: too short to judge the numbers, so nothing is marked)' if n<120 else ' (short text: take the numbers loosely)' if n<250 else '')+'\n')
     print(f"{'':48}{'yours':>8}{'people':>17}"+('   your voice' if v else ''))
-    few={'comma_before_maar':len(re.findall(r'\w,?\s+maar\b',t,re.I)),'comma_before_omdat':len(re.findall(r'\w,?\s+omdat\b',t,re.I)),'oxford':len(re.findall(r'\w+, \w+,? (?:en|of) ',t))} if nl else {'comma_before_but':len(re.findall(mf.b(mf.BUT[a.lang]),t))} if rtl else {'comma_before_but':len(re.findall(r'\w,?\s+but\b',t,re.I)),'oxford':len(re.findall(r'\w+, \w+,? (?:and|or) ',t)),'comma_and_fullclause':len(re.findall(r'\w,?\s+and\s+(?:i|he|she|it|they|we|you)\b',t,re.I))}
+    few={'comma_before_maar':len(re.findall(r'\w,?\s+maar\b',t,re.I)),'comma_before_omdat':len(re.findall(r'\w,?\s+omdat\b',t,re.I)),'oxford':len(re.findall(r'\w+, \w+,? (?:en|of) ',t))} if nl else {'comma_before_but':len(re.findall(mf.b(mf.BUT[a.lang]),t))} if rtl else {k:len(re.findall(r'[\w)],?\s+(?:'+w+r')(?!\w)',t,re.I)) for k,w in dict(comma_before_but=me.BUT[a.lang],comma_before_because=me.BECAUSE[a.lang],comma_before_dass='dass',comma_before_weil='weil',ne_kept='pas|jamais|rien',oxford=r'\w+, \w+,? (?:'+me.AND[a.lang]+')').items()} if eu else {'comma_before_but':len(re.findall(r'\w,?\s+but\b',t,re.I)),'oxford':len(re.findall(r'\w+, \w+,? (?:and|or) ',t)),'comma_and_fullclause':len(re.findall(r'\w,?\s+and\s+(?:i|he|she|it|they|we|you)\b',t,re.I))}
     for k,l in NAMES.items():
         if m.get(k) is None or k not in P: continue
         p=P[k]; x=m[k]; hi=max(p['high'],p['avg']*2 if k.endswith('1000') or k.startswith('start') else p['high']); note=''
@@ -46,22 +73,29 @@ def main():
     elif a.lang=='fa':
         to,sh=len(re.findall(mf.b('تو|تورو|بهت|ازت|برات'),t)),len(re.findall(mf.b('شما|شمارو|بهتون|ازتون|براتون'),t))
         if to and sh: print(f'\nBOTH to ({to}x) and shoma ({sh}x): pick one ("تو" can also mean "in")')
+    elif eu:
+        x1,r1,x2,r2,h=ADDR[a.lang]; c1,c2=len(re.findall(r1,t,re.I)),len(re.findall(r2,t,re.I))
+        if c1 and c2: print(f'\nMIXED {x1} ({c1}x) and {x2} ({c2}x): {h}')
+        if a.lang=='es' and a.level!='super_casual':
+            for c,o,w in(('?','¿','question'),('!','¡','exclamation')):
+                miss=len(re.findall(re.escape(c)+'+',t))-t.count(o)
+                if miss>0: print(f'\n{miss} {w}(s) without the opening {o}')
     elif not rtl and n<250 and a.level=='super_casual': print('texting habits: u for you %s%%, dropped apostrophes %s%%, no end punctuation %s%%'%(m['u_for_you'],m['apostrophe_dropped'],m['no_end_punct']))
     print('\nphrasing to look at:'); hit=0
     for r,l in TELLS:
         for x in re.finditer(r,t,re.I): hit+=1; s=t[max(0,x.start()-25):x.end()+25].replace('\n',' '); print(f'  {l}: ...{s}...')
-    w=[x.lower() for x in AI_NL.findall(t)] if nl else [x for x in re.findall(r'[a-z]+',t.lower()) if x in AI]
-    if w: hit+=1; print(f"  words "+('AI overuses in Dutch' if nl else 'that jumped after ChatGPT')+f" ({len(w)}): {', '.join(sorted(set(w)))}")
-    tr=len(re.findall(r'\b\w+, (?:\w+ ){1,3}?\w+, (?:and|or|en|of) \w+|\b\w+, \w+,? (?:and|or|en|of) \w+',t))
+    w=[x.lower() for x in re.findall(me.b(me.AI[a.lang]),t,re.I)] if eu else [x.lower() for x in AI_NL.findall(t)] if nl else [x for x in re.findall(r'[a-z]+',t.lower()) if x in AI]
+    if w: hit+=1; print(f"  words "+('AI overuses in '+LANGNAME.get(a.lang,'Dutch') if nl or eu else 'that jumped after ChatGPT')+f" ({len(w)}): {', '.join(sorted(set(w)))}")
+    tr=len(re.findall(r'\b\w+, (?:\w+ ){1,3}?\w+, (?:and|or|en|of'+('|'+me.AND[a.lang] if eu else '')+r') \w+|\b\w+, \w+,? (?:and|or|en|of'+('|'+me.AND[a.lang] if eu else '')+r') \w+',t))
     if tr*1000/max(n,1)>8 and tr>2: hit+=1; print(f'  {tr} lists of three')
     ps=[len(x.split()) for x in re.split(r'\n\s*\n',t) if len(x.split())>25]
     if len(ps)>3 and (max(ps)-min(ps))<.35*max(ps): hit+=1; print(f'  paragraphs are all about the same size: {ps}')
     if not hit: print('  nothing')
     if a.original:
-        o,nw=facts(rd(a.original)),facts(t); low=t.translate(DIG).lower(); ol=rd(a.original).translate(DIG).lower(); print('\ncompared with the original:'); ok=1
+        o,nw=facts(rd(a.original),a.lang),facts(t,a.lang); low=t.translate(DIG).lower(); ol=rd(a.original).translate(DIG).lower(); print('\ncompared with the original:'); ok=1; lab=lambda k:'names (or nouns, check)' if k=='names' and a.lang=='de' else k
         for k in o:
             lost=[x for x in o[k] if x.lower() not in low]; new=[x for x in nw[k] if x.lower() not in ol]
-            if lost: ok=0; print(f'  missing {k}: {sorted(lost)}')
-            if new: ok=0; print(f'  NEW {k} not in the original: {sorted(new)}')
+            if lost: ok=0; print(f'  missing {lab(k)}: {sorted(lost)}')
+            if new: ok=0; print(f'  NEW {lab(k)} not in the original: {sorted(new)}')
         if ok: print('  all numbers, names, quotes, citations and links kept')
 if __name__=='__main__': main()

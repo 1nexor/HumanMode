@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+- Added Spanish, French and German, all four levels
+- About 16,000 new example texts
+- The checker warns when a text mixes tú and usted, tu and vous, or du and Sie
+
 ## 1.3.1
 - Casual Arabic is now Syrian instead of Egyptian
 

@@ -1,11 +1,11 @@
 <p align="center"><img src="assets/banner.png" alt="HumanMode" width="800"></p>
 
-<p align="center"><b>Make AI text sound like a person wrote it.</b><br>A free Claude plugin for English, Dutch, Persian and Arabic. More languages coming.</p>
+<p align="center"><b>Make AI text sound like a person wrote it.</b><br>A free Claude plugin for English, Spanish, French, German, Dutch, Persian and Arabic.</p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.3.1-8a2be2" alt="Version 1.3.1">
+<img src="https://img.shields.io/badge/version-1.4.0-8a2be2" alt="Version 1.4.0">
 <img src="https://img.shields.io/badge/license-MIT-8a2be2" alt="MIT license">
-<img src="https://img.shields.io/badge/languages-English%20%7C%20Dutch%20%7C%20Persian%20%7C%20Arabic-8a2be2" alt="English, Dutch, Persian and Arabic">
+<img src="https://img.shields.io/badge/languages-English%20%7C%20Spanish%20%7C%20French%20%7C%20German%20%7C%20Dutch%20%7C%20Persian%20%7C%20Arabic-8a2be2" alt="English, Spanish, French, German, Dutch, Persian and Arabic">
 </p>
 
 AI writing is often too neat: every sentence the same length, commas everywhere, big words. HumanMode rewrites it using what real people do, measured on millions of words written before ChatGPT.
@@ -55,12 +55,12 @@ Extras:
 
 <p align="center"><img src="assets/how-it-works.png" alt="1. Pick a level. 2. Find real writing on the same topic. 3. Rewrite each paragraph. 4. Check the style and look for lost facts." width="900"></p>
 
-It comes with about 25,000 real human passages. The plugin's own scripts run without sending your text anywhere else. They need Python; without it, Claude uses the written guides only.
+It comes with about 41,000 real human passages. The plugin's own scripts run without sending your text anywhere else. They need Python; without it, Claude uses the written guides only.
 
 ## Good to know
 - It makes no promises about AI detectors. Those often get it wrong, in both directions.
 - For school work it asks whose text it is first. It helps you improve your own writing, and it won't disguise AI work as yours.
-- Persian and Arabic are new and rest on fewer texts than English and Dutch. Casual Arabic is Syrian. Do you speak one of them? [Tell me what sounds off](https://github.com/1nexor/HumanMode/issues).
+- Spanish, French and German are new. Persian and Arabic rest on fewer texts than the others, and casual Arabic is Syrian. Do you speak one of these? [Tell me what sounds off](https://github.com/1nexor/HumanMode/issues).
 - Read the result before you send it.
 
 ## What's inside
