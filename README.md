@@ -2,7 +2,7 @@
 
 <h3 align="center">Make AI text sound like a person wrote it.</h3>
 
-<p align="center">A free Claude plugin that works in 12 languages:<br>English, Spanish, French, German, Italian, Dutch, Turkish, Persian, Arabic, Hindi, Japanese and Korean.</p>
+<p align="center">A free Claude plugin that works in 12 languages, with more on the way:<br>English, Spanish, French, German, Italian, Dutch, Turkish, Persian, Arabic, Hindi, Japanese and Korean.</p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/version-1.5.0-8a2be2" alt="Version 1.5.0">
@@ -21,43 +21,39 @@
 <a href="#how-it-works">How it works</a>
 </p>
 
-You can usually tell when AI wrote something. The sentences are all about the same length, the words are bigger than they need to be, and nobody you know talks like that.
+Once you've used AI for a while, you can spot its writing almost instantly. The trouble is, so can everyone else: your clients, your landlord, your teachers, even your friends.
 
-HumanMode is built on millions of words that people wrote before ChatGPT: texts, emails, essays and speeches. It rewrites your text to read the way theirs do.
+That's not what any of us want. So we went back to how people wrote before AI writing became common in late 2022. We studied more than 13 million words by real people, from text messages and emails to student essays and speeches in parliament.
+
+Everything we learned went into one free plugin that rewrites your text the way a real person would. So you can press send, and nobody gives it a second thought. **This is HumanMode.**
 
 ## One message, four levels
 
 **What the AI wrote**
 
-> Working from home has a lot of benefits, but it also comes with its own challenges. You save time on commuting and enjoy more flexibility, but it can be hard to stay focused, and you might miss the social side of the office. Ultimately, it's all about finding the right balance between the two.
+> Many of us reach for our phones before bed, telling ourselves it will only be for a few minutes. Before we know it, an hour has passed, and we wake up the next morning feeling tired and unfocused. Keeping your phone out of the bedroom is a simple yet effective way to break this cycle.
 
-**What HumanMode makes of it**
+**The same message at each level**
 
 ### 1. Super casual
 For friends and family.
 
-> wfh is so good ngl<br>
-> no commute and i can do stuff whenever<br>
-> but omg i get distracted by everything lol<br>
-> kinda miss seeing ppl too<br>
-> need a mix of both tbh
+> u gotta stop taking ur phone to bed lol. its always just a few min and then suddenly an hour is gone and ur dead tired the next day. just leave it outside ur room, it actually works
 
 ### 2. Everyday use
 For emails, your landlord, work.
 
-> I like working from home, mostly because I don't lose time travelling and I can plan my own day. It's harder to stay focused though and I do miss having people around. A bit of both would be best I think.
+> A lot of us take our phone to bed and tell ourselves it's only for a few minutes. Then an hour is gone and you're tired and can't focus the next day. Just leave it outside the bedroom, it's a small thing but it really helps.
 
 ### 3. Academic
 For school and university.
 
-> Working from home saves commuting time and gives people more freedom to plan their day. It also has drawbacks: it can be harder to concentrate, and some of the everyday contact with colleagues is lost. A mix of home and office work is probably the best solution.
+> Many people take their phone to bed and intend to use it for only a few minutes, but often spend an hour on it. As a result, they are tired the next day and find it harder to concentrate. Keeping the phone out of the bedroom is a simple way to prevent this.
 
 ### 4. Super formal
 For official letters and speeches.
 
-> Working from home has brought real benefits, sparing people the daily journey to work and giving them greater freedom in arranging their day. We must also recognise that it can be harder to concentrate at home, and that the company of colleagues may be missed. It is our view that a balance should be found between the two.
-
-Same message every time. Only the voice changes.
+> Many of us take our telephones to bed, intending to look at them for only a few minutes, and find that an hour has gone by. We pay for it the following day in tiredness and lost concentration. I would therefore encourage every family to keep the telephone out of the bedroom, for it is a simple measure and an effective one.
 
 ## Two extras
 
@@ -65,7 +61,7 @@ Same message every time. Only the voice changes.
 
 People make small slips when they type. Ask for one or two and HumanMode puts them in, then tells you where they are. Here is the everyday text with 2:
 
-> I like working from home, mostly because I **dont** lose time travelling and I can plan my own day. **Its** harder to stay focused though and I do miss having people around.
+> Then an hour is gone and **your** tired and can't focus the next day. Just leave it outside the bedroom, **its** a small thing but it really helps.
 
 It's off until you ask, and it only works for super casual and everyday use. Names, dates and amounts are never touched.
 
