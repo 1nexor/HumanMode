@@ -1,8 +1,8 @@
 {
   "name": "humanmode",
   "displayName": "HumanMode",
-  "version": "1.4.0",
-  "description": "Makes text read the way real people write, at four levels: super casual, everyday use, academic and super formal. English, Spanish, French, German, Dutch, Persian and Arabic.",
+  "version": "1.5.0",
+  "description": "Makes text read the way real people write, at four levels: super casual, everyday use, academic and super formal. English, Spanish, French, German, Italian, Dutch, Turkish, Persian, Arabic, Hindi, Japanese and Korean.",
   "author": {
     "name": "1nexor",
     "url": "https://github.com/1nexor"
@@ -10,6 +10,6 @@
   "homepage": "https://github.com/1nexor/HumanMode",
   "repository": "https://github.com/1nexor/HumanMode",
   "license": "MIT",
-  "keywords": ["writing", "rewriting", "tone", "style", "spanish", "french", "german", "dutch", "persian", "arabic"],
+  "keywords": ["writing", "rewriting", "tone", "style", "spanish", "french", "german", "italian", "dutch", "turkish", "persian", "arabic", "hindi", "japanese", "korean"],
   "icon": "./logo.png"
 }

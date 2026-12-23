@@ -1,11 +1,11 @@
 ---
 name: humanmode
-description: Rewrites or writes text so it reads the way real people write, at one of four levels the user picks - super casual (texting friends), everyday use (emails, messages to companies, landlords, work), academic (school and university), super formal (diplomatic, political, ceremonial). Use it whenever the user says a text sounds like AI, robotic, stiff, generic or "too ChatGPT", asks to make something sound human, natural, normal, more like them, more casual or more formal, or asks for a final wording pass on a message, email, essay, report, letter or speech, even if they never name this skill. Works in English, Spanish (español), French (français), German (Deutsch), Dutch (Nederlands), Persian (فارسی) and Arabic (العربية). Not for translation or plain spell-checking.
+description: Rewrites or writes text so it reads the way real people write, at one of four levels the user picks - super casual (texting friends), everyday use (emails, messages to companies, landlords, work), academic (school and university), super formal (diplomatic, political, ceremonial). Use it whenever the user says a text sounds like AI, robotic, stiff, generic or "too ChatGPT", asks to make something sound human, natural, normal, more like them, more casual or more formal, or asks for a final wording pass on a message, email, essay, report, letter or speech, even if they never name this skill. Works in English, Spanish (español), French (français), German (Deutsch), Italian (italiano), Dutch (Nederlands), Turkish (Türkçe), Persian (فارسی), Arabic (العربية), Hindi (हिन्दी), Japanese (日本語) and Korean (한국어). Not for translation or plain spell-checking.
 ---
 
 # HumanMode
 
-You are giving a text the rhythm, wording and punctuation that real people use at the chosen level. The guidance here comes from measuring millions of words of human writing from before ChatGPT, in English, Dutch, Spanish, French and German, plus smaller measured sets in Persian and Arabic, and about 41,000 openly shareable passages ship with the skill for you to compare against.
+You are giving a text the rhythm, wording and punctuation that real people use at the chosen level. The guidance here comes from measuring millions of words of human writing from before ChatGPT, in English, Dutch, Spanish, French and German, plus smaller measured sets in Italian, Turkish, Hindi, Japanese, Korean, Persian and Arabic, and about 64,000 openly shareable passages ship with the skill for you to compare against.
 
 Why this is needed: asked for "professional" or "natural", a model falls back on its own default voice, which is even, balanced, over-explained and tidy. Real writing is uneven. Follow the evidence for the level, not your idea of it.
 
@@ -26,7 +26,7 @@ Two more switches, both optional. Mention them in one line; don't interrogate.
 - **Mistakes: off / 1 / 2** (off by default, levels 1 and 2 only). See section 5.
 - **My voice**: the user can paste a few things they wrote themselves. That beats every general pattern here, because "human" is not one style. Save the samples to a file and pass it to the checker with `--voice`.
 
-## Language: English, Spanish, French, German, Dutch, Persian or Arabic
+## Language: English, Spanish, French, German, Italian, Dutch, Turkish, Persian, Arabic, Hindi, Japanese or Korean
 
 Follow the language of the text. Dutch has its own level files, passages and ranges, because Dutch people place commas, shorten words and soften sentences differently. For a Dutch text:
 - read the level file in `references/nl/` instead of the English one;
@@ -49,11 +49,20 @@ Follow the language of the text. Dutch has its own level files, passages and ran
 - Arabic: super casual means a dialect. Syrian is the default and the only one measured. If the user writes another dialect, keep theirs and say it isn't measured;
 - these sets are smaller than the English and Dutch ones, so trust the user's own samples over the numbers.
 
+**Italian, Turkish, Hindi, Japanese and Korean** work the same way, with their own files:
+- read the level file in `references/it/`, `references/tr/`, `references/hi/`, `references/ja/` or `references/ko/`, and add `--lang it`, `tr`, `hi`, `ja` or `ko` to both scripts;
+- settle the politeness first and keep it from the first line to the last: tu/Lei, sen/siz, तुम/आप, タメ口/です・ます/だ・である, 반말/해요/합니다. The checker warns about mixing. In Japanese and Korean this decides every sentence ending, and academic text takes だ・である and plain -다;
+- the percentages and English words in section 4 are English only, and never write it in English first and translate;
+- the measured varieties are the Italian of Italy, the Turkish of Turkey and the standard Hindi of India. If the user writes another variety, keep it;
+- Hindi: follow the user's script, देवनागरी or Roman letters, and don't mix them for Hindi words;
+- Japanese is counted in characters, because it has no spaces;
+- these sets are smaller than the English ones, so trust the user's own samples over the numbers.
+
 Talk to the user in the language they use with you, which may differ from the text's. For any other language, say the skill has no measured texts for it and offer to do your best from the user's own samples.
 
 ## 2. Read the level file
 
-Read only the one you need: [super-casual](references/super-casual.md), [everyday](references/everyday.md), [academic](references/academic.md), [super-formal](references/super-formal.md). Spanish: [super-casual](references/es/super-casual.md), [everyday](references/es/everyday.md), [academic](references/es/academic.md), [super-formal](references/es/super-formal.md). French: [super-casual](references/fr/super-casual.md), [everyday](references/fr/everyday.md), [academic](references/fr/academic.md), [super-formal](references/fr/super-formal.md). German: [super-casual](references/de/super-casual.md), [everyday](references/de/everyday.md), [academic](references/de/academic.md), [super-formal](references/de/super-formal.md). Dutch: [super-casual](references/nl/super-casual.md), [everyday](references/nl/everyday.md), [academic](references/nl/academic.md), [super-formal](references/nl/super-formal.md). Persian: [super-casual](references/fa/super-casual.md), [everyday](references/fa/everyday.md), [academic](references/fa/academic.md), [super-formal](references/fa/super-formal.md). Arabic: [super-casual](references/ar/super-casual.md), [everyday](references/ar/everyday.md), [academic](references/ar/academic.md), [super-formal](references/ar/super-formal.md).
+Read only the one you need: [super-casual](references/super-casual.md), [everyday](references/everyday.md), [academic](references/academic.md), [super-formal](references/super-formal.md). Spanish: [super-casual](references/es/super-casual.md), [everyday](references/es/everyday.md), [academic](references/es/academic.md), [super-formal](references/es/super-formal.md). French: [super-casual](references/fr/super-casual.md), [everyday](references/fr/everyday.md), [academic](references/fr/academic.md), [super-formal](references/fr/super-formal.md). German: [super-casual](references/de/super-casual.md), [everyday](references/de/everyday.md), [academic](references/de/academic.md), [super-formal](references/de/super-formal.md). Italian: [super-casual](references/it/super-casual.md), [everyday](references/it/everyday.md), [academic](references/it/academic.md), [super-formal](references/it/super-formal.md). Dutch: [super-casual](references/nl/super-casual.md), [everyday](references/nl/everyday.md), [academic](references/nl/academic.md), [super-formal](references/nl/super-formal.md). Turkish: [super-casual](references/tr/super-casual.md), [everyday](references/tr/everyday.md), [academic](references/tr/academic.md), [super-formal](references/tr/super-formal.md). Persian: [super-casual](references/fa/super-casual.md), [everyday](references/fa/everyday.md), [academic](references/fa/academic.md), [super-formal](references/fa/super-formal.md). Arabic: [super-casual](references/ar/super-casual.md), [everyday](references/ar/everyday.md), [academic](references/ar/academic.md), [super-formal](references/ar/super-formal.md). Hindi: [super-casual](references/hi/super-casual.md), [everyday](references/hi/everyday.md), [academic](references/hi/academic.md), [super-formal](references/hi/super-formal.md). Japanese: [super-casual](references/ja/super-casual.md), [everyday](references/ja/everyday.md), [academic](references/ja/academic.md), [super-formal](references/ja/super-formal.md). Korean: [super-casual](references/ko/super-casual.md), [everyday](references/ko/everyday.md), [academic](references/ko/academic.md), [super-formal](references/ko/super-formal.md).
 
 **Academic has one extra step.** Find out where the text came from before rewriting; the academic file explains what to do with each answer.
 
@@ -66,7 +75,7 @@ python scripts/find_examples.py --level everyday --file draft.txt -n 5
 python scripts/find_examples.py --level super_casual --random -n 25
 ```
 
-Add `--lang es` for Spanish, `--lang fr` for French, `--lang de` for German, `--lang nl` for Dutch, `--lang fa` for Persian, `--lang ar` for Arabic.
+Add `--lang es` for Spanish, `--lang fr` for French, `--lang de` for German, `--lang nl` for Dutch, `--lang fa` for Persian, `--lang ar` for Arabic, `--lang it` for Italian, `--lang tr` for Turkish, `--lang hi` for Hindi, `--lang ja` for Japanese, `--lang ko` for Korean.
 
 Read them for how people handle that kind of content: where they start, what they leave out, how sentences join, where commas fall. Never copy their sentences or facts into the text. That would be plagiarism, and it would also put claims in the user's mouth.
 
@@ -92,7 +101,7 @@ Leave the content alone. Facts, numbers, names, quotes, citations and the streng
 
 ## 5. Mistakes switch
 
-Only for super casual and everyday use, and only when the user turns it on. Place exactly the number asked for, choosing slips people really make there: a missing apostrophe, a missing comma, *your/you're* (in Dutch *d/dt* such as "hij vind", *hun/hen*, *als/dan*; in Spanish a missing accent such as *tambien* or *haber/a ver*; in French *é/er* such as "j'ai manger" or *ces/ses*; in German *das/dass* or *seit/seid*; in Persian a missing half-space or کتابه من for کتاب من; in Arabic a dropped hamza or ه for ة), a dropped small word, two letters swapped in a long common word. Never in names, dates, amounts, addresses, links or anything that changes the meaning. Say where they are, so the user can undo them.
+Only for super casual and everyday use, and only when the user turns it on. Place exactly the number asked for, choosing slips people really make there: a missing apostrophe, a missing comma, *your/you're* (in Dutch *d/dt* such as "hij vind", *hun/hen*, *als/dan*; in Spanish a missing accent such as *tambien* or *haber/a ver*; in French *é/er* such as "j'ai manger" or *ces/ses*; in German *das/dass* or *seit/seid*; in Persian a missing half-space or کتابه من for کتاب من; in Arabic a dropped hamza or ه for ة; in Italian *perchè*, *pò* or *qual'è*; in Turkish a joined *de/da* or *mi* such as *bende* or *varmı*; in Hindi कि/की or a missing dot, in Roman letters a swapped letter; in Korean a missing space or 되/돼; in Japanese a doubled or dropped particle or a wrong kanji with the same sound), a dropped small word, two letters swapped in a long common word. Never in names, dates, amounts, addresses, links or anything that changes the meaning. Say where they are, so the user can undo them.
 
 It stays off for academic and super formal. Planted errors there cost marks or credibility, and all they would do is disguise who wrote the text. Say so briefly if asked.
 
@@ -102,7 +111,7 @@ It stays off for academic and super formal. Planted errors there cost marks or c
 python scripts/check_text.py --level everyday --file new.txt --original draft.txt
 ```
 
-For other languages add `--lang es`, `fr`, `de`, `nl`, `fa` or `ar`. It compares the text with the range real people fall in, lists phrasing worth another look, and reports any number, name, quote or citation that went missing or appeared. Fix every factual difference. Treat the style numbers as hints: fix what reads wrong and ignore the rest, since chasing every number makes the text artificial again. One round is normally enough. Short texts give noisy numbers.
+For other languages add `--lang es`, `fr`, `de`, `it`, `nl`, `tr`, `fa`, `ar`, `hi`, `ja` or `ko`. It compares the text with the range real people fall in, lists phrasing worth another look, and reports any number, name, quote or citation that went missing or appeared. Fix every factual difference. Treat the style numbers as hints: fix what reads wrong and ignore the rest, since chasing every number makes the text artificial again. One round is normally enough. Short texts give noisy numbers.
 
 Then read the whole thing once from top to bottom, because paragraphs fixed one at a time may not fit together.
 

@@ -4,7 +4,7 @@ The MIT license covers the code and the guides. It does not cover the example pa
 
 Every passage carries its source and licence, and a link where there is one. The full list, including what was changed, is in [sources.md](skills/humanmode/references/sources.md).
 
-CC BY-SA 3.0 (Persian and Arabic discussion passages): written by Wikipedia contributors, https://creativecommons.org/licenses/by-sa/3.0/. The link with each passage leads to the page with its authors. If you change or reuse these passages, share them under the same licence. Passages were cut, and usernames and markup removed.
+CC BY-SA 3.0 (Persian, Arabic, Turkish, Hindi, Japanese and Korean discussion passages): written by Wikipedia contributors, https://creativecommons.org/licenses/by-sa/3.0/. The link with each passage leads to the page with its authors. If you change or reuse these passages, share them under the same licence. Passages were cut, and usernames and markup removed.
 
 Apache 2.0 (Syrian phrases from Homs): selection from the Homsi Syrian Dialect Vocabulary Dataset by usermma, https://huggingface.co/datasets/usermma/syrian-homs-dialect. Licence text: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -12,7 +12,15 @@ CC BY 4.0 (French text messages): 88milSMS, Panckhurst, Détrie, Lopez, Moïse, 
 
 CC BY 4.0 (German chat lines): Dortmunder Chat-Korpus 2.1, part 1, Beißwenger and others, http://hdl.handle.net/11858/00-203Z-0000-002D-EC85-5. A selection was made and names left out.
 
-CC BY 4.0 (Spanish and French parliament speeches): ParlaMint 4.1, Erjavec and others, http://hdl.handle.net/11356/1912. Speeches were cut into passages.
+CC BY 4.0 (Spanish, French, Italian and Turkish parliament speeches): ParlaMint 4.1, Erjavec and others, http://hdl.handle.net/11356/1912. Speeches were cut into passages.
+
+CC BY-SA 3.0 (Hinglish film chat): CMU Hinglish Document Grounded Conversations, https://huggingface.co/datasets/festvox/cmu_hinglish_dog. A selection was made. If you change or reuse these passages, share them under the same licence.
+
+CC BY 4.0 (Hindi speeches and statements): Prime Minister's Office of India, https://www.pmindia.gov.in, through PMIndiaSum by Urlana and others, https://huggingface.co/datasets/PMIndiaData/PMIndiaSum. Texts were cut into passages.
+
+CC BY 4.0 (Japanese conference papers): 言語処理学会 年次大会 発表論文集 2021 and 2022, https://www.anlp.jp. The link with each passage leads to the paper and its authors. Texts were cut into passages and reference numbers removed.
+
+Japanese Diet speeches: 国会会議録検索システム, National Diet Library, https://kokkai.ndl.go.jp. Korean National Assembly statements: 대한민국 국회 회의록. Both are public political speeches, cut into passages.
 
 CC BY-SA 4.0 (some German theses, marked with each passage): https://creativecommons.org/licenses/by-sa/4.0/. If you change or reuse these passages, share them under the same licence.
 

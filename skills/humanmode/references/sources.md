@@ -1,6 +1,6 @@
 # Where the human text comes from
 
-Everything was written before ChatGPT's release (30 November 2022). "Bundled" passages are in `data/en`, `data/es`, `data/fr`, `data/de`, `data/nl`, `data/fa` and `data/ar`, each with its source and licence. "Measured" texts only fed the statistics in `data/profiles*.json`; none of their text is included.
+Everything was written before ChatGPT's release (30 November 2022). "Bundled" passages are in `data/en`, `data/es`, `data/fr`, `data/de`, `data/nl`, `data/fa`, `data/ar`, `data/it`, `data/tr`, `data/hi`, `data/ja` and `data/ko`, each with its source and licence. "Measured" texts only fed the statistics in `data/profiles*.json`; none of their text is included.
 
 ## English
 
@@ -69,6 +69,57 @@ Everything was written before ChatGPT's release (30 November 2022). "Bundled" pa
 | Super formal | Debates and answers in the Bundestag, ParlSpeech V2 (Rauh & Schwalbach 2020) | 1990-2020 | bundled, measured | CC0 |
 | Comparison | German answers by GPT-3.5 and GPT-4 (WildChat) | 2023 | measured, as the AI side | ODC-BY |
 
+## Italian
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Public Italian Ubuntu chat rooms, irclogs.ubuntu.com | 2010-2014 | bundled (usernames left out), measured | publicly logged; listed as public domain by the Common Pile |
+| Everyday | Personal blogs under CC BY or CC0, found through CommonCrawl-CreativeCommons | to 2022, before Nov | bundled (link with each passage), measured | CC BY / CC0 |
+| Academic | Abstracts from open-access journals, found through DOAJ | 2005-2021 | bundled (link with each passage), measured | CC BY |
+| Super formal | Debates in the Senate, ParlaMint-IT 4.1 (Erjavec et al.) | 2013-2022, before Nov | bundled, measured | CC BY 4.0 |
+| Comparison | Italian answers by GPT-3.5 and GPT-4 (WildChat) | 2023 | measured, as the AI side | ODC-BY |
+
+## Turkish
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Public Turkish Ubuntu chat rooms, irclogs.ubuntu.com | 2010-2014 | bundled (usernames left out), measured | publicly logged; listed as public domain by the Common Pile |
+| Everyday | Discussion pages of Turkish Wikipedia | to 2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Academic | Abstracts from open-access journals, found through DOAJ | 2014-2021 | bundled (link with each passage), measured | CC BY |
+| Super formal | Debates in the Grand National Assembly, ParlaMint-TR 4.1 (Erjavec et al.) | 2011-2022, before Nov | bundled, measured | CC BY 4.0 |
+| Comparison | Turkish answers by GPT-3.5 and GPT-4 (WildChat) | 2023 | measured, as the AI side | ODC-BY |
+
+## Hindi
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | CMU Hinglish Document Grounded Conversations: romanised chat about films, retold from English by Indian volunteers | 2018 | bundled, measured | CC BY-SA 3.0 |
+| Super casual | Tatoeba, short Hindi sentences | to 2022, before Nov | bundled (writer and link with each), measured | CC BY 2.0 |
+| Everyday | Discussion pages of Hindi Wikipedia | to 2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Academic | Abstracts of Hindi research papers on Zenodo | 2016-2022, before Nov | bundled (link with each passage), measured | CC BY 4.0 |
+| Super formal | Speeches and statements of the Prime Minister's Office, through PMIndiaSum (Urlana et al. 2023) | mostly 2014-2022 | bundled (link with each passage), measured | CC BY 4.0 |
+
+## Japanese
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Public Japanese Ubuntu chat rooms, irclogs.ubuntu.com | 2010-2019 | bundled (usernames left out), measured | publicly logged; listed as public domain by the Common Pile |
+| Everyday | Discussion pages of Japanese Wikipedia | to 2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Academic | Papers of the annual meetings of the Association for Natural Language Processing (言語処理学会), 2021 and March 2022 | 2021-2022 | bundled (link with each passage), measured | CC BY 4.0 |
+| Academic | Research papers and abstracts on Zenodo | 2012-2022, before Nov | bundled (link with each passage), measured | CC BY 4.0 |
+| Super formal | Speeches in the Diet, from the 国会会議録検索システム of the National Diet Library | 2005-2009 | bundled, measured | public political speeches; credited as asked |
+| Comparison | Japanese answers by GPT-3.5 and GPT-4 (WildChat) | 2023 | measured, as the AI side | ODC-BY |
+
+## Korean
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Public Korean Ubuntu chat rooms, irclogs.ubuntu.com | 2010-2014 | bundled (usernames left out), measured | publicly logged; listed as public domain by the Common Pile |
+| Everyday | Discussion pages of Korean Wikipedia | to 2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Academic | 9 research papers on Zenodo | 2010-2022, before Nov | bundled (link with each passage), measured | CC BY |
+| Super formal | Questions and answers in the National Assembly (국회 회의록) | 1999-2021 | bundled, measured | public parliamentary statements |
+| Comparison | Korean answers by GPT-3.5 and GPT-4 (WildChat) | 2023 | measured, as the AI side | ODC-BY |
+
 ## Persian
 
 | Level | Source | Period | Use | Terms |
@@ -93,6 +144,12 @@ Everything was written before ChatGPT's release (30 November 2022). "Bundled" pa
 Texts were cut into passages and whitespace was tidied. Usernames were left out of chat messages. Passages with contact details, slurs or sensitive topics were filtered out automatically, which isn't perfect.
 
 ## Known limits
+- Italian, Turkish, Hindi, Japanese and Korean were added in version 1.5.0 and haven't been reviewed by a native-speaking editor yet.
+- They rest on far less text than English: about 180,000 words of Italian, 140,000 of Turkish, 155,000 of Hindi, 117,000 of Korean and 220,000 characters of Japanese. The academic Turkish (7 journals) and Korean (9 papers) are the thinnest.
+- There are no emails and no private messages in these five languages. Advice on greetings, sign-offs, letters, and on Korean 반말 and Japanese タメ口 is general knowledge, not measurement.
+- The Hinglish chat was retold from English, so some lines sound translated. No AI answers in Hindi were available, so the list of AI habits there is general knowledge.
+- The Italian, Turkish, Korean and Japanese chat rooms belong to a computer community, so some lines are about computers.
+- The Japanese AI answers were partly stories and picture prompts. The clearest prompts were taken out before comparing phrases.
 - Spanish, French and German were added in version 1.4.0 and haven't been reviewed by a native-speaking editor yet. They follow the usage of Spain, France and Germany.
 - There are no Spanish, French or German emails in it, and no open collection of private messages except the French one. Advice on greetings, sign-offs and letters is general knowledge, not measurement.
 - The French text messages are from 2011 and the German chats from 1998 to 2005, so their slang and spelling are dated.
