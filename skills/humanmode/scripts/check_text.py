@@ -1,5 +1,5 @@
 """Compare a text with how real people write at a level, and with the original for lost facts.
-usage: python check_text.py --level academic --file new.txt [--original old.txt] [--voice my_samples.txt] [--lang nl|es|fr|de|it|tr|hi|ko|ja|fa|ar]
+usage: python check_text.py --level academic --file new.txt [--original old.txt] [--voice my_samples.txt] [--lang en-us|en-uk|nl|es|fr|de|it|tr|hi|ko|ja|fa|ar]
 Ranges are the middle 80% of real human ~350-word blocks. Being outside one is a hint, not an error."""
 import argparse,json,os,re,sys
 sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -61,6 +61,23 @@ def address_as(t,l,level):
         if l=='ko': pol=[s for s in S if re.search('(?:요|니다|니까|시오|죠|네|예)$',s)]; pl=[s for s in S if re.search('(?<!니)다$|(?:[었았했]어|이야|거야|해|줘|봐|할게|갈게|자|냐|지)$',s)]; n=('polite (-yo/-nida)','plain (-da or banmal)')
         else: pol=[s for s in S if re.search('(?:です|ます|ました|ません|でした|でしょう|ください|下さい|ましょう|ございます)(?:よね|ね|よ|か|が|けど|ので|から)?$',s)]; pl=[s for s in S if re.search('(?:である|だった|だ|のだ|(?<!まし)(?<!でし)た|(?<!い)る|ない)$',s)]; n=('desu/masu','da/de aru')
         if pol and pl: print(f'\nMIXED {n[0]} ({len(pol)} sentences) and {n[1]} ({len(pl)}): '+('fine between close friends, otherwise pick one' if level=='super_casual' else 'pick one')+f'. First plain one: {pl[0][-30:]}')
+# American and British pairs: (British, American). Words with a second everyday meaning on the other side are left out or marked "check".
+SPELL=[('colour','color'),('favour','favor'),('behaviour','behavior'),('neighbour','neighbor'),('honour','honor'),('labour','labor'),('humour','humor'),('flavour','flavor'),('rumour','rumor'),('centre','center'),('theatre','theater'),('litre','liter'),('fibre','fiber'),('defence','defense'),('offence','offense'),('travell(?=ed|ing|er)','travel(?=ed|ing|er)'),('cancell(?=ed|ing)','cancel(?=ed|ing)'),('labell(?=ed|ing)','label(?=ed|ing)'),('modell(?=ed|ing)','model(?=ed|ing)'),('jewellery','jewelry'),('grey','gray'),('mum','mom'),('aluminium','aluminum'),('maths','math'),('cheque','_'),('programme','_'),('tyre','_'),('sceptical','skeptical'),('moustache','mustache'),('pyjamas','pajamas'),('catalogue','catalog(?!u)'),('paediatric','pediatric'),
+ (r'(?:real|organ|recogn|apolog|emphas|critic|summar|util|minim|maxim|prior|special|general|final|memor|character)is(?=e|ing|ation)',r'(?:real|organ|recogn|apolog|emphas|critic|summar|util|minim|maxim|prior|special|general|final|memor|character)iz(?=e|ing|ation)'),('analys(?=ed|ing)','analyz(?=e|ing)')]
+VOCAB=dict(uk=r"\b(?:cheers|mates?|quid|reckon|bloody|knackered|gutted|dodgy|telly|whilst|fortnight|postcode|car park|motorway|estate agents?|at the weekend|have you got|loads of)\b",us=r"\b(?:y'all|gotten|dude|sucks|vacations?|apartments?|cell ?phones?|zip code|sidewalk|freeway|parking lot|trash|garbage|movie theater|grocery store|on the weekend|realtor|freshm[ae]n|sophomore)\b")
+def variety(t,lang):
+    """words from the other side of the Atlantic, and how lists are written"""
+    other='us' if lang=='en-uk' else 'uk'; side='American' if other=='us' else 'British'; low=t.replace('’',"'"); H=set()
+    for b,u in SPELL:
+        w=u if other=='us' else b
+        if w!='_': H|={x[0].lower() for x in re.finditer(r'\b(?:'+w+r')[a-z]*',low,re.I)}
+    if lang=='en-uk': H-={x for x in H if re.match('model(?:er|led|ling)|labour|mathem|colorado|colorect|honora',x)}
+    else: H-={x for x in H if re.match('mumb|mathem|realis[mt]|specialis[mt]|minimalis|maximalis|finalis[mt]|generalis[mt]|criticis[mt]|organis[mt]|greyh',x)}
+    V={x.lower() for x in re.findall(VOCAB[other],low,re.I)}
+    if H: print(f"\n{side} SPELLING: {', '.join(sorted(H))} (leave names, titles and quotes alone)")
+    if V: print(f"\n{side} WORDS: {', '.join(sorted(V))} (fine if the user talks like that or it is a quote)")
+    ox=len(re.findall(r'\w+, [\w ]{2,30}, (?:and|or) \w+',low))
+    if lang=='en-uk' and ox: print(f'\n{ox} list(s) with a comma before the last "and/or": British writers rarely put one there')
 def data(*p):
     d=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data',*p)
     return '\\\\?\\'+d if os.name=='nt' and not d.startswith('\\\\') else d  # Windows refuses paths over 260 characters otherwise
@@ -92,7 +109,7 @@ def facts(t,lang='en'):
         if lang=='ja': nm|=set(re.findall(r'([\u4e00-\u9fff々]{1,4}|[ァ-ヴー]{2,8})(?:さん|様|氏|先生|くん|ちゃん)',t))-{'皆','お客','客','神','仕','同','奥','王','各位','有','模','多','異'}; q|=set(re.findall(r'[「『]([^」』\n]{4,})[」』]',t))
     return dict(numbers=num,citations=cite,quotes=q,links=url,names=nm)
 def main():
-    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=['super_casual','everyday','academic','super_formal']); a.add_argument('--file',required=True); a.add_argument('--lang',default='en',choices=['en','nl','es','fr','de','it','tr','hi','ko','ja','fa','ar']); a.add_argument('--original'); a.add_argument('--voice'); a=a.parse_args(); nl=a.lang=='nl'; global measure,sents,NAMES,TELLS
+    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=['super_casual','everyday','academic','super_formal']); a.add_argument('--file',required=True); a.add_argument('--lang',default='en-us',choices=['en-us','en-uk','en','nl','es','fr','de','it','tr','hi','ko','ja','fa','ar']); a.add_argument('--original'); a.add_argument('--voice'); a=a.parse_args(); a.lang='en-us' if a.lang=='en' else a.lang; nl=a.lang=='nl'; global measure,sents,NAMES,TELLS
     if nl: import measure_nl; measure,sents,NAMES,TELLS=measure_nl.measure,measure_nl.sents,NAMES_NL,TELLS_NL
     rtl=a.lang in('fa','ar')
     if rtl: import measure_fa_ar as mf; measure,sents,NAMES,TELLS=(lambda d:mf.measure(d,a.lang)),mf.sents,NAMES_RTL,TELLS_FA if a.lang=='fa' else TELLS_AR
@@ -100,7 +117,7 @@ def main():
     if eu: import measure_eu as me; measure,sents,NAMES,TELLS=(lambda d:me.measure(d,a.lang)),me.sents,NAMES_EU[a.lang],TELLS_EU[a.lang]
     asi=a.lang in ASNAME; unit='characters' if a.lang=='ja' else 'words'; short1,short2=(350,700) if a.lang=='ja' else (120,250)
     if asi: import measure_as as ma; measure,sents,NAMES,TELLS=(lambda d:ma.measure(d,a.lang)),(lambda x:ma.sents(x,a.lang)),names_as(a.lang),TELLS_AS[a.lang]
-    P=json.load(open(data('profiles.json' if a.lang=='en' else f'profiles_{a.lang}.json')))[a.level]; t=rd(a.file); m=measure([t]); v=measure([rd(a.voice)]) if a.voice else {}
+    P=json.load(open(data(f'profiles_{a.lang}.json')))[a.level]; t=rd(a.file); m=measure([t]); v=measure([rd(a.voice)]) if a.voice else {}
     n=m['words']; print(f"{n} {unit}, {len(sents(t))} sentences"+(f' (under {short1} {unit}: too short to judge the numbers, so nothing is marked)' if n<short1 else ' (short text: take the numbers loosely)' if n<short2 else '')+'\n')
     print(f"{'':48}{'yours':>8}{'people':>17}"+('   your voice' if v else ''))
     few={'comma_before_maar':len(re.findall(r'\w,?\s+maar\b',t,re.I)),'comma_before_omdat':len(re.findall(r'\w,?\s+omdat\b',t,re.I)),'oxford':len(re.findall(r'\w+, \w+,? (?:en|of) ',t))} if nl else {'comma_before_but':len(re.findall(mf.b(mf.BUT[a.lang]),t))} if rtl else ({k:len(re.findall(r'(?<!\w)(?:'+w+r')(?!\w)',t,re.I)) for k,w in dict(it=dict(comma_before_but='ma|però',comma_before_because='perché|perchè'),tr=dict(comma_before_but='ama|fakat|ancak')).get(a.lang,{}).items()}) if asi else {k:len(re.findall(r'[\w)],?\s+(?:'+w+r')(?!\w)',t,re.I)) for k,w in dict(comma_before_but=me.BUT[a.lang],comma_before_because=me.BECAUSE[a.lang],comma_before_dass='dass',comma_before_weil='weil',ne_kept='pas|jamais|rien',oxford=r'\w+, \w+,? (?:'+me.AND[a.lang]+')').items()} if eu else {'comma_before_but':len(re.findall(r'\w,?\s+but\b',t,re.I)),'oxford':len(re.findall(r'\w+, \w+,? (?:and|or) ',t)),'comma_and_fullclause':len(re.findall(r'\w,?\s+and\s+(?:i|he|she|it|they|we|you)\b',t,re.I))}
@@ -127,6 +144,7 @@ def main():
                 if miss>0: print(f'\n{miss} {w}(s) without the opening {o}')
     elif asi: address_as(t,a.lang,a.level)
     elif not rtl and n<250 and a.level=='super_casual': print('texting habits: u for you %s%%, dropped apostrophes %s%%, no end punctuation %s%%'%(m['u_for_you'],m['apostrophe_dropped'],m['no_end_punct']))
+    if a.lang.startswith('en-'): variety(t,a.lang)
     print('\nphrasing to look at:'); hit=0
     for r,l in TELLS:
         for x in re.finditer(r,t,re.I): hit+=1; s=t[max(0,x.start()-25):x.end()+25].replace('\n',' '); print(f'  {l}: ...{s}...')

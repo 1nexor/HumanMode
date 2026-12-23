@@ -8,7 +8,7 @@
     {
       "name": "humanmode",
       "source": "./",
-      "description": "Makes text read the way real people write, at four levels. English, Spanish, French, German, Italian, Dutch, Turkish, Persian, Arabic, Hindi, Japanese and Korean."
+      "description": "Makes text read the way real people write, at four levels. English (US), English (UK), Spanish, French, German, Italian, Dutch, Turkish, Persian, Arabic, Hindi, Japanese and Korean."
     }
   ]
 }

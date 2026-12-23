@@ -1,5 +1,5 @@
 """Find real human passages on the same topic and level as a piece of text.
-usage: python find_examples.py --level academic --text "paragraph" [-n 6] [--source essays] [--lang nl|es|fr|de|it|tr|hi|ko|ja|fa|ar]
+usage: python find_examples.py --level academic --text "paragraph" [-n 6] [--source essays] [--lang en-us|en-uk|nl|es|fr|de|it|tr|hi|ko|ja|fa|ar]
        python find_examples.py --level everyday --file draft.txt      (runs once per paragraph)
        python find_examples.py --level super_casual --random -n 25"""
 import argparse,json,math,os,random,re,sys,unicodedata
@@ -67,8 +67,9 @@ def tok(t):
     return out
 STOPRTL={re.sub('[أإآ]','ا',w.replace('ي','ی').replace('ى','ی').replace('ك','ک')) for w in STOPRTL}
 def main():
-    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=LV); a.add_argument('--lang',default='en',choices=['en','nl','es','fr','de','it','tr','hi','ko','ja','fa','ar']); a.add_argument('--text'); a.add_argument('--file'); a.add_argument('-n',type=int,default=6); a.add_argument('--source',default=''); a.add_argument('--random',action='store_true'); a=a.parse_args()
+    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=LV); a.add_argument('--lang',default='en-us',choices=['en-us','en-uk','en','nl','es','fr','de','it','tr','hi','ko','ja','fa','ar']); a.add_argument('--text'); a.add_argument('--file'); a.add_argument('-n',type=int,default=6); a.add_argument('--source',default=''); a.add_argument('--random',action='store_true'); a=a.parse_args()
     global NL,RTL,EU,AS; AS=a.lang if a.lang in('it','tr','hi','ko','ja') else ''; EU=a.lang if a.lang in('es','fr','de') else ''; NL=a.lang=='nl'; RTL=a.lang in('fa','ar')
+    if a.lang=='en': a.lang='en-us'
     d=data(a.lang); B=[]
     for p in sorted(os.listdir(d)):
         if not(p.startswith(a.level+'-') and p.endswith('.jsonl')): continue

@@ -1,8 +1,12 @@
 # Licences of the example texts
 
-The MIT license covers the code and the guides. It does not cover the example passages in the `skills/humanmode/data` folders, or the real examples quoted in the guides. Those were written by other people and keep their own terms: CC0, public domain, CC BY, CC BY-SA, Open Parliament Licence, Licence Ouverte, UN terms or public government documents.
+The MIT license covers the code and the guides. It does not cover the example passages in the `skills/humanmode/data` folders, or the real examples quoted in the guides. Those were written by other people and keep their own terms: CC0, public domain, CC BY, CC BY-SA, Open Parliament Licence, Open Government Licence, Licence Ouverte, UN terms or public government documents.
 
 Every passage carries its source and licence, and a link where there is one. The full list, including what was changed, is in [sources.md](skills/humanmode/references/sources.md).
+
+CC BY-SA 2.5, 3.0 and 4.0 (English help forum posts): written by the Stack Exchange users named with each passage, on the gardening, cooking, parenting and interpersonal skills sites, https://creativecommons.org/licenses/by-sa/4.0/. The link leads to the post. Posts were cut into passages. If you change or reuse these passages, share them under the same licence.
+
+Open Government Licence v3.0 (UK petitions): contains public sector information from https://petition.parliament.uk, licence text https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/. Petitions were shortened.
 
 CC BY-SA 3.0 (Persian, Arabic, Turkish, Hindi, Japanese and Korean discussion passages): written by Wikipedia contributors, https://creativecommons.org/licenses/by-sa/3.0/. The link with each passage leads to the page with its authors. If you change or reuse these passages, share them under the same licence. Passages were cut, and usernames and markup removed.
 

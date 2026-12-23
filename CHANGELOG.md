@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0
+- English is now two languages: US and UK, with their own guides, example texts and measured ranges, at all four levels
+- More than twice as many English example texts: 23,000, up from 10,000
+- 9 million more words of English studied, half American and half British
+- The checker points out American words in British text and the other way around
+
 ## 1.5.0
 - Added Italian, Turkish, Hindi, Japanese and Korean, all four levels
 - About 22,000 new example texts

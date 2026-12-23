@@ -1,22 +1,40 @@
 # Where the human text comes from
 
-Everything was written before ChatGPT's release (30 November 2022). "Bundled" passages are in `data/en`, `data/es`, `data/fr`, `data/de`, `data/nl`, `data/fa`, `data/ar`, `data/it`, `data/tr`, `data/hi`, `data/ja` and `data/ko`, each with its source and licence. "Measured" texts only fed the statistics in `data/profiles*.json`; none of their text is included.
+Everything was written before ChatGPT's release (30 November 2022). "Bundled" passages are in `data/en-us`, `data/en-uk`, `data/es`, `data/fr`, `data/de`, `data/nl`, `data/fa`, `data/ar`, `data/it`, `data/tr`, `data/hi`, `data/ja` and `data/ko`, each with its source and licence. "Measured" texts only fed the statistics in `data/profiles*.json`; none of their text is included.
 
-## English
+## English (US)
 
 | Level | Source | Period | Use | Terms |
 |---|---|---|---|---|
-| Super casual | Public Ubuntu community chat rooms (UK, Ireland, US), irclogs.ubuntu.com | 2009-2021 | bundled (usernames left out) | publicly logged; listed as public domain by the Common Pile |
-| Super casual | NUS SMS Corpus, native speakers (Chen & Kan 2013, Language Resources and Evaluation 47(2)) | to 2015 | measured | research corpus |
-| Everyday | Personal blogs under CC BY or CC0, found through CommonCrawl-CreativeCommons | to Jan 2020 | bundled (link with each passage) | CC BY / CC0 |
+| Super casual | Public Ubuntu community chat rooms of US states (mostly California, Ohio, Michigan, Pennsylvania), irclogs.ubuntu.com | 2010-2015 | bundled (usernames left out), measured | publicly logged; listed as public domain by the Common Pile |
+| Super casual | NUS SMS Corpus, messages from the US (Chen & Kan 2013, Language Resources and Evaluation 47(2)) | to 2015 | measured | research corpus |
+| Super casual, everyday | Comments on the Reddit pages of nine US states, from the Reddit-US-UK collection (alujjdnd, Hugging Face) | to Oct 2022 | measured | not redistributed |
+| Everyday | Help forums: Stack Exchange posts on gardening, cooking, parenting and dealing with people, by users who give a US location | 2010 - Oct 2022 | bundled (name and link with each passage), measured | CC BY-SA |
 | Everyday | CFPB Consumer Complaint Database | 2015 - Oct 2022 | bundled, measured | CC0 |
-| Everyday | Enron email archive; Reddit sample from ConvoKit | 1999-2002; 2018 | measured | not redistributed |
+| Everyday | Personal blogs, clearly American by spelling and places | to Jan 2020 | bundled (link with each passage), measured | CC BY / CC0 |
 | Academic | PERSUADE 2.0 student essays (Crossley et al. 2024, Assessing Writing 61) | before 2022 | bundled, measured | CC BY 4.0 |
-| Academic | Open-access papers from peS2o / Common Pile | 1991-2021 | bundled (link with each passage), measured | CC BY |
-| Academic | Charles University Bachelor Theses, Style Features | 2006-2026 | measured (contains no text) | CC BY 4.0 |
-| Super formal | UN General Debate Corpus (Baturo, Dasandi, Mikhaylov 2017) | 1970-2015 | bundled, measured | CC0 |
+| Academic | Open-access papers with only US institutions listed, from Europe PMC | 2011-2021 | bundled (link with each passage), measured | CC BY |
+| Super formal | US Congressional Record | 2009, 2015 | bundled, measured | public domain |
+| Super formal | Foreign Relations of the United States, letters by Americans | 1961-68 | bundled, measured | public domain |
+| Super formal | US speeches in the UN General Debate Corpus (Baturo, Dasandi, Mikhaylov 2017) | 1970-2015 | bundled, measured | CC0 |
+
+## English (UK)
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Public Ubuntu UK community chat room, irclogs.ubuntu.com | 2010-2020 | bundled (usernames left out), measured | publicly logged; listed as public domain by the Common Pile |
+| Super casual, everyday | Comments on the Reddit pages of eight British cities and r/CasualUK, from the Reddit-US-UK collection (alujjdnd, Hugging Face) | to Oct 2022 | measured | not redistributed |
+| Everyday | Petitions by the public, petition.parliament.uk | 2011-2019 | bundled (link with each passage), measured | Open Government Licence |
+| Everyday | Help forums: Stack Exchange posts on gardening, cooking, parenting and dealing with people, by users who give a UK location | 2010 - Oct 2022 | bundled (name and link with each passage), measured | CC BY-SA |
+| Everyday | Personal blogs, British by address or by spelling and places | to Jan 2020 | bundled (link with each passage) | CC BY / CC0 |
+| Academic | Open-access papers with only UK institutions listed, from Europe PMC | 2011-2021 | bundled (link with each passage), measured | CC BY |
 | Super formal | UK Hansard | 2015-2021 | bundled, measured | Open Parliament Licence |
-| Super formal | Foreign Relations of the United States | 1961-68 | bundled, measured | public domain |
+| Super formal | UK speeches in the UN General Debate Corpus | 1970-2015 | bundled, measured | CC0 |
+| Super formal | Letters by British prime ministers, from Foreign Relations of the United States | 1961-68 | bundled | public domain |
+
+## Both kinds of English
+
+Studied for the general patterns in earlier versions, not split by country and not in the ranges any more: the Enron email archive (1999-2002), a mixed Reddit sample from ConvoKit (2018), and Charles University bachelor theses, style features (2006-2026, contains no text, CC BY 4.0).
 
 ## Dutch
 
@@ -161,7 +179,12 @@ Texts were cut into passages and whitespace was tidied. Usernames were left out 
 - The formal Persian is legal and partly from around 1950. Much of the formal Arabic was translated by UN staff.
 - The Persian and Arabic guides haven't been reviewed by a native-speaking editor yet.
 - The chat rooms belong to a computer community, so some messages are about computers. Most of those were filtered out.
-- The English texting numbers rest on 30 people and slang from before 2015.
+- US and UK texts were sorted by chat room, by the place a person gave, by the authors' institutions, or by the publisher. Passages with the other side's spelling were dropped. Some writers will still have grown up elsewhere.
+- There is no large open collection of British text messages, so casual UK rests on chat and Reddit comments. The American text messages come from about 30 people and are from before 2015.
+- There are no open British student essays in it. Academic UK rests on published papers only.
+- There are no British emails in it. Advice on greetings and sign-offs in the UK files is general knowledge.
+- The help forums cover home, garden, food and family. British petitions often argue for something, so they are more formal than a normal email.
+- Scottish, Welsh and Northern Irish writers are in the UK texts, but their own words are only mentioned, not measured apart.
 - The Dutch casual numbers rest on Reddit comments, not private chats. There are no Dutch emails in it.
 - The Dutch student texts behind the academic numbers are Flemish.
 - School essays are from US grades 6 to 12.
