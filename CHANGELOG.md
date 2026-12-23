@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0
+- Arabic is now three languages: Syrian, Saudi/Gulf and Egyptian, with their own guides, example texts and measured ranges, at all four levels
+- About 7,800 Arabic example texts, up from 1,500
+- About 4.5 million words of Arabic studied
+- The checker points out words from the other two dialects, dialect in formal text, and month names used elsewhere
+
 ## 1.6.0
 - English is now two languages: US and UK, with their own guides, example texts and measured ranges, at all four levels
 - More than twice as many English example texts: 23,000, up from 10,000

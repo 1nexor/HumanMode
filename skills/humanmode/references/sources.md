@@ -1,6 +1,6 @@
 # Where the human text comes from
 
-Everything was written before ChatGPT's release (30 November 2022). "Bundled" passages are in `data/en-us`, `data/en-uk`, `data/es`, `data/fr`, `data/de`, `data/nl`, `data/fa`, `data/ar`, `data/it`, `data/tr`, `data/hi`, `data/ja` and `data/ko`, each with its source and licence. "Measured" texts only fed the statistics in `data/profiles*.json`; none of their text is included.
+Everything was written before ChatGPT's release (30 November 2022). "Bundled" passages are in `data/en-us`, `data/en-uk`, `data/es`, `data/fr`, `data/de`, `data/nl`, `data/fa`, `data/ar-sy`, `data/ar-sa`, `data/ar-eg`, `data/ar`, `data/it`, `data/tr`, `data/hi`, `data/ja` and `data/ko`, each with its source and licence. "Measured" texts only fed the statistics in `data/profiles*.json`; none of their text is included.
 
 ## English (US)
 
@@ -147,16 +147,52 @@ Studied for the general patterns in earlier versions, not split by country and n
 | Academic | Abstracts from open-access journals, found through DOAJ | 2005-2021 | bundled (link with each passage), measured | CC BY |
 | Super formal | Persian texts of treaties and declarations, and parliament debates of 1947-1953, from Persian Wikisource | to 1953; treaties later | bundled (link with each passage), measured | published there as public domain |
 
-## Arabic
+## Arabic (Syrian)
 
 | Level | Source | Period | Use | Terms |
 |---|---|---|---|---|
-| Super casual (Syrian) | Forum, blog and website posts picked by Syrian words from FineWeb2, North Levantine part | crawled to 2022 | measured only, not bundled: the posts belong to their writers | ODC-By for the collection |
-| Super casual (Syrian) | Homsi Syrian Dialect Vocabulary Dataset, by usermma, 91 phrases picked by hand | | bundled | Apache 2.0 |
-| Super casual (Syrian) | Tatoeba, North Levantine sentences, 16 picked by hand (some writers may be Lebanese) | 2014-2022 | bundled (writer and link with each) | CC BY 2.0 |
-| Everyday | Discussion pages of Arabic Wikipedia | to 2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
-| Academic | Abstracts from open-access journals, found through DOAJ | 2005-2021 | bundled (link with each passage), measured | CC BY |
-| Super formal | UN Parallel Corpus v1.0 (Ziemski, Junczys-Dowmunt, Pouliquen 2016) | 1990-2014 | bundled, measured | free to use, credit to the United Nations |
+| Super casual | Forum, blog and website posts picked by Syrian words from FineWeb2, North Levantine part | crawled to 2022 | measured only: the posts belong to their writers | ODC-By for the collection |
+| Super casual | Homsi Syrian Dialect Vocabulary Dataset, by usermma, 91 phrases picked by hand | | bundled | Apache 2.0 |
+| Super casual | Tatoeba, North Levantine sentences, 16 picked by hand (some writers may be Lebanese) | 2014-2022 | bundled (writer and link with each) | CC BY 2.0 |
+| Everyday | Discussion pages of Arabic Wikipedia, by writers who say on their page that they are Syrian | to 2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Academic | Abstracts of open-access papers by authors at Syrian institutions, found through OpenAlex and DOAJ | to Nov 2022 | CC BY ones bundled (link with each passage), measured | CC BY |
+| Super formal | Speeches given in Arabic by Syrian representatives at the UN General Assembly, official records | 2012-2022 | bundled, measured | United Nations |
+
+## Arabic (Saudi and Gulf)
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Gulf tweets and newspaper reader comments (mostly Al-Riyadh) from the Multi-Dialect, Multi-Genre Corpus of Informal Written Arabic (Cotterell & Callison-Burch 2014) | to 2013 | measured only | research corpus |
+| Super casual | Forum, blog and website posts picked by Gulf words from FineWeb2, Najdi part | crawled to 2022 | measured only: the posts belong to their writers | ODC-By for the collection |
+| Super casual | Ubuntu community chat room #ubuntu-sa, only writers with clear Gulf habits | 2010-2015 | bundled (usernames left out), measured | publicly logged; public domain |
+| Super casual | Tatoeba, Gulf sentences picked by hand, and Gulf, Hijazi and Najdi example sentences from English Wiktionary | to Nov 2022 | bundled (link with each) | CC BY 2.0; CC BY-SA 3.0 |
+| Everyday | Discussion pages of Arabic Wikipedia, by writers who say they are from a Gulf country | to 2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Academic | Abstracts of open-access papers by authors at Gulf institutions, found through OpenAlex and DOAJ | to Nov 2022 | CC BY ones bundled (link with each passage), measured | CC BY |
+| Super formal | Speeches given in Arabic by representatives of the six Gulf states at the UN General Assembly, official records | 2012-2022 | bundled, measured | United Nations |
+
+## Arabic (Egyptian)
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Egyptian tweets from the Arabic Dialectical Tweets set (amgadhasan, Hugging Face) | undated; by their content from about 2012 to 2020 | measured only | not redistributed |
+| Super casual | Newspaper reader comments (mostly Al-Youm Al-Sabe') from the corpus of Cotterell & Callison-Burch 2014 | to 2013 | measured only | research corpus |
+| Super casual | Forum, blog and website posts picked by Egyptian words from FineWeb2, Egyptian part | crawled to 2022 | measured only: the posts belong to their writers | ODC-By for the collection |
+| Super casual | Ubuntu community chat room of Egypt | 2008-2015 | bundled (usernames left out), measured | publicly logged; public domain |
+| Super casual | Tatoeba, Egyptian sentences | to Nov 2022 | bundled (writer and link with each) | CC BY 2.0 |
+| Super casual | Discussion pages of the Wikipedia in Egyptian Arabic | to 2021 | bundled (link with each passage) | CC BY-SA 3.0 |
+| Everyday | Discussion pages of Arabic Wikipedia, by writers who say they are Egyptian | to 2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Academic | Abstracts of open-access papers by authors at Egyptian institutions, found through OpenAlex and DOAJ | to Nov 2022 | CC BY ones bundled (link with each passage), measured | CC BY |
+| Super formal | Speeches given in Arabic by Egyptian representatives at the UN General Assembly, official records | 2012-2022 | bundled, measured | United Nations |
+
+## Arabic (other countries)
+
+`data/ar` holds standard Arabic by writers from other or unnamed countries. The finder adds it, marked as such, where a region has fewer than 500 passages of its own. It isn't in the measured ranges.
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Everyday | Discussion pages of Arabic Wikipedia | to 2021 | bundled (link with each passage) | CC BY-SA 3.0 |
+| Academic | Abstracts from open-access journals, found through DOAJ | 2005-2021 | bundled (link with each passage) | CC BY |
+| Super formal | UN Parallel Corpus v1.0 (Ziemski, Junczys-Dowmunt, Pouliquen 2016) | 1990-2014 | bundled | free to use, credit to the United Nations |
 
 ## Changes made to the passages
 Texts were cut into passages and whitespace was tidied. Usernames were left out of chat messages. Passages with contact details, slurs or sensitive topics were filtered out automatically, which isn't perfect.
@@ -174,10 +210,17 @@ Texts were cut into passages and whitespace was tidied. Usernames were left out 
 - The Spanish and German chat rooms don't contain private messages. The Spanish ones are mostly about computers.
 - The student papers are few: 32 Spanish, 22 French and 14 German, many of the German ones Swiss.
 - The AI comparison for these three languages is GPT-3.5 and GPT-4. Newer models may have other habits.
-- Persian and Arabic rest on far less text than English and Dutch: about 119,000 and 68,000 words, plus 84,000 words of Syrian posts that were only measured. Casual Arabic is Syrian only, and just 107 short example phrases are bundled.
+- Arabic was split into Syrian, Saudi/Gulf and Egyptian in version 1.7.0. The three new sets haven't been reviewed by native-speaking editors yet.
+- They rest on about 470,000 words of Syrian, 1.8 million of Gulf and 2.3 million of Egyptian Arabic. Most of the casual part was only measured. Few casual texts may be shared, so just 107 Syrian and 175 Gulf phrases are bundled, against 1,400 Egyptian ones.
+- The dialect posts from websites were found by their dialect words, which makes those words look more common than they are. The Egyptian and Gulf tweets and comments partly were too.
+- "Gulf" puts six countries together, with Saudi writers as the largest group. The notes on Kuwaiti, Qatari, Bahraini and Emirati words are partly general knowledge.
+- The Egyptian tweets carry no dates. Mentions of years run to 2020 and then nearly stop, and nothing in them refers to later events, so they were kept, for measuring only.
+- Where a Wikipedia writer comes from is what they say themselves. The sets of everyday Arabic are small: 52 Syrian, 180 Gulf and 226 Egyptian passages.
+- Many Syrian speeches at the UN are about the war. Those were measured but not bundled.
+- Persian rests on far less text than English and Dutch: about 119,000 words.
 - There are no Persian or Arabic emails in it. The advice on greetings, politeness and AI habits in those two languages is general knowledge, not measurement.
-- The formal Persian is legal and partly from around 1950. Much of the formal Arabic was translated by UN staff.
-- The Persian and Arabic guides haven't been reviewed by a native-speaking editor yet.
+- The formal Persian is legal and partly from around 1950. The Arabic UN documents in `data/ar` were mostly translated by UN staff; the speeches by region were not.
+- The Persian guides haven't been reviewed by a native-speaking editor yet.
 - The chat rooms belong to a computer community, so some messages are about computers. Most of those were filtered out.
 - US and UK texts were sorted by chat room, by the place a person gave, by the authors' institutions, or by the publisher. Passages with the other side's spelling were dropped. Some writers will still have grown up elsewhere.
 - There is no large open collection of British text messages, so casual UK rests on chat and Reddit comments. The American text messages come from about 30 people and are from before 2015.

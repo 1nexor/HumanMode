@@ -10,6 +10,10 @@ Open Government Licence v3.0 (UK petitions): contains public sector information 
 
 CC BY-SA 3.0 (Persian, Arabic, Turkish, Hindi, Japanese and Korean discussion passages): written by Wikipedia contributors, https://creativecommons.org/licenses/by-sa/3.0/. The link with each passage leads to the page with its authors. If you change or reuse these passages, share them under the same licence. Passages were cut, and usernames and markup removed.
 
+CC BY-SA 3.0 (Egyptian Arabic discussion passages): written by contributors to the Wikipedia in Egyptian Arabic. Same terms as above.
+
+United Nations (Arabic speeches and documents): speeches given in Arabic at the General Assembly, from the UN's official records, https://documents.un.org, and the UN Parallel Corpus v1.0. Texts were cut into passages.
+
 Apache 2.0 (Syrian phrases from Homs): selection from the Homsi Syrian Dialect Vocabulary Dataset by usermma, https://huggingface.co/datasets/usermma/syrian-homs-dialect. Licence text: https://www.apache.org/licenses/LICENSE-2.0
 
 CC BY 4.0 (French text messages): 88milSMS, Panckhurst, Détrie, Lopez, Moïse, Roche and Verine, https://hdl.handle.net/11403/comere/cmr-88milsms. A selection was made; the collection was already anonymised.

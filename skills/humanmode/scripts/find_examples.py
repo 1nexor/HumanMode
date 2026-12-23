@@ -1,5 +1,5 @@
 """Find real human passages on the same topic and level as a piece of text.
-usage: python find_examples.py --level academic --text "paragraph" [-n 6] [--source essays] [--lang en-us|en-uk|nl|es|fr|de|it|tr|hi|ko|ja|fa|ar]
+usage: python find_examples.py --level academic --text "paragraph" [-n 6] [--source essays] [--lang en-us|en-uk|nl|es|fr|de|it|tr|hi|ko|ja|fa|ar-sy|ar-sa|ar-eg]
        python find_examples.py --level everyday --file draft.txt      (runs once per paragraph)
        python find_examples.py --level super_casual --random -n 25"""
 import argparse,json,math,os,random,re,sys,unicodedata
@@ -67,18 +67,23 @@ def tok(t):
     return out
 STOPRTL={re.sub('[أإآ]','ا',w.replace('ي','ی').replace('ى','ی').replace('ك','ک')) for w in STOPRTL}
 def main():
-    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=LV); a.add_argument('--lang',default='en-us',choices=['en-us','en-uk','en','nl','es','fr','de','it','tr','hi','ko','ja','fa','ar']); a.add_argument('--text'); a.add_argument('--file'); a.add_argument('-n',type=int,default=6); a.add_argument('--source',default=''); a.add_argument('--random',action='store_true'); a=a.parse_args()
-    global NL,RTL,EU,AS; AS=a.lang if a.lang in('it','tr','hi','ko','ja') else ''; EU=a.lang if a.lang in('es','fr','de') else ''; NL=a.lang=='nl'; RTL=a.lang in('fa','ar')
-    if a.lang=='en': a.lang='en-us'
-    d=data(a.lang); B=[]
-    for p in sorted(os.listdir(d)):
-        if not(p.startswith(a.level+'-') and p.endswith('.jsonl')): continue
-        with open(os.path.join(d,p),encoding='utf8') as f: B+=[json.loads(l) for l in f]
-    B=[b for b in B if a.source.lower() in b['source'].lower()]
+    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=LV); a.add_argument('--lang',default='en-us',choices=['en-us','en-uk','en','nl','es','fr','de','it','tr','hi','ko','ja','fa','ar-sy','ar-sa','ar-eg','ar']); a.add_argument('--text'); a.add_argument('--file'); a.add_argument('-n',type=int,default=6); a.add_argument('--source',default=''); a.add_argument('--random',action='store_true'); a=a.parse_args()
+    global NL,RTL,EU,AS; AS=a.lang if a.lang in('it','tr','hi','ko','ja') else ''; EU=a.lang if a.lang in('es','fr','de') else ''; NL=a.lang=='nl'; RTL=a.lang=='fa' or a.lang.startswith('ar')
+    a.lang={'en':'en-us','ar':'ar-sy'}.get(a.lang,a.lang)
+    def load(l):
+        d=data(l); R=[]
+        for p in sorted(os.listdir(d)):
+            if not(p.startswith(a.level+'-') and p.endswith('.jsonl')): continue
+            with open(os.path.join(d,p),encoding='utf8') as f: R+=[json.loads(l) for l in f]
+        return R
+    B=load(a.lang); own=len(B)
+    if a.lang.startswith('ar-') and a.level!='super_casual' and own<500: B+=load('ar')  # a small set is topped up with standard Arabic from other countries
+    mine={id(b) for b in B[:own]}; B=[b for b in B if a.source.lower() in b['source'].lower()]
     if not B: sys.exit('no passages match that source')
     show=lambda b:print(f"[{b['source']}; {b['cite']}] {b['text']}\n")
     if a.random:
-        for b in random.sample(B,min(a.n,len(B))): show(b)
+        first=[b for b in B if id(b) in mine] or B
+        for b in random.sample(first,min(a.n,len(first))): show(b)
         return
     t=a.text or (open(a.file,encoding='utf-8-sig').read() if a.file else sys.stdin.read())
     docs=[Counter(tok(b['text'])) for b in B]; L=[sum(d.values()) for d in docs]; av=sum(L)/len(L); df=Counter(w for d in docs for w in d); N=len(B); used=set()
@@ -87,7 +92,7 @@ def main():
         qs=set(tok(q)); sc=[]
         for j,d in enumerate(docs):
             s=sum(math.log(1+(N-df[w]+.5)/(df[w]+.5))*d[w]*2.2/(d[w]+1.2*(.25+.75*L[j]/av)) for w in qs if w in d)
-            if s and j not in used: sc.append((s,j))
+            if s and j not in used: sc.append((s*(1 if id(B[j]) in mine else .75),j))
         sc.sort(reverse=True); pick=[]; per=Counter(); cap=max(2,math.ceil(a.n*.6)) if not a.source else a.n
         for s,j in sc:
             if per[B[j]['source']]>=cap: continue

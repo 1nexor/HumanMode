@@ -2,12 +2,12 @@
 
 <h3 align="center">Make AI text sound like a person wrote it.</h3>
 
-<p align="center">A free Claude plugin that works in 13 languages, with more on the way:<br>English (US), English (UK), Spanish, French, German, Italian, Dutch, Turkish, Persian, Arabic, Hindi, Japanese and Korean.</p>
+<p align="center">A free Claude plugin that works in 15 languages, with more on the way:<br>English (US), English (UK), Spanish, French, German, Italian, Dutch, Turkish, Persian, Arabic (Syrian), Arabic (Saudi/Gulf), Arabic (Egyptian), Hindi, Japanese and Korean.</p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.6.0-8a2be2" alt="Version 1.6.0">
+<img src="https://img.shields.io/badge/version-1.7.0-8a2be2" alt="Version 1.7.0">
 <img src="https://img.shields.io/badge/license-MIT-8a2be2" alt="MIT license">
-<img src="https://img.shields.io/badge/languages-13-8a2be2" alt="13 languages">
+<img src="https://img.shields.io/badge/languages-15-8a2be2" alt="15 languages">
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 
 Once you've used AI for a while, you can spot its writing almost instantly. The trouble is, so can everyone else: your clients, your landlord, your teachers, even your friends.
 
-That's not what any of us want. So we went back to how people wrote before AI writing became common in late 2022. We studied more than 20 million words by real people, from text messages and emails to student essays and speeches in parliament.
+That's not what any of us want. So we went back to how people wrote before AI writing became common in late 2022. We studied more than 24 million words by real people, from text messages and emails to student essays and speeches in parliament.
 
 Everything we learned went into one free plugin that rewrites your text the way a real person would. So you can press send, and nobody gives it a second thought. **This is HumanMode.**
 
@@ -60,6 +60,16 @@ For official letters and speeches.
 Americans and Brits don't text the same way, so HumanMode treats them as two languages, each with its own real examples. Say which one you want, or it asks. This is the super casual text from above, the way someone in the UK might send it:
 
 > mate u need to stop taking ur phone to bed. its always just a few mins then suddenly an hours gone and ur shattered the next day. just leave it outside ur room, sounds daft but it actually works
+
+### Arabic: Syrian, Saudi/Gulf or Egyptian
+
+Arabic works the same way. A message to a friend in Damascus doesn't look like one in Riyadh or Cairo, so there are three to choose from. Here is "can't come tomorrow, but I'm free Saturday if that works for you":
+
+> **Syrian:** ما رح اقدر اجي بكرا بس السبت فاضي اذا بيناسبك
+>
+> **Saudi/Gulf:** ماقدر اجي بكره بس السبت فاضي اذا يناسبك
+>
+> **Egyptian:** مش هقدر اجي بكرة بس فاضي السبت لو يناسبك
 
 ## Two extras
 
@@ -112,7 +122,7 @@ Those scripts don't send your text anywhere. They need Python; without it, Claud
 ## Good to know
 - **AI detectors:** no promises. They often get it wrong, in both directions.
 - **School work:** it asks whose text it is first. It will help you improve your own writing, but it won't disguise AI work as yours.
-- **Newer languages:** Italian, Turkish, Hindi, Japanese and Korean are new. They rest on fewer texts than English, and so do Persian and Arabic. Casual Arabic is Syrian. If you speak one of these, [tell me what sounds off](https://github.com/1nexor/HumanMode/issues).
+- **Newer languages:** Italian, Turkish, Hindi, Japanese and Korean are new. They rest on fewer texts than English, and so do Persian and Syrian Arabic. The Saudi/Gulf and Egyptian Arabic guides are brand new. If you speak one of these, [tell me what sounds off](https://github.com/1nexor/HumanMode/issues).
 - Read the result before you send it.
 
 ## Questions or ideas?

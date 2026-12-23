@@ -1,5 +1,5 @@
 """Compare a text with how real people write at a level, and with the original for lost facts.
-usage: python check_text.py --level academic --file new.txt [--original old.txt] [--voice my_samples.txt] [--lang en-us|en-uk|nl|es|fr|de|it|tr|hi|ko|ja|fa|ar]
+usage: python check_text.py --level academic --file new.txt [--original old.txt] [--voice my_samples.txt] [--lang en-us|en-uk|nl|es|fr|de|it|tr|hi|ko|ja|fa|ar-sy|ar-sa|ar-eg]
 Ranges are the middle 80% of real human ~350-word blocks. Being outside one is a hint, not an error."""
 import argparse,json,os,re,sys
 sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -78,6 +78,28 @@ def variety(t,lang):
     if V: print(f"\n{side} WORDS: {', '.join(sorted(V))} (fine if the user talks like that or it is a quote)")
     ox=len(re.findall(r'\w+, [\w ]{2,30}, (?:and|or) \w+',low))
     if lang=='en-uk' and ox: print(f'\n{ox} list(s) with a comma before the last "and/or": British writers rarely put one there')
+ARNAME=dict(sy='Syrian',sa='Saudi/Gulf',eg='Egyptian')
+AR_ONLY=dict(  # words that give one dialect away; shared ones such as اللي or بس are left out
+ sy=r'هلق|هل[أ]|هلأ|بد[يو]|بدّي|بدك|بدنا|بدها|بدهم|بدكم|بدكن|هيك|كتير|منيح[ةه]?|مشان|منشان|هاد|لأنو|نحنا|حدا|مصاري|مبارح|لسا|هنن|عم (?=[بنتي][\u0621-\u064a]{2})',
+ sa=r'وش|وشو|وشلون|شلون(?:ك|كم|ه)?|[إا]يش|شنو|[أا]بغ[ىاي]|[يتن]بغ[ىا]|[يتن]بي|ابي(?= [\u0621-\u064a])|ال?لحين|الحين|دحين|مب|ماني|مدري|وايد|زين|محد|كذا|تكفى|[اأ]سوي|[يتن]سوي|ياخي|هالحين|جوالي?|الجوال',
+ eg=r'عا[يو]ز(?:ة|ه|ين)?|[إا]زا[يى]|دلوقت[يى]?|كد[هاة]|د[هة]|بتاع(?:ي|ى|ك|ه|ها|نا|هم|ة|ت|تي|تك)?|م[ا]?فيش|محدش|برض[هو]|[أا]و[يى]|النهارد[ةه]|[إا]مبارح|[إا]يه|ليه|فين|عشا?ن كده|معلش|حاج[ةه]|كويس(?:ة|ه|ين)?|مش ه[يتن]\w+|ه[يتن]بقى|بقى')
+AR_SHARED=dict(sy=r'[إا]مبارح|[إا]يه|معلش|فين|بقى|برض[هو]|ليه|حاج[ةه]|كويس\w*|زين|كذا|ماني|[اأيتن]سوي',sa=r'ليه|بقى|برضو|هل[أ]|حاج[ةه]|كويس\w*|معلش|فين|[إا]يه',eg=r'كذا|كتير|زين|محد|جوالي?|الجوال|لسا|حدا|بدو')
+def dialect(t,g,level,b):
+    """words from the other Arabic dialects, and dialect in text that should be standard Arabic"""
+    find=lambda p:sorted(set(x.strip() for x in re.findall(b(p),re.sub(r'(?<![\u0621-\u06ff])و(?=(?:ابغ|[أا]بي |بدي |بدك |عا[يو]ز|مش |الحين|هلق|دلوقت|هيك|كده |وش |ليش |شو ))','',t))))
+    if level=='super_casual':
+        for o in ARNAME:
+            w=[x for x in find(AR_ONLY[o]) if not re.fullmatch(AR_SHARED[g],x)] if o!=g else []
+            if g=='sa' and o=='sy': w=[x for x in w if x!='شو']
+            if w: print(f"\n{ARNAME[o]} WORDS: {'، '.join(w)} (this text should be {ARNAME[g]} only)")
+    else:
+        w=[x for o in ARNAME for x in find(AR_ONLY[o]) if x not in('كذا','زين','جوال','الجوال','جوالي','بقى','حاجة','الحين','ليه','حدا','بدو','تكفى','وش')]
+        if w: print(f"\nDIALECT WORDS: {'، '.join(sorted(set(w)))} (this level is standard Arabic; fine in a quote)")
+    west=find('يناير|فبراير|مارس|[أإا]بريل|مايو|يونيو|يونيه|يوليو|يوليه|[أا]غسطس|سبتمبر|[أا]كتوبر|نوفمبر|ديسمبر'); lev=find('كانون الثاني|كانون الأول|شباط|آذار|نيسان|أيار|حزيران|تموز|أيلول|تشرين الأول|تشرين الثاني')
+    if level!='super_formal' and (west if g=='sy' else lev): print(f"\nMONTHS: {'، '.join(west if g=='sy' else lev)} ({'Syrians mostly write شباط، آذار، نيسان' if g=='sy' else 'writers here mostly use يناير، فبراير، مارس'}; change the name, never the date)")
+    y1,y2=len(re.findall(b('فى|اللى|التى|الذى|ازاى|دلوقتى'),t)),len(re.findall(b('في|اللي|التي|الذي|ازاي|دلوقتي'),t))
+    if y1 and y2: print(f'\nMIXED final ى ({y1}x) and ي ({y2}x) in words like في: pick one')
+    elif y1 and g!='eg': print(f'\nفى/اللى with ى ({y1}x) is an Egyptian spelling')
 def data(*p):
     d=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data',*p)
     return '\\\\?\\'+d if os.name=='nt' and not d.startswith('\\\\') else d  # Windows refuses paths over 260 characters otherwise
@@ -109,9 +131,9 @@ def facts(t,lang='en'):
         if lang=='ja': nm|=set(re.findall(r'([\u4e00-\u9fff々]{1,4}|[ァ-ヴー]{2,8})(?:さん|様|氏|先生|くん|ちゃん)',t))-{'皆','お客','客','神','仕','同','奥','王','各位','有','模','多','異'}; q|=set(re.findall(r'[「『]([^」』\n]{4,})[」』]',t))
     return dict(numbers=num,citations=cite,quotes=q,links=url,names=nm)
 def main():
-    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=['super_casual','everyday','academic','super_formal']); a.add_argument('--file',required=True); a.add_argument('--lang',default='en-us',choices=['en-us','en-uk','en','nl','es','fr','de','it','tr','hi','ko','ja','fa','ar']); a.add_argument('--original'); a.add_argument('--voice'); a=a.parse_args(); a.lang='en-us' if a.lang=='en' else a.lang; nl=a.lang=='nl'; global measure,sents,NAMES,TELLS
+    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=['super_casual','everyday','academic','super_formal']); a.add_argument('--file',required=True); a.add_argument('--lang',default='en-us',choices=['en-us','en-uk','en','nl','es','fr','de','it','tr','hi','ko','ja','fa','ar-sy','ar-sa','ar-eg','ar']); a.add_argument('--original'); a.add_argument('--voice'); a=a.parse_args(); a.lang={'en':'en-us','ar':'ar-sy'}.get(a.lang,a.lang); nl=a.lang=='nl'; global measure,sents,NAMES,TELLS
     if nl: import measure_nl; measure,sents,NAMES,TELLS=measure_nl.measure,measure_nl.sents,NAMES_NL,TELLS_NL
-    rtl=a.lang in('fa','ar')
+    rtl=a.lang=='fa' or a.lang.startswith('ar')
     if rtl: import measure_fa_ar as mf; measure,sents,NAMES,TELLS=(lambda d:mf.measure(d,a.lang)),mf.sents,NAMES_RTL,TELLS_FA if a.lang=='fa' else TELLS_AR
     eu=a.lang in LANGNAME
     if eu: import measure_eu as me; measure,sents,NAMES,TELLS=(lambda d:me.measure(d,a.lang)),me.sents,NAMES_EU[a.lang],TELLS_EU[a.lang]
@@ -120,7 +142,7 @@ def main():
     P=json.load(open(data(f'profiles_{a.lang}.json')))[a.level]; t=rd(a.file); m=measure([t]); v=measure([rd(a.voice)]) if a.voice else {}
     n=m['words']; print(f"{n} {unit}, {len(sents(t))} sentences"+(f' (under {short1} {unit}: too short to judge the numbers, so nothing is marked)' if n<short1 else ' (short text: take the numbers loosely)' if n<short2 else '')+'\n')
     print(f"{'':48}{'yours':>8}{'people':>17}"+('   your voice' if v else ''))
-    few={'comma_before_maar':len(re.findall(r'\w,?\s+maar\b',t,re.I)),'comma_before_omdat':len(re.findall(r'\w,?\s+omdat\b',t,re.I)),'oxford':len(re.findall(r'\w+, \w+,? (?:en|of) ',t))} if nl else {'comma_before_but':len(re.findall(mf.b(mf.BUT[a.lang]),t))} if rtl else ({k:len(re.findall(r'(?<!\w)(?:'+w+r')(?!\w)',t,re.I)) for k,w in dict(it=dict(comma_before_but='ma|però',comma_before_because='perché|perchè'),tr=dict(comma_before_but='ama|fakat|ancak')).get(a.lang,{}).items()}) if asi else {k:len(re.findall(r'[\w)],?\s+(?:'+w+r')(?!\w)',t,re.I)) for k,w in dict(comma_before_but=me.BUT[a.lang],comma_before_because=me.BECAUSE[a.lang],comma_before_dass='dass',comma_before_weil='weil',ne_kept='pas|jamais|rien',oxford=r'\w+, \w+,? (?:'+me.AND[a.lang]+')').items()} if eu else {'comma_before_but':len(re.findall(r'\w,?\s+but\b',t,re.I)),'oxford':len(re.findall(r'\w+, \w+,? (?:and|or) ',t)),'comma_and_fullclause':len(re.findall(r'\w,?\s+and\s+(?:i|he|she|it|they|we|you)\b',t,re.I))}
+    few={'comma_before_maar':len(re.findall(r'\w,?\s+maar\b',t,re.I)),'comma_before_omdat':len(re.findall(r'\w,?\s+omdat\b',t,re.I)),'oxford':len(re.findall(r'\w+, \w+,? (?:en|of) ',t))} if nl else {'comma_before_but':len(re.findall(mf.b(mf.BUT[a.lang[:2]]),t))} if rtl else ({k:len(re.findall(r'(?<!\w)(?:'+w+r')(?!\w)',t,re.I)) for k,w in dict(it=dict(comma_before_but='ma|però',comma_before_because='perché|perchè'),tr=dict(comma_before_but='ama|fakat|ancak')).get(a.lang,{}).items()}) if asi else {k:len(re.findall(r'[\w)],?\s+(?:'+w+r')(?!\w)',t,re.I)) for k,w in dict(comma_before_but=me.BUT[a.lang],comma_before_because=me.BECAUSE[a.lang],comma_before_dass='dass',comma_before_weil='weil',ne_kept='pas|jamais|rien',oxford=r'\w+, \w+,? (?:'+me.AND[a.lang]+')').items()} if eu else {'comma_before_but':len(re.findall(r'\w,?\s+but\b',t,re.I)),'oxford':len(re.findall(r'\w+, \w+,? (?:and|or) ',t)),'comma_and_fullclause':len(re.findall(r'\w,?\s+and\s+(?:i|he|she|it|they|we|you)\b',t,re.I))}
     for k,l in NAMES.items():
         if m.get(k) is None or k not in P: continue
         p=P[k]; x=m[k]; hi=max(p['high'],p['avg']*2 if k.endswith('1000') or k.startswith('start') else p['high']); note=''
@@ -145,6 +167,7 @@ def main():
     elif asi: address_as(t,a.lang,a.level)
     elif not rtl and n<250 and a.level=='super_casual': print('texting habits: u for you %s%%, dropped apostrophes %s%%, no end punctuation %s%%'%(m['u_for_you'],m['apostrophe_dropped'],m['no_end_punct']))
     if a.lang.startswith('en-'): variety(t,a.lang)
+    if a.lang.startswith('ar-'): dialect(t,a.lang[3:],a.level,mf.b)
     print('\nphrasing to look at:'); hit=0
     for r,l in TELLS:
         for x in re.finditer(r,t,re.I): hit+=1; s=t[max(0,x.start()-25):x.end()+25].replace('\n',' '); print(f'  {l}: ...{s}...')
