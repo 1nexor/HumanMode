@@ -1,6 +1,8 @@
 <p align="center"><img src="assets/banner.png" alt="HumanMode" width="800"></p>
 
-<p align="center"><b>Make AI text sound like a person wrote it.</b><br>A free Claude plugin for English, Spanish, French, German, Dutch, Persian and Arabic.</p>
+<h3 align="center">Make AI text sound like a person wrote it.</h3>
+
+<p align="center">A free Claude plugin for English, Spanish, French, German, Dutch, Persian and Arabic.</p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/version-1.4.0-8a2be2" alt="Version 1.4.0">
@@ -8,13 +10,69 @@
 <img src="https://img.shields.io/badge/languages-English%20%7C%20Spanish%20%7C%20French%20%7C%20German%20%7C%20Dutch%20%7C%20Persian%20%7C%20Arabic-8a2be2" alt="English, Spanish, French, German, Dutch, Persian and Arabic">
 </p>
 
-AI writing is often too neat: every sentence the same length, commas everywhere, big words. HumanMode rewrites it using what real people do, measured on millions of words written before ChatGPT.
+<p align="center">
+<a href="https://github.com/1nexor/HumanMode/releases/latest/download/HumanMode.zip"><img src="https://img.shields.io/badge/Download-HumanMode.zip-8a2be2?style=for-the-badge" alt="Download HumanMode.zip"></a>
+</p>
 
-## Example
+<p align="center">
+<a href="#one-message-four-levels">Examples</a> ·
+<a href="#two-extras">Extras</a> ·
+<a href="#install">Install</a> ·
+<a href="#how-it-works">How it works</a>
+</p>
 
-| Before | After (everyday) |
-|---|---|
-| I am writing to follow up regarding my insurance claim, which was submitted on 3 March. I would greatly appreciate an update on its status, as well as clarity on any additional documentation that may be required. | Hi, I sent in my claim on 3 March and haven't heard anything since. Can you tell me where it's at? If you still need something from me let me know and I'll send it. |
+You can usually tell when AI wrote something. The sentences are all about the same length, the words are bigger than they need to be, and nobody you know talks like that.
+
+HumanMode is built on millions of words that people wrote before ChatGPT: texts, emails, essays and speeches. It rewrites your text to read the way theirs do.
+
+## One message, four levels
+
+**What the AI wrote**
+
+> I am writing to express my concern regarding the recent decision to close the city library at 6 p.m. instead of 10 p.m., effective 1 May. This change will significantly impact the many students, myself included, who rely on the library as a quiet place to study in the evening. I would greatly appreciate it if this decision could be reconsidered.
+
+**What HumanMode makes of it**
+
+### 1. Super casual
+For friends and family.
+
+> did u see the library's closing at 6 now, not 10<br>
+> from 1 may<br>
+> so many of us study there at night cuz its quiet<br>
+> they need to rethink this
+
+### 2. Everyday use
+For emails, your landlord, work.
+
+> Hi, I saw that the city library is going to close at 6 instead of 10 from 1 May. A lot of students study there in the evening because it's quiet, and I'm one of them. This is going to be a real problem for us. Can you please look at it again?
+
+### 3. Academic
+For school and university.
+
+> From 1 May the city library will close at 6 p.m. instead of 10 p.m. Many students, including me, rely on it as a quiet place to study in the evening. The shorter hours will affect them a great deal, and for that reason the decision should be reconsidered.
+
+### 4. Super formal
+For official letters and speeches.
+
+> I wish to express my concern at the recent decision to close the city library at 6 p.m. instead of 10 p.m. from 1 May. Many students, of whom I am one, depend on it as a quiet place to study in the evening, and the effect on them will be considerable. I would respectfully ask that the decision be reconsidered.
+
+The times, the date and the request are the same in all four.
+
+## Two extras
+
+### Mistakes: off, 1 or 2
+
+People make small slips when they type. Ask for one or two and HumanMode puts them in, then tells you where they are. Here is the everyday text with 2:
+
+> A lot of students study there in the evening because **its** quiet, and **Im** one of them.
+
+It's off until you ask, and it only works for super casual and everyday use. Names, dates and amounts are never touched.
+
+### My voice
+
+Paste a few things you wrote yourself. HumanMode follows your habits instead of the average person's.
+
+> Use HumanMode, everyday use, in my voice. Here are three emails I wrote: ...
 
 ## Install
 
@@ -34,50 +92,23 @@ Type these two lines, one at a time:
 /plugin install humanmode@1nexor
 ```
 
-## Use it
+### Then just ask
 
-Just ask:
-
-> Use HumanMode, everyday level: *[paste your text]*
-
-| Level | For | Sounds like |
-|---|---|---|
-| **Super casual** | friends | "cant come tmr, u free sat?" |
-| **Everyday** | emails, landlords, work | "I sent my claim two weeks ago and still haven't heard back." |
-| **Academic** | school, university | "The results were mixed, partly because the sample was small." |
-| **Super formal** | speeches, official letters | "My government wishes to express its deep concern." |
-
-Extras:
-- **Mistakes 1 or 2**: adds one or two small human slips. Off by default, and only for the first two levels.
-- **My voice**: paste something you wrote yourself and it follows your style.
+> Use HumanMode, super casual, 1 mistake: *[paste your text]*
 
 ## How it works
 
 <p align="center"><img src="assets/how-it-works.png" alt="1. Pick a level. 2. Find real writing on the same topic. 3. Rewrite each paragraph. 4. Check the style and look for lost facts." width="900"></p>
 
-It comes with about 41,000 real human passages. The plugin's own scripts run without sending your text anywhere else. They need Python; without it, Claude uses the written guides only.
+About 41,000 passages by real people come with the plugin, so Claude has something to compare your text with. At the end a script looks for numbers, names, quotes and links that got lost or changed on the way.
+
+Those scripts don't send your text anywhere. They need Python; without it, Claude works from the written guides only.
 
 ## Good to know
-- It makes no promises about AI detectors. Those often get it wrong, in both directions.
-- For school work it asks whose text it is first. It helps you improve your own writing, and it won't disguise AI work as yours.
-- Spanish, French and German are new. Persian and Arabic rest on fewer texts than the others, and casual Arabic is Syrian. Do you speak one of these? [Tell me what sounds off](https://github.com/1nexor/HumanMode/issues).
+- **AI detectors:** no promises. They often get it wrong, in both directions.
+- **School work:** it asks whose text it is first. It will help you improve your own writing, but it won't disguise AI work as yours.
+- **Newer languages:** Spanish, French and German were just added. Persian and Arabic rest on fewer texts than the others, and casual Arabic is Syrian. If you speak one of these, [tell me what sounds off](https://github.com/1nexor/HumanMode/issues).
 - Read the result before you send it.
-
-## What's inside
-
-```
-HumanMode/
-├── .claude-plugin/     plugin name, version and install info
-├── assets/             pictures on this page
-├── skills/humanmode/
-│   ├── SKILL.md        the main instructions
-│   ├── references/     a guide for each level and the sources
-│   ├── scripts/        tools that search and check texts
-│   └── data/           the real human texts
-├── CHANGELOG.md
-├── DATA-LICENSES.md
-└── LICENSE
-```
 
 ## Questions or ideas?
 [Open an issue](https://github.com/1nexor/HumanMode/issues).
