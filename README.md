@@ -63,13 +63,15 @@ People make small slips when they type. Ask for one or two and HumanMode puts th
 
 > Then an hour is gone and **your** tired and can't focus the next day. Just leave it outside the bedroom, **its** a small thing but it really helps.
 
-It's off until you ask, and it only works for super casual and everyday use. Names, dates and amounts are never touched.
+It's off until you ask. Names, dates and amounts are never touched.
 
-### My voice
+### OneOfOne
 
-Paste a few things you wrote yourself. HumanMode follows your habits instead of the average person's.
+Nobody else writes quite like you. The words you always reach for, the way your sentences run, even the commas you leave out: together they make a pattern, and that pattern is yours.
 
-> Use HumanMode, everyday use, in my voice. Here are three emails I wrote: ...
+Paste a few things you've written, and OneOfOne learns that pattern and writes your text the way you would. The more you give it, the closer it gets to you. **It doesn't just sound human. It sounds like you.**
+
+> Use HumanMode, everyday use, with OneOfOne. Here are three emails I wrote: ...
 
 ## Install
 

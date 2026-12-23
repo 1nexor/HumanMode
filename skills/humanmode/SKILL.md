@@ -23,8 +23,8 @@ If the user hasn't said which level, ask, using a multiple-choice question tool 
 Take the level from the request when it is obvious ("text to my bro", "email my landlord"). The user can switch at any time by naming a level or number; redo the text at the new one.
 
 Two more switches, both optional. Mention them in one line; don't interrogate.
-- **Mistakes: off / 1 / 2** (off by default, levels 1 and 2 only). See section 5.
-- **My voice**: the user can paste a few things they wrote themselves. That beats every general pattern here, because "human" is not one style. Save the samples to a file and pass it to the checker with `--voice`.
+- **Mistakes: off / 1 / 2** (off by default; levels 1 and 2, and level 3 when the user asks for it). See section 5.
+- **OneOfOne** (also when they say "my voice" or "write like me"): the user pastes a few things they wrote themselves, and you follow their habits: the words they reach for, how their sentences run, their punctuation. More samples give a clearer picture, so if they ask for OneOfOne without any, ask for two or three. That beats every general pattern here, because "human" is not one style. Save the samples to a file and pass it to the checker with `--voice`.
 
 ## Language: English, Spanish, French, German, Italian, Dutch, Turkish, Persian, Arabic, Hindi, Japanese or Korean
 
@@ -101,9 +101,11 @@ Leave the content alone. Facts, numbers, names, quotes, citations and the streng
 
 ## 5. Mistakes switch
 
-Only for super casual and everyday use, and only when the user turns it on. Place exactly the number asked for, choosing slips people really make there: a missing apostrophe, a missing comma, *your/you're* (in Dutch *d/dt* such as "hij vind", *hun/hen*, *als/dan*; in Spanish a missing accent such as *tambien* or *haber/a ver*; in French *é/er* such as "j'ai manger" or *ces/ses*; in German *das/dass* or *seit/seid*; in Persian a missing half-space or کتابه من for کتاب من; in Arabic a dropped hamza or ه for ة; in Italian *perchè*, *pò* or *qual'è*; in Turkish a joined *de/da* or *mi* such as *bende* or *varmı*; in Hindi कि/की or a missing dot, in Roman letters a swapped letter; in Korean a missing space or 되/돼; in Japanese a doubled or dropped particle or a wrong kanji with the same sound), a dropped small word, two letters swapped in a long common word. Never in names, dates, amounts, addresses, links or anything that changes the meaning. Say where they are, so the user can undo them.
+For super casual, everyday use and academic, and only when the user turns it on. Place exactly the number asked for, choosing slips people really make there: a missing apostrophe, a missing comma, *your/you're* (in Dutch *d/dt* such as "hij vind", *hun/hen*, *als/dan*; in Spanish a missing accent such as *tambien* or *haber/a ver*; in French *é/er* such as "j'ai manger" or *ces/ses*; in German *das/dass* or *seit/seid*; in Persian a missing half-space or کتابه من for کتاب من; in Arabic a dropped hamza or ه for ة; in Italian *perchè*, *pò* or *qual'è*; in Turkish a joined *de/da* or *mi* such as *bende* or *varmı*; in Hindi कि/की or a missing dot, in Roman letters a swapped letter; in Korean a missing space or 되/돼; in Japanese a doubled or dropped particle or a wrong kanji with the same sound), a dropped small word, two letters swapped in a long common word. Never in names, dates, amounts, addresses, links or anything that changes the meaning. Say where they are, so the user can undo them.
 
-It stays off for academic and super formal. Planted errors there cost marks or credibility, and all they would do is disguise who wrote the text. Say so briefly if asked.
+**Academic:** don't suggest it yourself, but do it when the user asks. Settle whose text it is first, as the academic file explains; the switch doesn't change that. Keep the slips small and typical of careful writing: a missing comma after an introductory phrase, *its/it's*, a singular verb after a long plural subject, a doubled or dropped small word. Never touch citations, quotes, figures, names or technical terms. Add one line saying where they are and that they can cost marks.
+
+It stays off for super formal, where an error only costs credibility. Say so briefly if asked.
 
 ## 6. Check, then do one pass over the whole text
 

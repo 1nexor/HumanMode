@@ -4,7 +4,8 @@
 - Added Italian, Turkish, Hindi, Japanese and Korean, all four levels
 - About 22,000 new example texts
 - The checker warns when a text mixes polite and informal forms in these languages
-- New example on the front page
+- "My voice" is now called OneOfOne
+- New introduction and example on the front page
 
 ## 1.4.0
 - Added Spanish, French and German, all four levels
