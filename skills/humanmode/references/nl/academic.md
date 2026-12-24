@@ -2,7 +2,7 @@
 
 School, hbo and university. Measured on 517 essays and papers by Dutch-language students at the University of Antwerp (2012 to 2015) and policy research reports from before 2022.
 
-**First read the section "First: whose text is it?" in [the English academic file](../academic.md).** It applies in every language.
+**First read the section "First: whose text is it?" in [the English academic file](../en-us/academic.md).** It applies in every language.
 
 ## What people do
 - **Students write 16 words a sentence**, reports 22, and it varies a lot. AI writes 21 with less variation.

@@ -2,7 +2,7 @@
 
 School and university. Measured on 22 student dissertations from French universities and 718 research abstracts, from before November 2022.
 
-**First read the section "First: whose text is it?" in [the English academic file](../academic.md).** It applies in every language.
+**First read the section "First: whose text is it?" in [the English academic file](../en-us/academic.md).** It applies in every language.
 
 ## What people do
 - **Long sentences are normal**: 25 words on average for students, 27 in abstracts, and about a third have 30 or more. AI French averages 15. Let one run on and keep the next one short.

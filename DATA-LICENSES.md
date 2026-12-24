@@ -8,11 +8,19 @@ CC BY-SA 2.5, 3.0 and 4.0 (English help forum posts): written by the Stack Excha
 
 Open Government Licence v3.0 (UK petitions): contains public sector information from https://petition.parliament.uk, licence text https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/. Petitions were shortened.
 
-CC BY-SA 3.0 (Persian, Arabic, Turkish, Hindi, Japanese and Korean discussion passages): written by Wikipedia contributors, https://creativecommons.org/licenses/by-sa/3.0/. The link with each passage leads to the page with its authors. If you change or reuse these passages, share them under the same licence. Passages were cut, and usernames and markup removed.
+CC BY-SA 3.0 (Persian, Arabic, Turkish, Hindi, Japanese, Korean, Swedish, Polish, Ukrainian and Portuguese discussion passages): written by Wikipedia contributors, https://creativecommons.org/licenses/by-sa/3.0/. The link with each passage leads to the page with its authors. If you change or reuse these passages, share them under the same licence. Passages were cut, and usernames and markup removed.
 
 CC BY-SA 3.0 (Egyptian Arabic discussion passages): written by contributors to the Wikipedia in Egyptian Arabic. Same terms as above.
 
 United Nations (Arabic speeches and documents): speeches given in Arabic at the General Assembly, from the UN's official records, https://documents.un.org, and the UN Parallel Corpus v1.0. Texts were cut into passages.
+
+CC BY-SA 2.5, 3.0 and 4.0 (Ukrainian and Portuguese language forum): written by the Stack Exchange users named with each passage, on Ukrainian Language and Portuguese Language Stack Exchange. Same terms as the English help forum posts.
+
+CC BY (Polish forum and Usenet posts): the 1-million-word subcorpus of the National Corpus of Polish (Narodowy Korpus Języka Polskiego), http://nkjp.pl. A selection was made and texts were cut into passages.
+
+CC BY 4.0 (texts by Ukrainian volunteers): UA-GEC, Syvokon and others, Grammarly, https://github.com/grammarly/ua-gec. The original texts were used, before correction, cut into passages.
+
+Câmara dos Deputados, Dados Abertos (Brazilian speeches): https://dadosabertos.camara.leg.br. Public political speeches, cut into passages.
 
 Apache 2.0 (Syrian phrases from Homs): selection from the Homsi Syrian Dialect Vocabulary Dataset by usermma, https://huggingface.co/datasets/usermma/syrian-homs-dialect. Licence text: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -20,7 +28,7 @@ CC BY 4.0 (French text messages): 88milSMS, Panckhurst, Détrie, Lopez, Moïse, 
 
 CC BY 4.0 (German chat lines): Dortmunder Chat-Korpus 2.1, part 1, Beißwenger and others, http://hdl.handle.net/11858/00-203Z-0000-002D-EC85-5. A selection was made and names left out.
 
-CC BY 4.0 (Spanish, French, Italian and Turkish parliament speeches): ParlaMint 4.1, Erjavec and others, http://hdl.handle.net/11356/1912. Speeches were cut into passages.
+CC BY 4.0 (Spanish, French, Italian, Turkish, Swedish, Polish, Ukrainian and Portuguese parliament speeches): ParlaMint 4.1, Erjavec and others, http://hdl.handle.net/11356/1912. Speeches were cut into passages.
 
 CC BY-SA 3.0 (Hinglish film chat): CMU Hinglish Document Grounded Conversations, https://huggingface.co/datasets/festvox/cmu_hinglish_dog. A selection was made. If you change or reuse these passages, share them under the same licence.
 

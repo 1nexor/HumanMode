@@ -2,7 +2,7 @@
 
 School and university. Measured on 108 abstracts of Hindi research papers on Zenodo (17,000 words), up to October 2022. No open set of Hindi student papers was found, so a school or bachelor's text may well be simpler than these numbers.
 
-**First read the section "First: whose text is it?" in [the English academic file](../academic.md).** It applies in every language.
+**First read the section "First: whose text is it?" in [the English academic file](../en-us/academic.md).** It applies in every language.
 
 ## What people do
 - **20 words a sentence**, 1 in 7 has 30 or more. Let one sentence run on and keep the next one short.

@@ -2,7 +2,7 @@
 
 School and university. Measured on 32 student papers from a Spanish university (final-year projects) and 850 research abstracts from journals published in Spain, 2005 to 2021.
 
-**First read the section "First: whose text is it?" in [the English academic file](../academic.md).** It applies in every language.
+**First read the section "First: whose text is it?" in [the English academic file](../en-us/academic.md).** It applies in every language.
 
 ## What people do
 - **Long sentences are normal**: 27 words on average for students, 29 in abstracts, and 4 in 10 have 30 or more. AI Spanish averages 16. Don't chop everything up: let one sentence run on and keep the next one short.

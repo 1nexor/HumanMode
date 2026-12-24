@@ -2,7 +2,7 @@
 
 School and university. Measured on 14 student theses, many of them from Switzerland, and 521 research abstracts, from before November 2022.
 
-**First read the section "First: whose text is it?" in [the English academic file](../academic.md).** It applies in every language.
+**First read the section "First: whose text is it?" in [the English academic file](../en-us/academic.md).** It applies in every language.
 
 ## What people do
 - **17 to 18 words a sentence for students**, 20 in abstracts, and it varies a lot: 1 in 7 has 7 or fewer, 1 in 9 has 30 or more. AI German averages 10. Subordinate clauses are normal, so don't chop everything up.

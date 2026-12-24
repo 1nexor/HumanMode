@@ -2,7 +2,7 @@
 
 School and university. Measured on 89 research abstracts from 7 Turkish open-access journals (14,000 words), 2005 to 2021. That is a small set, and no open set of Turkish student papers was found, so a school or bachelor's text may well be simpler than these numbers.
 
-**First read the section "First: whose text is it?" in [the English academic file](../academic.md).** It applies in every language.
+**First read the section "First: whose text is it?" in [the English academic file](../en-us/academic.md).** It applies in every language.
 
 ## What people do
 - **-dır / -mıştır endings**: 87% of sentences. This is the clearest mark of academic Turkish: *incelenmiştir, görülmektedir, yapılmıştır, oluşmaktadır, değildir*. AI drifts back to *-ır* (*sağlar, gösterir*).

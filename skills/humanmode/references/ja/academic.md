@@ -2,7 +2,7 @@
 
 School and university (レポート, 論文). Measured on 65,000 characters from 60 openly licensed research papers and abstracts, 2012 to 2022, many of them about language and technology. No open set of Japanese student papers was found, so a school or bachelor's text may well be simpler than these numbers.
 
-**First read the section "First: whose text is it?" in [the English academic file](../academic.md).** It applies in every language.
+**First read the section "First: whose text is it?" in [the English academic file](../en-us/academic.md).** It applies in every language.
 
 Lengths are in characters.
 

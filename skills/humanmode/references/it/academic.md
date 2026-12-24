@@ -2,7 +2,7 @@
 
 School and university. Measured on 185 research abstracts from 22 Italian open-access journals, 2005 to 2021. No open set of Italian student papers was found, so a school or bachelor's text may well be simpler than these numbers.
 
-**First read the section "First: whose text is it?" in [the English academic file](../academic.md).** It applies in every language.
+**First read the section "First: whose text is it?" in [the English academic file](../en-us/academic.md).** It applies in every language.
 
 ## What people do
 - **Long sentences are normal**: 28 words on average, and more than 1 in 3 has 30 or more. AI Italian averages 16. Don't chop everything up: let one sentence run on and keep the next one short.

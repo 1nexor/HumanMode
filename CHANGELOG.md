@@ -1,6 +1,10 @@
 # Changelog
 
 ## 1.7.0
+- Added Swedish, Polish, Ukrainian and Portuguese, all four levels. Portuguese is two languages: Brazil and Portugal
+- About 25,600 new example texts in these languages, and about 2.3 million words studied
+- The checker points out words from Portugal in Brazilian text and the other way around, and warns about mixed forms of address
+- Fixed: the academic guides of nine languages linked to a page that had moved
 - Arabic is now three languages: Syrian, Saudi/Gulf and Egyptian, with their own guides, example texts and measured ranges, at all four levels
 - About 7,800 Arabic example texts, up from 1,500
 - About 4.5 million words of Arabic studied

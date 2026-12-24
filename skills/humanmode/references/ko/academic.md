@@ -2,7 +2,7 @@
 
 School and university. Measured on 93 passages (7,000 words) from 9 openly licensed papers about economics, literature, geology and other subjects. That is a small set. No open set of Korean student papers was found, so a school or bachelor's text may well be simpler than these numbers.
 
-**First read the section "First: whose text is it?" in [the English academic file](../academic.md).** It applies in every language.
+**First read the section "First: whose text is it?" in [the English academic file](../en-us/academic.md).** It applies in every language.
 
 ## What people do
 - **Plain -다 endings, always**: more than 9 out of 10 sentences (*있다, 하였다, 나타났다, 것이다*). Not a single *-습니다* or *-요*. If the draft is in 합니다체, change all of it, unless the teacher asked for that form.

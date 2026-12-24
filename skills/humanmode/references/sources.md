@@ -1,6 +1,6 @@
 # Where the human text comes from
 
-Everything was written before ChatGPT's release (30 November 2022). "Bundled" passages are in `data/en-us`, `data/en-uk`, `data/es`, `data/fr`, `data/de`, `data/nl`, `data/fa`, `data/ar-sy`, `data/ar-sa`, `data/ar-eg`, `data/ar`, `data/it`, `data/tr`, `data/hi`, `data/ja` and `data/ko`, each with its source and licence. "Measured" texts only fed the statistics in `data/profiles*.json`; none of their text is included.
+Everything was written before ChatGPT's release (30 November 2022). "Bundled" passages are in `data/en-us`, `data/en-uk`, `data/es`, `data/fr`, `data/de`, `data/nl`, `data/fa`, `data/ar-sy`, `data/ar-sa`, `data/ar-eg`, `data/ar`, `data/it`, `data/tr`, `data/hi`, `data/ja`, `data/ko`, `data/sv`, `data/pl`, `data/ua`, `data/pt-br` and `data/pt-pt`, each with its source and licence. "Measured" texts only fed the statistics in `data/profiles*.json`; none of their text is included.
 
 ## English (US)
 
@@ -96,6 +96,77 @@ Studied for the general patterns in earlier versions, not split by country and n
 | Academic | Abstracts from open-access journals, found through DOAJ | 2005-2021 | bundled (link with each passage), measured | CC BY |
 | Super formal | Debates in the Senate, ParlaMint-IT 4.1 (Erjavec et al.) | 2013-2022, before Nov | bundled, measured | CC BY 4.0 |
 | Comparison | Italian answers by GPT-3.5 and GPT-4 (WildChat) | 2023 | measured, as the AI side | ODC-BY |
+
+## Swedish
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Public Ubuntu community chat room in Swedish, irclogs.ubuntu.com | 2010-2016 | bundled (usernames left out), measured | publicly logged; listed as public domain by the Common Pile |
+| Super casual, everyday | Two sections of the Familjeliv forum, one section of Flashback, and blogs (Bloggmix), all from Språkbanken Text | 2004 - Oct 2022 | measured | not redistributed |
+| Everyday | Discussion pages of the Swedish Wikipedia | 2006-2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Everyday | Swedish blog and forum pages from FineWeb2 | 2014 - Nov 2022 | measured | not redistributed |
+| Academic | Research abstracts in Swedish from open-access journals (DOAJ, OpenAlex) | 2011-2021 | bundled (link with each passage), measured | CC BY |
+| Super formal | Speeches in the Riksdag, ParlaMint 4.1 | 2015-2022 | bundled, measured | CC BY 4.0 |
+
+Compared with answers by GPT-3.5 and GPT-4 in WildChat (about 100 in Swedish).
+
+## Polish
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Public Ubuntu community chat room in Polish, irclogs.ubuntu.com | 2010-2016 | bundled (usernames left out), measured | publicly logged; listed as public domain by the Common Pile |
+| Super casual | A youth forum, National Corpus of Polish (1-million-word subcorpus) | before 2011 | measured | CC BY |
+| Everyday | Forum, blog and Usenet posts, National Corpus of Polish (1-million-word subcorpus) | before 2011 | bundled, measured | CC BY |
+| Everyday | Discussion pages of the Polish Wikipedia | 2011-2020 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Everyday | Polish blog and forum pages from FineWeb2 | 2015 - Nov 2022 | measured | not redistributed |
+| Academic | Research abstracts in Polish from open-access journals (DOAJ, OpenAlex) | 2008-2021 | bundled (link with each passage), measured | CC BY |
+| Super formal | Speeches in the Polish parliament (Sejm and Senate), ParlaMint 4.1 | 2015-2022 | bundled, measured | CC BY 4.0 |
+
+Compared with answers by GPT-3.5 and GPT-4 in WildChat (about 2,500 in Polish).
+
+## Ukrainian
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Ukrainian tweets (ukr-twi-corpus), 136 people | 2008 - Jan 2019 | measured | not redistributed |
+| Super casual | Tatoeba sentences, short everyday sentences by volunteers | to 2022 | bundled, measured | CC BY 2.0 |
+| Everyday | UA-GEC, texts by Ukrainian volunteers before correction (Syvokon and others) | to 2022 | bundled, measured | CC BY 4.0 |
+| Everyday | Discussion pages of the Ukrainian Wikipedia | 2005-2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Everyday | Ukrainian Language Stack Exchange | to 2022 | bundled (name and link with each passage), measured | CC BY-SA |
+| Everyday | Ukrainian blog and forum pages from FineWeb2 | 2014 - Nov 2022 | measured | not redistributed |
+| Academic | Research abstracts in Ukrainian from open-access journals (DOAJ, OpenAlex) | 2012-2021 | bundled (link with each passage), measured | CC BY |
+| Super formal | Speeches in the Verkhovna Rada, ParlaMint 4.1 | 2002-2022 | bundled, measured | CC BY 4.0 |
+
+Compared with answers by GPT-3.5 and GPT-4 in WildChat (about 90 in Ukrainian).
+
+## Portuguese (Brazil)
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Public Ubuntu community chat room in Brazilian Portuguese, irclogs.ubuntu.com | 2010-2016 | bundled (usernames left out), measured | publicly logged; listed as public domain by the Common Pile |
+| Super casual | Tatoeba sentences by Brazilian writers | to 2022 | bundled, measured | CC BY 2.0 |
+| Everyday | Discussion pages of the Portuguese Wikipedia, passages in Brazilian Portuguese | 2008-2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Everyday | Portuguese Language Stack Exchange, Brazilian writers | to 2022 | bundled (name and link with each passage), measured | CC BY-SA |
+| Everyday | Brazilian blog and forum pages from FineWeb2 | 2014 - Nov 2022 | measured | not redistributed |
+| Academic | Research abstracts in Portuguese by authors in Brazil from open-access journals (DOAJ, OpenAlex) | 2007-2021 | bundled (link with each passage), measured | CC BY |
+| Academic | 900 student essays (Essay-BR, Marinho and others 2021) | to 2020 | measured | MIT; not included |
+| Super formal | Speeches in the Câmara dos Deputados, Dados Abertos | 2015-2022 | bundled, measured | public open data |
+
+Compared with answers by GPT-3.5 and GPT-4 in WildChat (about 5,700 in Portuguese).
+
+## Portuguese (Portugal)
+
+| Level | Source | Period | Use | Terms |
+|---|---|---|---|---|
+| Super casual | Public Ubuntu community chat room in European Portuguese, irclogs.ubuntu.com | 2010-2016 | 109 writers, bundled (usernames left out), measured | publicly logged; listed as public domain by the Common Pile |
+| Super casual | Tatoeba sentences by writers from Portugal | to 2022 | bundled, measured | CC BY 2.0 |
+| Everyday | Discussion pages of the Portuguese Wikipedia, passages in European Portuguese (5 writers) | 2008-2019 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Everyday | Portuguese Language Stack Exchange, writers from Portugal (32) | to 2022 | bundled (name and link with each passage), measured | CC BY-SA |
+| Everyday | Blog and forum pages from Portugal from FineWeb2 | 2014 - Nov 2022 | measured | not redistributed |
+| Academic | Research abstracts in Portuguese by authors in Portugal from open-access journals (DOAJ, OpenAlex) | 2006-2021 | bundled (link with each passage), measured | CC BY |
+| Super formal | Speeches in the Assembleia da República, ParlaMint 4.1 | 2015-2022 | bundled, measured | CC BY 4.0 |
+
+Compared with answers by GPT-3.5 and GPT-4 in WildChat (the same Portuguese answers as for Brazil).
 
 ## Turkish
 
@@ -198,6 +269,13 @@ Studied for the general patterns in earlier versions, not split by country and n
 Texts were cut into passages and whitespace was tidied. Usernames were left out of chat messages. Passages with contact details, slurs or sensitive topics were filtered out automatically, which isn't perfect.
 
 ## Known limits
+- Swedish, Polish, Ukrainian and both kinds of Portuguese were added in version 1.7.0 and haven't been reviewed by native-speaking editors yet.
+- They rest on about 690,000 words of Swedish, 360,000 of Polish, 310,000 of Ukrainian, 720,000 of Brazilian and 240,000 of European Portuguese. The Swedish academic set is the thinnest: 129 summaries.
+- There are no emails and no private messages in these five. Advice on greetings, sign-offs and letters is general knowledge, not measurement.
+- Their chat rooms belong to a computer community, so many lines are about computers.
+- The casual Ukrainian numbers come from tweets that may not be shared. The bundled casual Ukrainian passages are short example sentences, which are tidier than real messages.
+- Everyday writers from Portugal and Brazil were partly told apart by their wording, which makes the typical forms look more common than they are. The parliament speeches and research abstracts were sorted by country instead.
+- The AI comparison is small for Swedish (about 100 answers) and Ukrainian (about 90).
 - Italian, Turkish, Hindi, Japanese and Korean were added in version 1.5.0 and haven't been reviewed by a native-speaking editor yet.
 - They rest on far less text than English: about 180,000 words of Italian, 140,000 of Turkish, 155,000 of Hindi, 117,000 of Korean and 220,000 characters of Japanese. The academic Turkish (7 journals) and Korean (9 papers) are the thinnest.
 - There are no emails and no private messages in these five languages. Advice on greetings, sign-offs, letters, and on Korean 반말 and Japanese タメ口 is general knowledge, not measurement.
