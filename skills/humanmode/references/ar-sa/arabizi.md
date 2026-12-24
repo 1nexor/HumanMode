@@ -31,7 +31,7 @@ There is no official spelling, but people agree on more than you'd think. Shares
 ## The words that make it Gulf
 - what: **wish, wesh** or *esh* in Saudi, **shno, sheno** in Kuwait. why: **laish**. where: **wain**. how: **kaif**, *shlon*: *shlonik*
 - want: **abi, aby**, in Saudi also **abgha**
-- now: **al7een**. very: **marra** in Saudi, **wayed** in Kuwait and further east. good: **zain, 7elw**
+- now: **al7een**. very: **marra** in Saudi, **wayed** in Kuwait and further east. good: **zain, 7elo**
 - not: **mo, mu**. I don't know: **madri**. nobody: **ma7ad**
 - this: **hatha, hathi**, short **hal**: *hal shay*. like this: **kitha**, in Kuwait **chethi**
 - which/that: **elli, ely**. because: **3ashan, 3shan**. if: **etha** or *law*
@@ -57,6 +57,6 @@ Common Gulf phrases, put into the spelling measured above. They aren't quotes.
 - laish kitha
 - ra7 at2akhar shway
 - mo mushkila, bukra nitkallam
-- 7elw marra wallah
+- 7elo marra wallah
 - 6ayeb antherik
 - yalla ana jay

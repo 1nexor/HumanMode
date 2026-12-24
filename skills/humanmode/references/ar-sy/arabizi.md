@@ -8,7 +8,7 @@ The Syrian of [super-casual.md](super-casual.md), typed in Latin letters, with n
 There is no official spelling, but people agree on more than you'd think. Shares are of writers.
 - ع is **3** (93%): *3am, ma3ak, 3anjad*
 - ح is **7** (67%), otherwise *h*: *7ada, ra7, mni7*
-- ء is **2**, and so is ق, because the cities don't pronounce it: *la2, hala2, 2elt, wa2t*. At the start of a word many leave it out: *elt, addesh*
+- ء is **2**, and so is ق, because the cities don't pronounce it: *la2, hala2, 2oul, wa2t*. At the start of a word many leave it out: *elt, addesh*
 - خ is **kh** (62%) or **5** (37%): *khalas, 5alas*
 - غ is **gh** (70%) or **8** (28%): *gher, 8er*
 - ش is **sh**. The *ch* you see in *chou, chi* is a Lebanese habit from French
@@ -35,7 +35,7 @@ There is no official spelling, but people agree on more than you'd think. Shares
 - this: **had, hay, hal**. like this: **hek, heik**
 - which/that: **yalli**. because: **la2anno, mshan**. that: **enno**. if: **eza, iza**
 - something: **shi**. someone: **7ada**. here: **hon**. a bit: **shway**
-- tomorrow: **bukra, bokra**. yesterday: **mbare7**. Saturday: **el sabt**. money: **masari**
+- tomorrow: **bukra, bokra**. yesterday: **mbere7**. Saturday: **el sabt**. money: **masari**
 - happening now: **3am**: *3am besht8el*. future: **ra7**: *ra7 et2akhar shway*
 - okay: *tayyeb, tamam, mashi*. thanks: *yeslamo*. I mean: *ya3ni*. come on: *yalla*
 
@@ -50,12 +50,12 @@ Better: "ma ra7 e2dar eji bukra" / "bas el sabt fadi eza bynasbak"
 ## Phrases
 Common Syrian phrases, put into the spelling measured above. They aren't quotes.
 - shu 3am ta3mel?
-- wenak hala2
+- waynak hala2
 - ma ba3ref shu sar
 - baddi rou7 3al bet
 - lesh hek
 - ra7 et2akhar shway
 - mo meshkle, bukra me7ki
 - kteer 7elo wallah
-- 7ada bya3ref wen el m7al?
+- 7ada bya3ref wen el ma7al?
 - yalla ana jay
