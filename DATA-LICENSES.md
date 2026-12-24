@@ -8,19 +8,23 @@ CC BY-SA 2.5, 3.0 and 4.0 (English help forum posts): written by the Stack Excha
 
 Open Government Licence v3.0 (UK petitions): contains public sector information from https://petition.parliament.uk, licence text https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/. Petitions were shortened.
 
-CC BY-SA 3.0 (Persian, Arabic, Turkish, Hindi, Japanese, Korean, Swedish, Polish, Ukrainian and Portuguese discussion passages): written by Wikipedia contributors, https://creativecommons.org/licenses/by-sa/3.0/. The link with each passage leads to the page with its authors. If you change or reuse these passages, share them under the same licence. Passages were cut, and usernames and markup removed.
+CC BY-SA 3.0 (Persian, Arabic, Turkish, Hindi, Japanese, Korean, Swedish, Polish, Ukrainian, Portuguese, Indonesian and Latin American Spanish discussion passages): written by Wikipedia contributors, https://creativecommons.org/licenses/by-sa/3.0/. The link with each passage leads to the page with its authors. If you change or reuse these passages, share them under the same licence. Passages were cut, and usernames and markup removed.
 
 CC BY-SA 3.0 (Egyptian Arabic discussion passages): written by contributors to the Wikipedia in Egyptian Arabic. Same terms as above.
 
-United Nations (Arabic speeches and documents): speeches given in Arabic at the General Assembly, from the UN's official records, https://documents.un.org, and the UN Parallel Corpus v1.0. Texts were cut into passages.
+United Nations (Arabic and Latin American Spanish speeches, Arabic documents): speeches given in those languages at the General Assembly, from the UN's official records, https://documents.un.org, and the UN Parallel Corpus v1.0. Texts were cut into passages.
 
-CC BY-SA 2.5, 3.0 and 4.0 (Ukrainian and Portuguese language forum): written by the Stack Exchange users named with each passage, on Ukrainian Language and Portuguese Language Stack Exchange. Same terms as the English help forum posts.
+CC BY-SA 2.5, 3.0 and 4.0 (Ukrainian, Portuguese and Spanish language forum): written by the Stack Exchange users named with each passage, on Ukrainian Language, Portuguese Language and Spanish Language Stack Exchange. Same terms as the English help forum posts.
 
 CC BY (Polish forum and Usenet posts): the 1-million-word subcorpus of the National Corpus of Polish (Narodowy Korpus Języka Polskiego), http://nkjp.pl. A selection was made and texts were cut into passages.
 
 CC BY 4.0 (texts by Ukrainian volunteers): UA-GEC, Syvokon and others, Grammarly, https://github.com/grammarly/ua-gec. The original texts were used, before correction, cut into passages.
 
 Câmara dos Deputados, Dados Abertos (Brazilian speeches): https://dadosabertos.camara.leg.br. Public political speeches, cut into passages.
+
+CC BY 2.5 AR (Argentine presidential speeches): Casa Rosada, Presidencia de la Nación Argentina, https://www.casarosada.gob.ar, licence text https://creativecommons.org/licenses/by/2.5/ar/. Speeches were cut into passages.
+
+Indonesian state speeches: Sekretariat Kabinet Republik Indonesia, https://setkab.go.id, and Indonesian Wikisource, https://id.wikisource.org. State speeches and speeches by government officials carry no copyright in Indonesia (Law 28 of 2014, article 42). Cut into passages.
 
 Apache 2.0 (Syrian phrases from Homs): selection from the Homsi Syrian Dialect Vocabulary Dataset by usermma, https://huggingface.co/datasets/usermma/syrian-homs-dialect. Licence text: https://www.apache.org/licenses/LICENSE-2.0
 

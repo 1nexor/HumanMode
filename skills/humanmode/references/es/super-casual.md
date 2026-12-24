@@ -1,8 +1,8 @@
-# Super casual (Spanish)
+# Super casual (Spanish, Spain)
 
 Texting friends and family. Measured on 3,000 messages from public Spanish chat rooms (2010 to 2017) and 200,000 words of short Spanish Reddit comments from before 2019. The chat rooms were about computers and there is no open collection of private Spanish messages, so trust this for rhythm, spelling and punctuation, and take slang and emoji from the user's own messages.
 
-The Spanish here is from Spain: *vosotros, os, vale, ordenador, móvil, coger*. If the user writes another Spanish (*ustedes, vos, celular, computadora*), keep theirs from start to finish and never mix the two. Don't comment on it, just follow it.
+The Spanish here is from Spain: *vosotros, os, vale, ordenador, móvil, coger*. For Latin American Spanish (*ustedes, vos, celular, computadora*), use [the Latin American file](../es-la/super-casual.md) and never mix the two.
 
 ## What people do
 - **Short.** 8 words a sentence, more than half have 7 or fewer. Split a long thought into two or three messages.

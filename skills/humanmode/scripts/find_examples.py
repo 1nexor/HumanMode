@@ -1,5 +1,5 @@
 """Find real human passages on the same topic and level as a piece of text.
-usage: python find_examples.py --level academic --text "paragraph" [-n 6] [--source essays] [--lang en-us|en-uk|nl|es|fr|de|it|tr|hi|ko|ja|pl|sv|ua|pt-br|pt-pt|fa|ar-sy|ar-sa|ar-eg]
+usage: python find_examples.py --level academic --text "paragraph" [-n 6] [--source essays] [--lang en-us|en-uk|nl|es|es-la|fr|de|it|tr|hi|ko|ja|pl|sv|ua|id|pt-br|pt-pt|fa|ar-sy|ar-sa|ar-eg]
        python find_examples.py --level everyday --file draft.txt      (runs once per paragraph)
        python find_examples.py --level super_casual --random -n 25"""
 import argparse,json,math,os,random,re,sys,unicodedata
@@ -12,7 +12,8 @@ NL=RTL=False; EU=AS=''
 STOPEU=dict(es="que los las una unos unas por para con sin sobre entre pero porque como mas muy esta este esto esa ese eso estos estas son fue era ser hay han has hemos habia tiene tengo sus les nos mis tus todo toda todos todas otro otra cuando donde quien cual tambien asi solo hasta desde bien aqui ahora puede puedo hacer hace algo nada cada".split(),
  fr="les des une est sont dans par pour sur avec sans mais que qui quoi dont pas plus tres cette ces cet son ses leur leurs notre nos votre vos mon mes ton tes nous vous ils elles elle lui moi toi soi ont ete etre avoir fait faire aussi comme tout tous toute toutes bien peut meme alors donc car quand comment ici cela rien etait avait suis".split(),
  de="der die das den dem des ein eine einen einem einer eines und oder aber wenn weil dass als wie auch nicht noch nur schon sehr mit von vor bei aus nach zum zur fur auf uber unter durch gegen ohne ich wir ihr sie man mich mir dir dich uns euch ihm ihn ihnen sein seine ihre mein dein ist sind war waren wird werden wurde wurden hat habe haben hatte kann konnen muss mussen soll sollte will diese dieser dieses hier dort dann doch mal was wer mehr".split())
-STOPE2=dict(pl="nie sie jest ale jak czy tak tym ten tego tej ktory ktora ktore ktorych zeby aby juz tez dla przez przy pod nad bez jego jej ich moj moja nas nam wam was byl byla bylo byc sa mam masz moze tylko jeszcze bardzo gdy kiedy gdzie kto cos ktos bedzie oraz lub wiec bo".split(),
+STOPE2=dict(id="yang dan di ke dari ini itu untuk dengan pada tidak ada adalah akan atau juga saya aku kamu anda dia kita kami mereka bisa dapat sudah belum telah oleh karena seperti jika kalau tapi tetapi namun dalam sebagai lebih sangat hanya saja lagi masih harus lalu kemudian agar supaya bahwa para kalo gak nggak enggak udah aja sih kok lah kan yah iya mau jadi buat sama banget apa siapa kapan mana bagaimana gimana kenapa mengapa tersebut merupakan secara antara satu setiap semua gue".split(),
+ pl="nie sie jest ale jak czy tak tym ten tego tej ktory ktora ktore ktorych zeby aby juz tez dla przez przy pod nad bez jego jej ich moj moja nas nam wam was byl byla bylo byc sa mam masz moze tylko jeszcze bardzo gdy kiedy gdzie kto cos ktos bedzie oraz lub wiec bo".split(),
  sv="och att det som den ett for med var har jag inte till pa av om han hon men sig fran sa kan nar vara vad ska skulle hade man mig dig min din sin mitt ditt vi oss de dem du ni er eller bara ocksa mycket mer nu dar har har vill nagon nagot alla allt mot efter under over blir bli blev finns".split(),
  ua="не що як але або для від при про під над без його її їх мій моя нас нам вам вас був була було бути є це цей ця ці той та так вже ще тільки дуже коли де хто який яка яке які щоб якщо може мене мені тебе тобі все всі він вона вони".split(),
  pt="que nao para com uma por mais dos das como mas foi ele ela tem ser sao seu sua seus suas quando muito nos esta este isso isto ate pela pelo entre era depois sem mesmo aos ter eles elas voce essa esse num numa nem meu minha tambem estou aqui onde quem porque tudo todos ainda pode fazer cada qual sobre".split())
@@ -29,6 +30,8 @@ def tok(t):
         t=t if l=='ua' else ''.join(c for c in unicodedata.normalize('NFD',t) if not unicodedata.combining(c))
         for w in re.findall("[а-яєіїґ]+" if l=='ua' else '[a-z]+',re.sub("['’ʼ]",'',t)):
             if w in STOPE2[l] or len(w)<3: continue
+            if l=='id':
+                w=re.sub('(?:nya|lah|kah|ku|mu)$','',w) if len(w)>5 else w; w=re.sub('^(?:meng|meny|mem|men|me|di|ber|ter|peng|peny|pem|pen|per|pe|se|ke)(?=.{4})','',w); out.append(re.sub('(?<=....)(?:kan|an|i)$','',w)); continue
             out.append(w[:6] if l in('pl','ua') else re.sub('(?<=....)(?:arna|erna|orna|ens|ets|en|et|ar|er|or|na|a|e|s)$' if l=='sv' else '(?<=....)(?:mente|es|as|os|[aeosm])$','',w))
         return out
     if AS in('ko','ja'):  # pairs of characters work without a word splitter
@@ -78,9 +81,9 @@ def tok(t):
     return out
 STOPRTL={re.sub('[أإآ]','ا',w.replace('ي','ی').replace('ى','ی').replace('ك','ک')) for w in STOPRTL}
 def main():
-    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=LV); a.add_argument('--lang',default='en-us',choices=['en-us','en-uk','en','nl','es','fr','de','it','tr','hi','ko','ja','pl','sv','ua','pt-br','pt-pt','pt','fa','ar-sy','ar-sa','ar-eg','ar']); a.add_argument('--text'); a.add_argument('--file'); a.add_argument('-n',type=int,default=6); a.add_argument('--source',default=''); a.add_argument('--random',action='store_true'); a=a.parse_args()
-    a.lang={'en':'en-us','ar':'ar-sy','pt':'pt-br'}.get(a.lang,a.lang)
-    global NL,RTL,EU,AS; AS=a.lang if a.lang in('it','tr','hi','ko','ja','pl','sv','ua','pt-br','pt-pt') else ''; EU=a.lang if a.lang in('es','fr','de') else ''; NL=a.lang=='nl'; RTL=a.lang=='fa' or a.lang.startswith('ar')
+    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=LV); a.add_argument('--lang',default='en-us',choices=['en-us','en-uk','en','nl','es','es-la','es-es','fr','de','it','tr','hi','ko','ja','pl','sv','ua','id','pt-br','pt-pt','pt','fa','ar-sy','ar-sa','ar-eg','ar']); a.add_argument('--text'); a.add_argument('--file'); a.add_argument('-n',type=int,default=6); a.add_argument('--source',default=''); a.add_argument('--random',action='store_true'); a=a.parse_args()
+    a.lang={'en':'en-us','ar':'ar-sy','pt':'pt-br','es-es':'es'}.get(a.lang,a.lang)
+    global NL,RTL,EU,AS; AS=a.lang if a.lang in('it','tr','hi','ko','ja','pl','sv','ua','id','pt-br','pt-pt') else ''; EU=a.lang[:2] if a.lang in('es','es-la','fr','de') else ''; NL=a.lang=='nl'; RTL=a.lang=='fa' or a.lang.startswith('ar')
     def load(l):
         d=data(l); R=[]
         for p in sorted(os.listdir(d)):

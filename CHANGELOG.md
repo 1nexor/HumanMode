@@ -1,6 +1,9 @@
 # Changelog
 
 ## 1.7.0
+- Added Indonesian and Latin American Spanish, all four levels. Spanish is now two languages: Spain and Latin America
+- About 9,400 new example texts in these two, and about 1.2 million words studied
+- The checker points out words from Spain in Latin American text and the other way around, and spoken words in formal Indonesian
 - Added Swedish, Polish, Ukrainian and Portuguese, all four levels. Portuguese is two languages: Brazil and Portugal
 - About 25,600 new example texts in these languages, and about 2.3 million words studied
 - The checker points out words from Portugal in Brazilian text and the other way around, and warns about mixed forms of address

@@ -2,12 +2,12 @@
 
 <h3 align="center">Make AI text sound like a person wrote it.</h3>
 
-<p align="center">A free Claude plugin that works in 20 languages, with more on the way:<br>English (US), English (UK), Spanish, French, German, Italian, Dutch, Swedish, Polish, Ukrainian, Portuguese (Brazil), Portuguese (Portugal), Turkish, Persian, Arabic (Syrian), Arabic (Saudi/Gulf), Arabic (Egyptian), Hindi, Japanese and Korean.</p>
+<p align="center">A free Claude plugin that works in 22 languages, with more on the way:<br>English (US), English (UK), Spanish (Spain), Spanish (Latin America), French, German, Italian, Dutch, Swedish, Polish, Ukrainian, Portuguese (Brazil), Portuguese (Portugal), Indonesian, Turkish, Persian, Arabic (Syrian), Arabic (Saudi/Gulf), Arabic (Egyptian), Hindi, Japanese and Korean.</p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/version-1.7.0-8a2be2" alt="Version 1.7.0">
 <img src="https://img.shields.io/badge/license-MIT-8a2be2" alt="MIT license">
-<img src="https://img.shields.io/badge/languages-20-8a2be2" alt="20 languages">
+<img src="https://img.shields.io/badge/languages-22-8a2be2" alt="22 languages">
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 
 Once you've used AI for a while, you can spot its writing almost instantly. The trouble is, so can everyone else: your clients, your landlord, your teachers, even your friends.
 
-That's not what any of us want. So we went back to how people wrote before AI writing became common in late 2022. We studied more than 26 million words by real people, from text messages and emails to student essays and speeches in parliament.
+That's not what any of us want. So we went back to how people wrote before AI writing became common in late 2022. We studied more than 27 million words by real people, from text messages and emails to student essays and speeches in parliament.
 
 Everything we learned went into one free plugin that rewrites your text the way a real person would. So you can press send, and nobody gives it a second thought. **This is HumanMode.**
 
@@ -79,6 +79,14 @@ AI writes Portuguese the Brazilian way unless you stop it, and people in Portuga
 >
 > **Portugal:** afinal amanhã não consigo ir, mas sábado posso se te der jeito
 
+### Spanish: Spain or Latin America
+
+Spanish gets the same treatment. Tell it the country and it follows along, so a text for Buenos Aires says *vos* and one for Mexico City says *tú*. The same message once more:
+
+> **Spain:** al final mañana no puedo ir, pero el sábado sí, si te viene bien
+>
+> **Latin America:** mañana no voy a poder ir, pero el sábado sí puedo, si te sirve
+
 ## Two extras
 
 ### Mistakes: off, 1 or 2
@@ -123,14 +131,14 @@ Type these two lines, one at a time:
 
 <p align="center"><img src="assets/how-it-works.png" alt="1. Pick a level. 2. Find real writing on the same topic. 3. Rewrite each paragraph. 4. Check the style and look for lost facts." width="900"></p>
 
-About 108,000 passages by real people come with the plugin, so Claude has something to compare your text with. At the end a script looks for numbers, names, quotes and links that got lost or changed on the way.
+About 118,000 passages by real people come with the plugin, so Claude has something to compare your text with. At the end a script looks for numbers, names, quotes and links that got lost or changed on the way.
 
 Those scripts don't send your text anywhere. They need Python; without it, Claude works from the written guides only.
 
 ## Good to know
 - **AI detectors:** no promises. They often get it wrong, in both directions.
 - **School work:** it asks whose text it is first. It will help you improve your own writing, but it won't disguise AI work as yours.
-- **Newer languages:** Italian, Turkish, Hindi, Japanese and Korean are new. They rest on fewer texts than English, and so do Persian and Syrian Arabic. Swedish, Polish, Ukrainian, both kinds of Portuguese, and Saudi/Gulf and Egyptian Arabic are brand new. If you speak one of these, [tell me what sounds off](https://github.com/1nexor/HumanMode/issues).
+- **Newer languages:** Italian, Turkish, Hindi, Japanese and Korean are new. They rest on fewer texts than English, and so do Persian and Syrian Arabic. Indonesian, Latin American Spanish, Swedish, Polish, Ukrainian, both kinds of Portuguese, and Saudi/Gulf and Egyptian Arabic are brand new. If you speak one of these, [tell me what sounds off](https://github.com/1nexor/HumanMode/issues).
 - Read the result before you send it.
 
 ## Questions or ideas?

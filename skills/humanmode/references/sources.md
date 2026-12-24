@@ -1,6 +1,6 @@
 # Where the human text comes from
 
-Everything was written before ChatGPT's release (30 November 2022). "Bundled" passages are in `data/en-us`, `data/en-uk`, `data/es`, `data/fr`, `data/de`, `data/nl`, `data/fa`, `data/ar-sy`, `data/ar-sa`, `data/ar-eg`, `data/ar`, `data/it`, `data/tr`, `data/hi`, `data/ja`, `data/ko`, `data/sv`, `data/pl`, `data/ua`, `data/pt-br` and `data/pt-pt`, each with its source and licence. "Measured" texts only fed the statistics in `data/profiles*.json`; none of their text is included.
+Everything was written before ChatGPT's release (30 November 2022). "Bundled" passages are in `data/en-us`, `data/en-uk`, `data/es`, `data/es-la`, `data/id`, `data/fr`, `data/de`, `data/nl`, `data/fa`, `data/ar-sy`, `data/ar-sa`, `data/ar-eg`, `data/ar`, `data/it`, `data/tr`, `data/hi`, `data/ja`, `data/ko`, `data/sv`, `data/pl`, `data/ua`, `data/pt-br` and `data/pt-pt`, each with its source and licence. "Measured" texts only fed the statistics in `data/profiles*.json`; none of their text is included.
 
 ## English (US)
 
@@ -50,7 +50,7 @@ Studied for the general patterns in earlier versions, not split by country and n
 | Super formal | Letters from ministers to the Tweede Kamer | to Oct 2022 | bundled, measured | public government documents |
 | Comparison | Dutch answers by GPT-4 (ultra_feedback_dutch) | 2023 | measured, as the AI side | Apache 2.0 |
 
-## Spanish
+## Spanish (Spain)
 
 | Level | Source | Period | Use | Terms |
 |---|---|---|---|---|
@@ -61,6 +61,36 @@ Studied for the general patterns in earlier versions, not split by country and n
 | Academic | 32 student papers from the University of Zaragoza | before Nov 2022 | measured | CC BY-NC-SA, not redistributed |
 | Super formal | Speeches in the Congreso de los Diputados, ParlaMint-ES 4.1 (Erjavec et al.) | 2015 - Nov 2022 | bundled, measured | CC BY 4.0 |
 | Comparison | Spanish answers by GPT-3.5 and GPT-4 (WildChat) | 2023 | measured, as the AI side | ODC-BY |
+
+## Spanish (Latin America)
+
+| Level | Source | Period | Use | Licence |
+|---|---|---|---|---|
+| Super casual | Public Ubuntu community chat rooms of Uruguay, Argentina, Peru, Colombia, Chile and Honduras, irclogs.ubuntu.com | 2008-2019 | bundled (usernames left out), measured | publicly logged; listed as public domain by the Common Pile |
+| Super casual | Subreddits of Mexico, Argentina, Chile, Colombia, Peru, Venezuela and Uruguay via ConvoKit | to Oct 2018 | measured | not redistributed |
+| Everyday | Discussion pages of the Spanish Wikipedia, passages by Latin American writers | to 2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Everyday | Spanish Language Stack Exchange, Latin American writers | to 2022 | bundled (name and link with each passage), measured | CC BY-SA |
+| Everyday | Openly licensed blog posts | to Nov 2022 | bundled (link with each passage), measured | CC BY or CC0, marked with each passage |
+| Everyday | Latin American blog and forum pages from FineWeb2 | to Nov 2022 | measured | not redistributed |
+| Academic | Research abstracts from Mexico, Argentina, Colombia, Chile and Peru, 170 each (OpenAlex) | to 2021 | bundled (link with each passage), measured | CC BY |
+| Super formal | Speeches given in Spanish by 15 countries at the UN General Assembly, official records | 2009-2021 | bundled, measured | UN terms of use |
+| Super formal | Speeches by the presidency of Argentina, Casa Rosada | 2017-2020 | bundled (link with each passage), measured | CC BY 2.5 AR |
+| Comparison | Spanish answers by GPT-3.5 and GPT-4 (WildChat) | 2023 | measured, as the AI side | ODC-BY |
+
+## Indonesian
+
+| Level | Source | Period | Use | Licence |
+|---|---|---|---|---|
+| Super casual | r/indonesia via ConvoKit | to Oct 2018 | measured | not redistributed |
+| Super casual | Instagram comments (kamus alay research set) | before 2019 | measured | not redistributed |
+| Super casual | Tatoeba sentences by Indonesian writers | to 2022 | bundled, measured | CC BY 2.0 |
+| Super casual, Everyday | Discussion and user talk pages of the Indonesian Wikipedia | to 2021 | bundled (link with each passage), measured | CC BY-SA 3.0 |
+| Everyday | Indonesian blog and forum pages from FineWeb2 | to Nov 2022 | measured | not redistributed |
+| Everyday | Customer reviews (NusaX) | before 2020 | measured | not redistributed |
+| Academic | Research abstracts from open-access journals and preprints (OpenAlex, DOAJ) | to 2021 | bundled (link with each passage), measured | CC BY |
+| Super formal | Presidential speeches, Sekretariat Kabinet | to Oct 2022 | bundled (link with each passage), measured | no copyright (Law 28/2014, article 42) |
+| Super formal | State speeches on Indonesian Wikisource | to 2022 | bundled (link with each passage), measured | no copyright (Law 28/2014, article 42) |
+| Comparison | Indonesian answers by GPT-3.5 and GPT-4 (WildChat) | 2023 | measured, as the AI side | ODC-BY |
 
 ## French
 
@@ -269,6 +299,12 @@ Compared with answers by GPT-3.5 and GPT-4 in WildChat (the same Portuguese answ
 Texts were cut into passages and whitespace was tidied. Usernames were left out of chat messages. Passages with contact details, slurs or sensitive topics were filtered out automatically, which isn't perfect.
 
 ## Known limits
+- Indonesian and Latin American Spanish were added in version 1.7.0 and haven't been reviewed by native-speaking editors yet. They rest on about 520,000 words of Indonesian and 680,000 of Latin American Spanish.
+- There are no emails and no private messages in either. Advice on greetings, sign-offs and letters is general knowledge, not measurement.
+- No Mexican, Venezuelan or Bolivian chat room of any size was available, so casual Mexican and Venezuelan Spanish was only measured on Reddit. Central America and the Caribbean are thin.
+- The chat rooms belong to a computer community, so many lines are about computers.
+- Latin American Wikipedia and forum writers were partly told apart by their wording or by the place they give themselves, which makes typical forms look more common than they are.
+- The casual Indonesian numbers come from comments that may not be shared. The bundled casual Indonesian passages are talk-page messages and short example sentences, which are tidier than real messages.
 - Swedish, Polish, Ukrainian and both kinds of Portuguese were added in version 1.7.0 and haven't been reviewed by native-speaking editors yet.
 - They rest on about 690,000 words of Swedish, 360,000 of Polish, 310,000 of Ukrainian, 720,000 of Brazilian and 240,000 of European Portuguese. The Swedish academic set is the thinnest: 129 summaries.
 - There are no emails and no private messages in these five. Advice on greetings, sign-offs and letters is general knowledge, not measurement.
