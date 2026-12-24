@@ -4,6 +4,7 @@ Ranges are the middle 80% of real human ~350-word blocks. Being outside one is a
 import argparse,json,os,re,sys
 sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from measure import measure,sents
+import arabizi
 NAMES=dict(sent_mean='average sentence length',sent_sd='sentence length variation',short_le7='% sentences of 7 words or fewer',long_ge30='% sentences of 30+ words',comma_1000='commas per 1000 words',comma_before_but='% of "but" with a comma before',comma_and_fullclause='% of "and I/he/they.." with a comma before',oxford='% lists with a comma before the last "and"',emdash_1000='dashes per 1000 words',semicolon_1000='semicolons per 1000',colon_1000='colons per 1000',exclam_1000='exclamation marks per 1000',contracted='% contracted (dont/don\'t vs do not)',start_I='% sentences starting with I',start_moreover_etc='% starting Moreover/Furthermore/Additionally',start_this='% starting This/These',tail_ing_1000='", ensuring/highlighting..." endings per 1000',ai_words_1000='"crucial/robust/enhance" type words per 1000')
 AI="underscoring showcases showcase delves delving fosters navigating leveraging aligned aligns align aligning foundational nuanced underscores underscore reinforcing reinforces highlights highlighting highlighted broader frameworks ensuring ensures insights shaping consistently thereby lens grounded enabling fostering showcasing delve crucial pivotal navigate interplay mitigate emphasizing enhancing enhances enhance robust notably meaningful collectively fundamentally inherently alongside comprehensive multifaceted intricate seamless landscape tapestry testament leverage realm trajectory".split()
 TELLS=[(r"\bnot (?:just|only|merely|simply)\b[^.!?\n]{3,90}?(?:\bbut\b|;|—|, it)",'"not just X but Y"'),(r"\b(?:it|this|that)(?:['’]s| is) not [^.!?\n]{2,60}[.;,—] ?(?:it|this|that)(?:['’]s| is)\b",'"it\'s not X, it\'s Y"'),(r",\s+(?:highlighting|ensuring|allowing|emphasi[sz]ing|underscoring|reflecting|showcasing|demonstrating|fostering|enabling|reinforcing|contributing)\b",'sentence ending in ", -ing ..."'),(r"(?m)^(?:in conclusion|overall|ultimately|in summary|in essence),?",'neat wrap-up opener'),(r"\b(?:plays? an? (?:crucial|vital|key|pivotal|important|significant) role|it is (?:important|worth|crucial) (?:to note|noting)|in today['’]s (?:\w+ ){0,2}world|a testament to|when it comes to|at its core|i hope this (?:email|message) finds you well)\b",'stock phrase'),(r"—",'em dash'),(r"\b(?:here['’]s the thing|the best part\?|the result\?|let that sink in)",'fake-casual hook')]
@@ -213,6 +214,18 @@ def main():
     asi=a.lang in ASNAME; unit='characters' if a.lang=='ja' else 'words'; short1,short2=(350,700) if a.lang=='ja' else (120,250)
     ma=mod(a.lang) if asi else None
     if asi: measure,sents,NAMES,TELLS=(lambda d:ma.measure(d,a.lang)),(lambda x:ma.sents(x,a.lang)),names_as(a.lang),TELLS_AS[a.lang]
+    if a.lang.startswith('ar-') and arabizi.is_arabizi(rd(a.file)):
+        t=rd(a.file)
+        if a.level!='super_casual': print('ARABIZI IS FOR SUPER CASUAL ONLY: at this level write Arabic letters\n')
+        arabizi.check(t,a.lang[3:])
+        if a.original:
+            o=rd(a.original); az=arabizi.is_arabizi(o); nl=lambda x:re.sub(r'https?://\S+|\S+@\S+\.\w+',' ',x); f=lambda x,z:arabizi.numbers(nl(x).translate(DIG)) if z else facts(nl(x))['numbers']; A,B=f(o,az),f(t,True); u=lambda x:set(re.findall(r'https?://\S+|\S+@\S+\.\w+',x)); print('\ncompared with the original:')
+            for k,x,y in(('numbers',A,B),('links',u(o),u(t))):
+                if x-y: print(f'  missing {k}: {sorted(x-y)}')
+                if y-x: print(f'  NEW {k} not in the original: {sorted(y-x)}')
+            if A==B and u(o)==u(t): print('  all numbers and links kept')
+            print('  names change their letters here, so compare those yourself')
+        return
     P=json.load(open(data(f'profiles_{a.lang}.json')))[a.level]; t=rd(a.file); m=measure([t]); v=measure([rd(a.voice)]) if a.voice else {}
     n=m['words']; print(f"{n} {unit}, {len(sents(t))} sentences"+(f' (under {short1} {unit}: too short to judge the numbers, so nothing is marked)' if n<short1 else ' (short text: take the numbers loosely)' if n<short2 else '')+'\n')
     print(f"{'':48}{'yours':>8}{'people':>17}"+('   your voice' if v else ''))

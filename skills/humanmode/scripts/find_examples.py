@@ -1,7 +1,8 @@
 """Find real human passages on the same topic and level as a piece of text.
 usage: python find_examples.py --level academic --text "paragraph" [-n 6] [--source essays] [--lang en-us|en-uk|nl|es|es-la|fr|de|it|tr|hi|ko|ja|pl|sv|ua|id|pt-br|pt-pt|fa|ar-sy|ar-sa|ar-eg]
        python find_examples.py --level everyday --file draft.txt      (runs once per paragraph)
-       python find_examples.py --level super_casual --random -n 25"""
+       python find_examples.py --level super_casual --random -n 25
+       python find_examples.py --lang ar-eg --level super_casual --arabizi --file draft.txt      (Arabic in Latin letters; the draft may be in either script)"""
 import argparse,json,math,os,random,re,sys,unicodedata
 from collections import Counter
 sys.stdout.reconfigure(encoding='utf-8')
@@ -24,7 +25,20 @@ STOPRTL=set('و در به از که را رو این آن با برای یک ه�
 def data(*p):
     d=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'data',*p)
     return '\\\\?\\'+d if os.name=='nt' and not d.startswith('\\\\') else d  # Windows refuses paths over 260 characters otherwise
+ARABIZI=False
+_AZ=dict(zip('بتثجحخدذرزسشصضطظعغفقكلمنهةگچپ',['b','t','t','j','7','5','d','d','r','z','s','$','s','d','t','z','3','8','f','2','k','l','m','n','h','','j','$','b']))
+STOPAZ=set('l el al il w we wa f fe fi b bl bel m mn men mn ma m$ d da dh hw h hd kd kda n ana nt bs 3l 3n lw lma kl y ya 7 s3'.split())
+def skel(w):
+    """sound skeleton of a word in Arabic or Latin letters, so that khalas, 5alas and خلاص all meet"""
+    if re.search('[\u0600-\u06ff]',w):
+        w=re.sub('^(?:وال|بال|لل|ال)(?=.{2})','',w); w=re.sub('(?<=.)[ءئؤأ](?=.)','ق',w); w=''.join(_AZ.get(c,'') for c in w)
+    else:
+        w=re.sub("^(?:el|al|il)-?(?=[a-z0-9]{3})",'',w.lower().replace('’',"'"))
+        for a,b in(("7'",'5'),("'7",'5'),("3'",'8'),("'3",'8'),("9'",'d'),("'9",'d'),("6'",'z'),("'6",'z'),('kh','5'),('gh','8'),('sh','$'),('ch','$'),('dh','d'),('th','t'),('9','s'),('6','t'),('q','2'),('g','j'),('4','$'),('v','f'),('p','b')): w=w.replace(a,b)
+        w=re.sub("^2|2$|[aeiouyw']",'',w)
+    return re.sub(r'(.)\1+',r'\1',w)
 def tok(t):
+    if ARABIZI: return [s for s in(skel(w) for w in re.findall("[\u0621-\u064a]+|['’]?[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)*['’]?",t) if not w.isdigit()) if len(s)>1 and s not in STOPAZ]
     if AS[:2] in STOPE2:
         l=AS[:2]; t=t.lower().replace('ł','l'); out=[]
         t=t if l=='ua' else ''.join(c for c in unicodedata.normalize('NFD',t) if not unicodedata.combining(c))
@@ -81,8 +95,13 @@ def tok(t):
     return out
 STOPRTL={re.sub('[أإآ]','ا',w.replace('ي','ی').replace('ى','ی').replace('ك','ک')) for w in STOPRTL}
 def main():
-    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=LV); a.add_argument('--lang',default='en-us',choices=['en-us','en-uk','en','nl','es','es-la','es-es','fr','de','it','tr','hi','ko','ja','pl','sv','ua','id','pt-br','pt-pt','pt','fa','ar-sy','ar-sa','ar-eg','ar']); a.add_argument('--text'); a.add_argument('--file'); a.add_argument('-n',type=int,default=6); a.add_argument('--source',default=''); a.add_argument('--random',action='store_true'); a=a.parse_args()
+    a=argparse.ArgumentParser(); a.add_argument('--level',required=True,choices=LV); a.add_argument('--lang',default='en-us',choices=['en-us','en-uk','en','nl','es','es-la','es-es','fr','de','it','tr','hi','ko','ja','pl','sv','ua','id','pt-br','pt-pt','pt','fa','ar-sy','ar-sa','ar-eg','ar']); a.add_argument('--text'); a.add_argument('--file'); a.add_argument('-n',type=int,default=6); a.add_argument('--source',default=''); a.add_argument('--random',action='store_true'); a.add_argument('--arabizi',action='store_true'); a=a.parse_args()
     a.lang={'en':'en-us','ar':'ar-sy','pt':'pt-br','es-es':'es'}.get(a.lang,a.lang)
+    global ARABIZI; ARABIZI=a.arabizi
+    if a.arabizi:
+        if not a.lang.startswith('ar-') or a.level!='super_casual': sys.exit('--arabizi is for casual Arabic: use it with --lang ar-sy, ar-sa or ar-eg and --level super_casual')
+        if not os.path.exists(os.path.join(data(a.lang),'arabizi-1.jsonl')): sys.exit(f'No Arabizi from this region may be shared, so none is bundled. The measured spellings are in references/{a.lang}/arabizi.md. For wording, run this again without --arabizi.')
+        a.level='arabizi'
     global NL,RTL,EU,AS; AS=a.lang if a.lang in('it','tr','hi','ko','ja','pl','sv','ua','id','pt-br','pt-pt') else ''; EU=a.lang[:2] if a.lang in('es','es-la','fr','de') else ''; NL=a.lang=='nl'; RTL=a.lang=='fa' or a.lang.startswith('ar')
     def load(l):
         d=data(l); R=[]
@@ -91,7 +110,7 @@ def main():
             with open(os.path.join(d,p),encoding='utf8') as f: R+=[json.loads(l) for l in f]
         return R
     B=load(a.lang); own=len(B)
-    if a.lang.startswith('ar-') and a.level!='super_casual' and own<500: B+=load('ar')  # a small set is topped up with standard Arabic from other countries
+    if a.lang.startswith('ar-') and a.level not in('super_casual','arabizi') and own<500: B+=load('ar')  # a small set is topped up with standard Arabic from other countries
     mine={id(b) for b in B[:own]}; B=[b for b in B if a.source.lower() in b['source'].lower()]
     if not B: sys.exit('no passages match that source')
     show=lambda b:print(f"[{b['source']}; {b['cite']}] {b['text']}\n")

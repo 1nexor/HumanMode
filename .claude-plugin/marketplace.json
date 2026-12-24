@@ -8,7 +8,7 @@
     {
       "name": "humanmode",
       "source": "./",
-      "description": "Makes text read the way real people write, at four levels. English (US), English (UK), Spanish (Spain), Spanish (Latin America), French, German, Italian, Dutch, Swedish, Polish, Ukrainian, Portuguese (Brazil), Portuguese (Portugal), Indonesian, Turkish, Persian, Arabic (Syrian), Arabic (Saudi/Gulf), Arabic (Egyptian), Hindi, Japanese and Korean."
+      "description": "Makes text read the way real people write, at four levels. English (US), English (UK), Spanish (Spain), Spanish (Latin America), French, German, Italian, Dutch, Swedish, Polish, Ukrainian, Portuguese (Brazil), Portuguese (Portugal), Indonesian, Turkish, Persian, Arabic (Syrian), Arabic (Saudi/Gulf), Arabic (Egyptian), Hindi, Japanese and Korean. Casual Arabic also in Arabizi (Franco)."
     }
   ]
 }

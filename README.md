@@ -2,7 +2,7 @@
 
 <h3 align="center">Make AI text sound like a person wrote it.</h3>
 
-<p align="center">A free Claude plugin that works in 22 languages, with more on the way:<br>English (US), English (UK), Spanish (Spain), Spanish (Latin America), French, German, Italian, Dutch, Swedish, Polish, Ukrainian, Portuguese (Brazil), Portuguese (Portugal), Indonesian, Turkish, Persian, Arabic (Syrian), Arabic (Saudi/Gulf), Arabic (Egyptian), Hindi, Japanese and Korean.</p>
+<p align="center">A free Claude plugin that works in 22 languages, with more on the way:<br>English (US), English (UK), Spanish (Spain), Spanish (Latin America), French, German, Italian, Dutch, Swedish, Polish, Ukrainian, Portuguese (Brazil), Portuguese (Portugal), Indonesian, Turkish, Persian, Arabic (Syrian), Arabic (Saudi/Gulf), Arabic (Egyptian), Hindi, Japanese and Korean.<br>Casual Arabic also works in Arabizi (Franco), Arabic typed in Latin letters.</p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/version-1.7.0-8a2be2" alt="Version 1.7.0">
@@ -71,6 +71,16 @@ Arabic works the same way. A message to a friend in Damascus doesn't look like o
 >
 > **Egyptian:** مش هقدر اجي بكرة بس فاضي السبت لو يناسبك
 
+### Arabizi (Franco)
+
+A lot of Arabic speakers text in Latin letters and use numbers for the sounds English doesn't have, like 3 for ع and 7 for ح. HumanMode can write that too, for all three dialects, at the super casual level. We studied how people really spell it, and they don't all do it the same way: in the Gulf ص is often a 9, while in Cairo it's just an s. Here is that message once more:
+
+> **Syrian:** ma ra7 e2dar eji bukra bas el sabt fadi eza bynasbak
+>
+> **Saudi/Gulf:** ma agdar aji bukra bs fathi elsabt etha ynasbik
+>
+> **Egyptian:** msh ha2dar agy bokra bas fady el sabt law ynasbak
+
 ### Portuguese: Brazil or Portugal
 
 AI writes Portuguese the Brazilian way unless you stop it, and people in Portugal notice right away. HumanMode keeps the two apart. Here is the same message again:
@@ -138,7 +148,7 @@ Those scripts don't send your text anywhere. They need Python; without it, Claud
 ## Good to know
 - **AI detectors:** no promises. They often get it wrong, in both directions.
 - **School work:** it asks whose text it is first. It will help you improve your own writing, but it won't disguise AI work as yours.
-- **Newer languages:** Italian, Turkish, Hindi, Japanese and Korean are new. They rest on fewer texts than English, and so do Persian and Syrian Arabic. Indonesian, Latin American Spanish, Swedish, Polish, Ukrainian, both kinds of Portuguese, and Saudi/Gulf and Egyptian Arabic are brand new. If you speak one of these, [tell me what sounds off](https://github.com/1nexor/HumanMode/issues).
+- **Newer languages:** Italian, Turkish, Hindi, Japanese and Korean are new. They rest on fewer texts than English, and so do Persian and Syrian Arabic. Indonesian, Latin American Spanish, Swedish, Polish, Ukrainian, both kinds of Portuguese, Saudi/Gulf and Egyptian Arabic, and Arabizi are brand new. If you speak one of these, [tell me what sounds off](https://github.com/1nexor/HumanMode/issues).
 - Read the result before you send it.
 
 ## Questions or ideas?

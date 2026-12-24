@@ -2,7 +2,7 @@
   "name": "humanmode",
   "displayName": "HumanMode",
   "version": "1.7.0",
-  "description": "Makes text read the way real people write, at four levels: super casual, everyday use, academic and super formal. English (US), English (UK), Spanish (Spain), Spanish (Latin America), French, German, Italian, Dutch, Swedish, Polish, Ukrainian, Portuguese (Brazil), Portuguese (Portugal), Indonesian, Turkish, Persian, Arabic (Syrian), Arabic (Saudi/Gulf), Arabic (Egyptian), Hindi, Japanese and Korean.",
+  "description": "Makes text read the way real people write, at four levels: super casual, everyday use, academic and super formal. English (US), English (UK), Spanish (Spain), Spanish (Latin America), French, German, Italian, Dutch, Swedish, Polish, Ukrainian, Portuguese (Brazil), Portuguese (Portugal), Indonesian, Turkish, Persian, Arabic (Syrian), Arabic (Saudi/Gulf), Arabic (Egyptian), Hindi, Japanese and Korean. Casual Arabic also in Arabizi (Franco).",
   "author": {
     "name": "1nexor",
     "url": "https://github.com/1nexor"
@@ -10,6 +10,6 @@
   "homepage": "https://github.com/1nexor/HumanMode",
   "repository": "https://github.com/1nexor/HumanMode",
   "license": "MIT",
-  "keywords": ["writing", "rewriting", "tone", "style", "american english", "british english", "spanish", "latin american spanish", "indonesian", "french", "german", "italian", "dutch", "swedish", "polish", "ukrainian", "portuguese", "brazilian portuguese", "turkish", "persian", "arabic", "syrian arabic", "gulf arabic", "egyptian arabic", "hindi", "japanese", "korean"],
+  "keywords": ["writing", "rewriting", "tone", "style", "american english", "british english", "spanish", "latin american spanish", "indonesian", "french", "german", "italian", "dutch", "swedish", "polish", "ukrainian", "portuguese", "brazilian portuguese", "turkish", "persian", "arabic", "syrian arabic", "gulf arabic", "egyptian arabic", "arabizi", "franco arabic", "hindi", "japanese", "korean"],
   "icon": "./logo.png"
 }

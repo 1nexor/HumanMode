@@ -1,6 +1,8 @@
 # Changelog
 
 ## 1.7.0
+- New: Arabizi, also called Franco. Casual Arabic in Latin letters with numbers ("msh 3aref", "shu 3am ta3mel"), for Syrian, Saudi/Gulf and Egyptian, inside the super casual level
+- About 195,000 words of real Arabizi studied. The checker looks at the spelling and at words from the other dialects
 - Added Indonesian and Latin American Spanish, all four levels. Spanish is now two languages: Spain and Latin America
 - About 9,400 new example texts in these two, and about 1.2 million words studied
 - The checker points out words from Spain in Latin American text and the other way around, and spoken words in formal Indonesian

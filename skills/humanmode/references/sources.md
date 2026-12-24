@@ -285,6 +285,24 @@ Compared with answers by GPT-3.5 and GPT-4 in WildChat (the same Portuguese answ
 | Academic | Abstracts of open-access papers by authors at Egyptian institutions, found through OpenAlex and DOAJ | to Nov 2022 | CC BY ones bundled (link with each passage), measured | CC BY |
 | Super formal | Speeches given in Arabic by Egyptian representatives at the UN General Assembly, official records | 2012-2022 | bundled, measured | United Nations |
 
+### Arabizi (Arabic in Latin letters)
+
+Only for super casual. The guides are `references/ar-*/arabizi.md`.
+
+| Dialect | Source | Dates | Used how | Licence |
+|---|---|---|---|---|
+| Egyptian | Ubuntu community chat room of Egypt, irclogs.ubuntu.com | 2010-2018 | 216 messages bundled (usernames left out), measured | publicly logged; public domain |
+| Egyptian, Levantine | Arabizi Reddit and Twitter posts from "Identifying Code-switching in Arabizi" (Shehadi & Wintner 2022) | to October 2022 | measured only | research corpus |
+| Egyptian, Levantine, Gulf | Reddit comments of Egypt, Lebanon, Jordan, Kuwait, Bahrain, Qatar, Saudi Arabia, Dubai and general Arab communities, from ConvoKit | 2010-2018 | measured only | not redistributed |
+| Levantine | Lebanese tweets from the harmanani/Arabizi set, GitHub | published April 2022 | measured only | no licence given |
+| Levantine | Ubuntu community chat room of Lebanon, irclogs.ubuntu.com | 2010-2017 | measured only | publicly logged; public domain |
+| Gulf | Public blogs and their comments, mostly Kuwaiti | 2006-2017 | measured only | not redistributed |
+| Syrian | Text examples from Aleppo printed in Gordon, "From Speech to Screen" (Swarthmore 2011) | 2010 | compared only | thesis |
+| Saudi | Letter table in Allehaiby, "Arabizi: An Analysis of the Romanization of the Arabic Script from a Sociolinguistic Perspective" (AWEJ 2013) | 2013 | compared only | article |
+| Egyptian, Lebanese | Word survey in "Romanized Arabic Across Dialects" (arXiv 2608.02555): how speakers spell the same 40 words | 2026 | compared only; no texts used | paper |
+
+About 17,300 messages and 195,000 words were measured: 59,000 Egyptian, 120,000 Levantine and 16,000 Gulf.
+
 ## Arabic (other countries)
 
 `data/ar` holds standard Arabic by writers from other or unnamed countries. The finder adds it, marked as such, where a region has fewer than 500 passages of its own. It isn't in the measured ranges.
@@ -329,6 +347,7 @@ Texts were cut into passages and whitespace was tidied. Usernames were left out 
 - The dialect posts from websites were found by their dialect words, which makes those words look more common than they are. The Egyptian and Gulf tweets and comments partly were too.
 - "Gulf" puts six countries together, with Saudi writers as the largest group. The notes on Kuwaiti, Qatari, Bahraini and Emirati words are partly general knowledge.
 - The Egyptian tweets carry no dates. Mentions of years run to 2020 and then nearly stop, and nothing in them refers to later events, so they were kept, for measuring only.
+- Arabizi has no official spelling, and the three sets are uneven. The Levantine one is mostly Lebanese, so the Syrian guide takes its spelling from the whole Levant and its words from the Syrian set. The Gulf one is mostly Kuwaiti and small. Messages were found by looking for Arabizi words and numbers, which makes texts without any of those look rarer than they are. No native-speaking editor has reviewed them yet.
 - Where a Wikipedia writer comes from is what they say themselves. The sets of everyday Arabic are small: 52 Syrian, 180 Gulf and 226 Egyptian passages.
 - Many Syrian speeches at the UN are about the war. Those were measured but not bundled.
 - Persian rests on far less text than English and Dutch: about 119,000 words.
